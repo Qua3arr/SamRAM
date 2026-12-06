@@ -33,6 +33,11 @@ var last_mouse_position: Vector2 = Vector2.ZERO
 
 var flight_screen: Rect2i
 
+@onready var context_menu: SamContextMenu = $ContextMenu
+@onready var action_timer: Timer = $Sam/ActionTimer
+
+var behavior_paused: bool = false
+
 func _ready() -> void:
 	var window = get_window()
 
@@ -50,6 +55,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if context_menu.visible or behavior_paused:
+		return
+	
 	if is_dragging:
 		update_drag(delta)
 		return
@@ -103,12 +111,26 @@ func setup_mouse_passthrough() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT:
+	if not event is InputEventMouseButton:
+		return
+
+	if context_menu.visible:
+		return
+
+	match event.button_index:
+		MOUSE_BUTTON_LEFT:
+			if behavior_paused:
+				return
+
 			if event.pressed:
 				start_drag()
 			elif is_dragging:
 				finish_drag()
+
+		MOUSE_BUTTON_RIGHT:
+			if not event.pressed and not is_dragging:
+				context_menu.open_menu(behavior_paused)
+				get_viewport().set_input_as_handled()
 
 
 func start_drag() -> void:
@@ -224,3 +246,43 @@ func get_character_rect() -> Rect2:
 		rect = rect.expand(point)
 
 	return rect
+
+
+func _on_context_menu_action_requested(action: int) -> void:
+	match action:
+		SamContextMenu.Action.SLEEP:
+			stop_movement()
+			behavior_paused = false
+			sam.state_machine.set_state(SamStateMachine.State.SLEEP)
+
+		SamContextMenu.Action.WAKE_UP:
+			stop_movement()
+			behavior_paused = false
+			sam.state_machine.set_state(SamStateMachine.State.IDLE)
+
+		SamContextMenu.Action.PAUSE:
+			behavior_paused = not behavior_paused
+			stop_movement()
+
+			sam.state_machine.set_state(SamStateMachine.State.IDLE)
+
+		SamContextMenu.Action.EXIT:
+			get_tree().quit()
+
+	_on_context_menu_visibility_changed()
+
+
+func _on_context_menu_visibility_changed() -> void:
+	action_timer.paused = (context_menu.visible or behavior_paused)
+
+
+func stop_movement() -> void:
+	is_moving = false
+	is_dragging = false
+	is_throwing = false
+
+	velocity = Vector2.ZERO
+	drag_velocity = Vector2.ZERO
+
+	current_position = Vector2(get_window().position)
+	target = current_position

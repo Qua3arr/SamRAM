@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bydfrc47e6d60" path="res://Main Scene/main_scene.gd" id="1_0f027"]
 [ext_resource type="PackedScene" uid="uid://hofktgqaglt2" path="res://Sam/sam.tscn" id="2_el5ou"]
+[ext_resource type="Script" uid="uid://dunj5ndx3q6p5" path="res://UI/context_menu.gd" id="3_rpaqd"]
 
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
@@ -9,4 +10,11 @@ script = ExtResource("1_0f027")
 [node name="Sam" parent="." unique_id=1013009734 instance=ExtResource("2_el5ou")]
 position = Vector2(128, 128)
 
+[node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
+force_native = true
+script = ExtResource("3_rpaqd")
+
 [connection signal="walk_requested" from="Sam" to="." method="_on_sam_walk_requested"]
+[connection signal="action_requested" from="ContextMenu" to="." method="_on_context_menu_action_requested"]
+[connection signal="id_pressed" from="ContextMenu" to="ContextMenu" method="_on_id_pressed"]
+[connection signal="visibility_changed" from="ContextMenu" to="." method="_on_context_menu_visibility_changed"]
