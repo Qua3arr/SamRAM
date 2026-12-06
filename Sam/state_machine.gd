@@ -7,7 +7,9 @@ enum State {
 	IDLE,
 	WALK,
 	SLEEP,
-	DRAGGED
+	DRAGGED,
+	THROWN,
+	LANDED
 }
 
 var current_state: State = State.IDLE
@@ -30,6 +32,12 @@ func set_state(new_state: State) -> void:
 			
 		State.DRAGGED:
 			pass
+		
+		State.THROWN:
+			pass
+
+		State.LANDED:
+			action_timer.start(2.0)
 
 	state_changed.emit(current_state)
 
@@ -43,4 +51,7 @@ func _on_action_timer_timeout() -> void:
 				set_state(State.SLEEP)
 
 		State.SLEEP:
+			set_state(State.IDLE)
+		
+		State.LANDED:
 			set_state(State.IDLE)

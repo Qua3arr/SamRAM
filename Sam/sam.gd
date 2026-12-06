@@ -42,6 +42,14 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 		SamStateMachine.State.DRAGGED:
 			sprite.modulate = Color.ORANGE
 			play_animation("Dragged")
+			
+		SamStateMachine.State.THROWN:
+			sprite.modulate = Color.RED
+			play_animation("Thrown")
+
+		SamStateMachine.State.LANDED:
+			sprite.modulate = Color.GRAY
+			play_animation("Landed")
 
 
 func start_drag() -> void:
@@ -49,3 +57,10 @@ func start_drag() -> void:
 
 func finish_drag() -> void:
 	state_machine.set_state(SamStateMachine.State.IDLE)
+	
+
+func start_throw() -> void:
+	state_machine.set_state(SamStateMachine.State.THROWN)
+
+func finish_throw() -> void:
+	state_machine.set_state(SamStateMachine.State.LANDED)
