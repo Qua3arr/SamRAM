@@ -1,5 +1,16 @@
 extends Node2D
 
+@export_group("Physics")
+
+@export var gravity: float = 1500.0
+@export var bounce: float = 0.45
+@export var wall_bounce: float = 0.65
+@export var ground_friction: float = 1400.0
+@export var throw_multiplier: float = 1.2
+@export var max_throw_speed: float = 2500.0
+@export var min_bounce_speed: float = 110.0
+
+@export_group("Sam Behavior")
 @export var speed: float = 120.0
 @export var min_walk_distance: float = 100.0
 @export var max_walk_distance: float = 500.0
@@ -12,6 +23,15 @@ var is_moving: bool = false
 
 var is_dragging: bool = false
 var drag_offset: Vector2i = Vector2i.ZERO
+
+var is_throwing: bool = false
+
+var velocity: Vector2 = Vector2.ZERO
+var drag_velocity: Vector2 = Vector2.ZERO
+
+var last_mouse_position: Vector2 = Vector2.ZERO
+
+var flight_screen: Rect2i
 
 func _ready() -> void:
 	var window = get_window()
@@ -31,14 +51,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if is_dragging:
-		if not (DisplayServer.mouse_get_button_state()& MOUSE_BUTTON_MASK_LEFT):
-			finish_drag()
-			return
-
-		get_window().position = (DisplayServer.mouse_get_position()- drag_offset)
-		current_position = Vector2(get_window().position)
+		update_drag(delta)
 		return
-
+		
+	if is_throwing:
+		update_throw(minf(delta, 0.05))
+		return
+	
 	if not is_moving:
 		return
 
@@ -53,35 +72,16 @@ func _process(delta: float) -> void:
 
 func _on_sam_walk_requested() -> void:
 	var window = get_window()
-
-	var screen = DisplayServer.screen_get_usable_rect(
-		window.current_screen
-	)
+	var screen = DisplayServer.screen_get_usable_rect(window.current_screen)
 
 	current_position = Vector2(window.position)
+	var direction = Vector2.RIGHT.rotated(randf_range(0.0, TAU))
+	var distance = randf_range(min_walk_distance,max_walk_distance)
 
-	var direction = Vector2.RIGHT.rotated(
-		randf_range(0.0, TAU)
-	)
-
-	var distance = randf_range(
-		min_walk_distance,
-		max_walk_distance
-	)
-
+	var character_rect = get_character_rect()
 	target = current_position + direction * distance
-
-	target.x = clampf(
-		target.x,
-		screen.position.x,
-		maxi(screen.position.x, screen.end.x - window.size.x)
-	)
-
-	target.y = clampf(
-		target.y,
-		screen.position.y,
-		maxi(screen.position.y, screen.end.y - window.size.y)
-	)
+	target.x = clampf(target.x, screen.position.x - character_rect.position.x, screen.end.x - character_rect.end.x)
+	target.y = clampf(target.y, screen.position.y - character_rect.position.y, screen.end.y - character_rect.end.y)
 
 	sam.set_direction(target.x - current_position.x)
 
@@ -116,14 +116,111 @@ func start_drag() -> void:
 		return
 	is_dragging = true
 	is_moving = false
+	is_throwing = false
+	
+	velocity = Vector2.ZERO
+	drag_velocity = Vector2.ZERO
+	
+	last_mouse_position = Vector2(DisplayServer.mouse_get_position())
+	
 	drag_offset = (DisplayServer.mouse_get_position() - get_window().position)
 	
 	sam.start_drag()
 
 
 func finish_drag() -> void:
+	if not is_dragging:
+		return
+		
 	is_dragging = false
-	current_position = Vector2(get_window().position)
-	target = current_position
+	is_throwing = true
 	
-	sam.finish_drag()
+	current_position = Vector2(get_window().position)
+	velocity = drag_velocity * throw_multiplier
+	velocity = velocity.limit_length(max_throw_speed)
+	
+	flight_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
+	
+	sam.start_throw()
+
+
+func update_drag(delta: float) -> void:
+	if not (DisplayServer.mouse_get_button_state()& MOUSE_BUTTON_MASK_LEFT):
+		finish_drag()
+		return
+
+	var mouse_position = Vector2(DisplayServer.mouse_get_position())
+	var mouse_velocity = (mouse_position - last_mouse_position) / maxf(delta, 0.001)
+	drag_velocity = drag_velocity.lerp(mouse_velocity,1.0 - exp(-20.0 * delta))
+	last_mouse_position = mouse_position
+	get_window().position = (Vector2i(mouse_position) - drag_offset)
+	current_position = Vector2(get_window().position)
+	
+func update_throw(delta: float) -> void:
+	var window = get_window()
+
+	velocity.y += gravity * delta
+	current_position += velocity * delta
+
+	var character_rect = get_character_rect()
+
+	var min_x = (flight_screen.position.x - character_rect.position.x)
+	var min_y = (flight_screen.position.y - character_rect.position.y)
+	var max_x = maxf(min_x, flight_screen.end.x - character_rect.end.x)
+	var max_y = maxf(min_y, flight_screen.end.y - character_rect.end.y)
+
+	if current_position.x < min_x:
+		current_position.x = min_x
+		if velocity.x < 0:
+			velocity.x *= -wall_bounce
+
+	if current_position.x > max_x:
+		current_position.x = max_x
+		if velocity.x > 0:
+			velocity.x *= -wall_bounce
+
+	if current_position.y < min_y:
+		current_position.y = min_y
+		if velocity.y < 0:
+			velocity.y *= -bounce
+
+	if current_position.y >= max_y:
+		current_position.y = max_y
+		if velocity.y > 0:
+			if velocity.y > min_bounce_speed:
+				velocity.y *= -bounce
+			else:
+				velocity.y = 0.0
+
+		if velocity.y == 0.0:
+			velocity.x = move_toward(velocity.x, 0.0, ground_friction * delta)
+
+	window.position = Vector2i(current_position.round())
+
+	if current_position.y >= max_y:
+		if absf(velocity.x) < 20.0 and velocity.y == 0.0:
+			finish_throw()
+
+func finish_throw() -> void:
+	is_throwing = false
+	is_moving = false
+
+	velocity = Vector2.ZERO
+	drag_velocity = Vector2.ZERO
+
+	target = current_position
+
+	sam.finish_throw()
+
+func get_character_rect() -> Rect2:
+	var polygon = get_window().mouse_passthrough_polygon
+
+	if polygon.is_empty():
+		return Rect2(Vector2.ZERO, Vector2(get_window().size))
+
+	var rect = Rect2(polygon[0], Vector2.ZERO)
+
+	for point in polygon:
+		rect = rect.expand(point)
+
+	return rect
