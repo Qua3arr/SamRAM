@@ -1,0 +1,40 @@
+extends Node2D
+class_name Sam
+
+signal walk_requested
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var state_machine: SamStateMachine = $StateMachine
+
+func _ready() -> void:
+	state_machine.set_state(SamStateMachine.State.IDLE)
+
+
+func play_animation(animation_name: StringName) -> void:
+	if sprite.sprite_frames.has_animation(animation_name):
+		sprite.play(animation_name)
+	else:
+		sprite.play("Idle")
+
+func finish_walk() -> void:
+	state_machine.set_state(SamStateMachine.State.IDLE)
+
+func set_direction(direction: float) -> void:
+	if direction != 0:
+		sprite.flip_h = direction < 0
+
+
+func _on_state_machine_state_changed(new_state: int) -> void:
+	match new_state:
+		SamStateMachine.State.IDLE:
+			sprite.modulate = Color.WHITE
+			play_animation("Idle")
+
+		SamStateMachine.State.WALK:
+			sprite.modulate = Color.LIGHT_GREEN
+			play_animation("Walk")
+			walk_requested.emit()
+
+		SamStateMachine.State.SLEEP:
+			sprite.modulate = Color.LIGHT_BLUE
+			play_animation("Sleep")

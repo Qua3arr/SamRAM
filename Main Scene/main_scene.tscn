@@ -1,15 +1,10 @@
 [gd_scene format=3 uid="uid://bsciy4tkt3vsg"]
 
 [ext_resource type="Script" uid="uid://bydfrc47e6d60" path="res://Main Scene/main_scene.gd" id="1_0f027"]
-
-[sub_resource type="Gradient" id="Gradient_jf6x8"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_khhxn"]
-gradient = SubResource("Gradient_jf6x8")
+[ext_resource type="PackedScene" uid="uid://hofktgqaglt2" path="res://Sam/sam.tscn" id="2_el5ou"]
 
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1591107863]
-position = Vector2(123, 131)
-texture = SubResource("GradientTexture2D_khhxn")
+[node name="Sam" parent="." unique_id=1013009734 instance=ExtResource("2_el5ou")]
+position = Vector2(128, 128)

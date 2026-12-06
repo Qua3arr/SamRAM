@@ -1,0 +1,35 @@
+extends Node
+class_name SamStateMachine
+
+signal state_changed(new_state: int)
+
+enum State {
+	IDLE,
+	WALK,
+	SLEEP
+}
+
+var current_state: State = State.IDLE
+
+@onready var action_timer: Timer = $"../ActionTimer"
+
+func set_state(new_state: State) -> void:
+	action_timer.stop()
+	current_state = new_state
+
+	match current_state:
+		State.IDLE:
+			action_timer.start(randf_range(2.0, 5.0))
+
+		State.WALK:
+			pass
+
+		State.SLEEP:
+			action_timer.start(randf_range(5.0, 10.0))
+
+	state_changed.emit(current_state)
+
+
+func _on_action_timer_timeout() -> void:
+	if current_state == State.IDLE:
+		set_state(State.WALK)
