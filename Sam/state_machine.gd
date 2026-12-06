@@ -31,5 +31,12 @@ func set_state(new_state: State) -> void:
 
 
 func _on_action_timer_timeout() -> void:
-	if current_state == State.IDLE:
-		set_state(State.WALK)
+	match current_state:
+		State.IDLE:
+			if randf() < 0.9:
+				set_state(State.WALK)
+			else:
+				set_state(State.SLEEP)
+
+		State.SLEEP:
+			set_state(State.IDLE)
