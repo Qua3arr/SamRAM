@@ -6,7 +6,8 @@ signal state_changed(new_state: int)
 enum State {
 	IDLE,
 	WALK,
-	SLEEP
+	SLEEP,
+	DRAGGED
 }
 
 var current_state: State = State.IDLE
@@ -26,6 +27,9 @@ func set_state(new_state: State) -> void:
 
 		State.SLEEP:
 			action_timer.start(randf_range(5.0, 10.0))
+			
+		State.DRAGGED:
+			pass
 
 	state_changed.emit(current_state)
 

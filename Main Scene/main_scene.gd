@@ -10,6 +10,8 @@ var is_moving: bool = false
 
 @onready var sam: Sam = $Sam
 
+var is_dragging: bool = false
+var drag_offset: Vector2i = Vector2i.ZERO
 
 func _ready() -> void:
 	var window = get_window()
@@ -20,20 +22,27 @@ func _ready() -> void:
 	window.unresizable = true
 
 	sam.position = get_viewport_rect().size / 2.0
+	
+	setup_mouse_passthrough()
 
 	current_position = Vector2(window.position)
 	target = current_position
 
-	sam.walk_requested.connect(choose_target)
-
 
 func _process(delta: float) -> void:
+	if is_dragging:
+		if not (DisplayServer.mouse_get_button_state()& MOUSE_BUTTON_MASK_LEFT):
+			finish_drag()
+			return
+
+		get_window().position = (DisplayServer.mouse_get_position()- drag_offset)
+		current_position = Vector2(get_window().position)
+		return
+
 	if not is_moving:
 		return
 
-	current_position = current_position.move_toward(
-		target, speed * delta
-	)
+	current_position = current_position.move_toward(target, speed * delta)
 
 	get_window().position = Vector2i(current_position)
 
@@ -42,7 +51,7 @@ func _process(delta: float) -> void:
 		sam.finish_walk()
 
 
-func choose_target() -> void:
+func _on_sam_walk_requested() -> void:
 	var window = get_window()
 
 	var screen = DisplayServer.screen_get_usable_rect(
@@ -77,3 +86,44 @@ func choose_target() -> void:
 	sam.set_direction(target.x - current_position.x)
 
 	is_moving = true
+
+
+func setup_mouse_passthrough() -> void:
+	var center = sam.position
+	var half_size = Vector2(64, 64)
+
+	get_window().mouse_passthrough = false
+
+	get_window().mouse_passthrough_polygon = PackedVector2Array([
+		center + Vector2(-half_size.x, -half_size.y),
+		center + Vector2(half_size.x, -half_size.y),
+		center + Vector2(half_size.x, half_size.y),
+		center + Vector2(-half_size.x, half_size.y)
+	])
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				start_drag()
+			elif is_dragging:
+				finish_drag()
+
+
+func start_drag() -> void:
+	if is_dragging:
+		return
+	is_dragging = true
+	is_moving = false
+	drag_offset = (DisplayServer.mouse_get_position() - get_window().position)
+	
+	sam.start_drag()
+
+
+func finish_drag() -> void:
+	is_dragging = false
+	current_position = Vector2(get_window().position)
+	target = current_position
+	
+	sam.finish_drag()

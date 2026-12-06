@@ -38,3 +38,14 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 		SamStateMachine.State.SLEEP:
 			sprite.modulate = Color.LIGHT_BLUE
 			play_animation("Sleep")
+		
+		SamStateMachine.State.DRAGGED:
+			sprite.modulate = Color.ORANGE
+			play_animation("Dragged")
+
+
+func start_drag() -> void:
+	state_machine.set_state(SamStateMachine.State.DRAGGED)
+
+func finish_drag() -> void:
+	state_machine.set_state(SamStateMachine.State.IDLE)

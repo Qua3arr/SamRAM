@@ -8,3 +8,5 @@ script = ExtResource("1_0f027")
 
 [node name="Sam" parent="." unique_id=1013009734 instance=ExtResource("2_el5ou")]
 position = Vector2(128, 128)
+
+[connection signal="walk_requested" from="Sam" to="." method="_on_sam_walk_requested"]
