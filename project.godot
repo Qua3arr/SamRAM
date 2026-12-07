@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 RamManager="*uid://daxvk1t7kpt52"
+SettingsManager="*uid://4wf6foxvux6n"
 
 [display]
 

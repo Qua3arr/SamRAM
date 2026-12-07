@@ -38,6 +38,8 @@ var flight_screen: Rect2i
 
 var behavior_paused: bool = false
 
+@onready var settings_window: SamSettingsWindow = $SettingsWindow
+
 func _ready() -> void:
 	var window = get_window()
 
@@ -52,10 +54,13 @@ func _ready() -> void:
 
 	current_position = Vector2(window.position)
 	target = current_position
+	
+	SettingsManager.settings_changed.connect(apply_settings)
+	apply_settings()
 
 
 func _process(delta: float) -> void:
-	if context_menu.visible or behavior_paused:
+	if context_menu.visible or settings_window.visible or behavior_paused:
 		return
 	
 	if is_dragging:
@@ -63,7 +68,11 @@ func _process(delta: float) -> void:
 		return
 		
 	if is_throwing:
-		update_throw(minf(delta, 0.05))
+		var remaining = minf(delta, 0.1)
+		while remaining > 0.0001 and is_throwing:
+			var step = minf(remaining, 1.0 / 60.0)
+			update_throw(step)
+			remaining -= step
 		return
 	
 	if not is_moving:
@@ -114,7 +123,7 @@ func _input(event: InputEvent) -> void:
 	if not event is InputEventMouseButton:
 		return
 
-	if context_menu.visible:
+	if context_menu.visible or settings_window.visible:
 		return
 
 	match event.button_index:
@@ -153,16 +162,20 @@ func start_drag() -> void:
 func finish_drag() -> void:
 	if not is_dragging:
 		return
-		
+
+	if not SettingsManager.values["throw_enabled"]:
+		stop_movement()
+		sam.finish_drag()
+		return
+
 	is_dragging = false
 	is_throwing = true
-	
+
 	current_position = Vector2(get_window().position)
 	velocity = drag_velocity * throw_multiplier
 	velocity = velocity.limit_length(max_throw_speed)
-	
 	flight_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
-	
+
 	sam.start_throw()
 
 
@@ -278,6 +291,9 @@ func _on_context_menu_action_requested(action: int) -> void:
 		SamContextMenu.Action.TALK:
 			if not is_throwing and not is_dragging:
 				sam.speech_bubble.say_random()
+				
+		SamContextMenu.Action.SETTINGS:
+			settings_window.open_settings.call_deferred()
 		
 	_on_context_menu_visibility_changed()
 
@@ -298,3 +314,34 @@ func stop_movement() -> void:
 
 	current_position = Vector2(get_window().position)
 	target = current_position
+
+
+func _on_settings_window_visibility_changed() -> void:
+	action_timer.paused = (
+		context_menu.visible
+		or settings_window.visible
+		or behavior_paused
+	)
+
+	if context_menu.visible or settings_window.visible:
+		sam.speech_bubble._on_speech_timer_timeout()
+
+func apply_settings() -> void:
+	var data = SettingsManager.values
+	speed = float(data["movement_speed"])
+
+	Engine.max_fps = int(data["max_fps"])
+	
+	get_window().always_on_top = bool(data["always_on_top"])
+	sam.speech_bubble.always_on_top = bool(data["always_on_top"])
+
+	if not data["speech_enabled"]:
+		sam.speech_bubble._on_speech_timer_timeout()
+
+	if not data["movement_enabled"] and is_moving:
+		stop_movement()
+		sam.finish_walk()
+
+	if not data["throw_enabled"] and is_throwing:
+		stop_movement()
+		sam.finish_drag()

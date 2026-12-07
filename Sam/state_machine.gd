@@ -61,7 +61,10 @@ func choose_action() -> void:
 			set_state(State.EAT_RAM)
 			return
 
-	set_state(State.WALK)
+	if SettingsManager.values["movement_enabled"]:
+		set_state(State.WALK)
+	else:
+		set_state(State.IDLE)
 
 func _on_action_timer_timeout() -> void:
 	match current_state:

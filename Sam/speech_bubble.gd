@@ -91,6 +91,8 @@ func setup_style() -> void:
 
 
 func say(message: String) -> void:
+	if not SettingsManager.values["speech_enabled"]:
+		return
 	label.text = message
 
 	update_position()

@@ -70,7 +70,6 @@ func build_menu(behavior_paused: bool) -> void:
 	if RamManager.stolen_ram == 0:
 		disable_item(Action.RELEASE_RAM)
 
-	disable_item(Action.SETTINGS)
 	disable_item(Action.STATISTICS)
 
 

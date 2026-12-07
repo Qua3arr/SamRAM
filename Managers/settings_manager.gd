@@ -1,1 +1,69 @@
 extends Node
+signal settings_changed
+
+const SAVE_PATH = "user://settings.cfg"
+
+const DEFAULTS = {
+	"movement_enabled": true,
+	"speech_enabled": true,
+	"throw_enabled": true,
+	"always_on_top": true,
+	"movement_speed": 120.0,
+	"max_fps": 30
+}
+
+var values: Dictionary = DEFAULTS.duplicate()
+
+
+func _ready() -> void:
+	load_settings()
+
+
+func load_settings() -> void:
+	var config = ConfigFile.new()
+
+	values = DEFAULTS.duplicate()
+
+	if config.load(SAVE_PATH) == OK:
+		for key in DEFAULTS:
+			values[key] = config.get_value("Settings", key, DEFAULTS[key])
+
+	validate_settings(values)
+	settings_changed.emit()
+
+
+func save_settings(new_values: Dictionary) -> Error:
+	var updated = values.duplicate()
+
+	for key in DEFAULTS:
+		if new_values.has(key):
+			updated[key] = new_values[key]
+
+	validate_settings(updated)
+
+	var config = ConfigFile.new()
+
+	for key in updated:
+		config.set_value("Settings", key, updated[key])
+
+	var error = config.save(SAVE_PATH)
+
+	if error != OK:
+		return error
+
+	values = updated
+	settings_changed.emit()
+
+	return OK
+
+
+func validate_settings(data: Dictionary) -> void:
+	data["movement_speed"] = clampf(float(data["movement_speed"]), 40.0, 300.0)
+
+	if int(data["max_fps"]) not in [15, 30, 60]:
+		data["max_fps"] = 30
+
+
+func get_defaults() -> Dictionary:
+	return DEFAULTS.duplicate()
+	

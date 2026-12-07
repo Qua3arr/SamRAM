@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cs70t0tiyne7j"]
+
+[ext_resource type="Script" uid="uid://bo6eco6refk0" path="res://UI/settings_window.gd" id="1_nktkv"]
+
+[node name="SettingsWindow" type="Window" unique_id=999051936]
+oversampling_override = 1.0
+title = "SamRAM Settings"
+visible = false
+transient = true
+always_on_top = true
+force_native = true
+script = ExtResource("1_nktkv")
