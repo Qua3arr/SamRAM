@@ -9,7 +9,9 @@ enum State {
 	SLEEP,
 	DRAGGED,
 	THROWN,
-	LANDED
+	LANDED,
+	EAT_RAM,
+	ANGRY
 }
 
 var current_state: State = State.IDLE
@@ -38,20 +40,39 @@ func set_state(new_state: State) -> void:
 
 		State.LANDED:
 			action_timer.start(2.0)
+			
+		State.EAT_RAM:
+			action_timer.start(2.0)
+
+		State.ANGRY:
+			action_timer.start(3.0)
 
 	state_changed.emit(current_state)
 
+func choose_action() -> void:
+	var chance: float = randf()
+
+	if chance < 0.1:
+		set_state(State.SLEEP)
+		return
+
+	if RamManager.can_steal():
+		if chance < 0.1 + RamManager.get_steal_chance():
+			set_state(State.EAT_RAM)
+			return
+
+	set_state(State.WALK)
 
 func _on_action_timer_timeout() -> void:
 	match current_state:
 		State.IDLE:
-			if randf() < 0.9:
-				set_state(State.WALK)
-			else:
-				set_state(State.SLEEP)
-
+			choose_action()
 		State.SLEEP:
 			set_state(State.IDLE)
-		
 		State.LANDED:
+			set_state(State.IDLE)
+		State.EAT_RAM:
+			RamManager.steal_ram()
+			set_state(State.IDLE)
+		State.ANGRY:
 			set_state(State.IDLE)

@@ -3,8 +3,8 @@ extends Node2D
 @export_group("Physics")
 
 @export var gravity: float = 1500.0
-@export var bounce: float = 0.45
-@export var wall_bounce: float = 0.65
+@export_range(0.0, 1.0, 0.05) var bounce: float = 0.45
+@export_range(0.0, 1.0, 0.05) var wall_bounce: float = 0.65
 @export var ground_friction: float = 1400.0
 @export var throw_multiplier: float = 1.2
 @export var max_throw_speed: float = 2500.0
@@ -268,6 +268,12 @@ func _on_context_menu_action_requested(action: int) -> void:
 
 		SamContextMenu.Action.EXIT:
 			get_tree().quit()
+		
+		SamContextMenu.Action.RELEASE_RAM:
+			RamManager.confiscate_ram()
+			if not is_throwing and not is_dragging and not behavior_paused:
+				stop_movement()
+				sam.state_machine.set_state(SamStateMachine.State.ANGRY)
 
 	_on_context_menu_visibility_changed()
 

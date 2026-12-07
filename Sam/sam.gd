@@ -50,6 +50,14 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 		SamStateMachine.State.LANDED:
 			sprite.modulate = Color.GRAY
 			play_animation("Landed")
+		
+		SamStateMachine.State.EAT_RAM:
+			sprite.modulate = Color.MEDIUM_PURPLE
+			play_animation("EatRAM")
+
+		SamStateMachine.State.ANGRY:
+			sprite.modulate = Color.DARK_RED
+			play_animation("Angry")
 
 
 func start_drag() -> void:

@@ -34,8 +34,18 @@ func build_menu(behavior_paused: bool) -> void:
 
 	add_separator("SamRAM")
 
-	add_item("Feed with RAM", Action.FEED)
-	add_item("Return RAM", Action.RELEASE_RAM)
+	add_separator(
+		"Stolen RAM: %d / %d MB" % [
+			RamManager.stolen_ram,
+			RamManager.MAX_RAM_MB
+		]
+	)
+
+	add_separator(
+		"Greed: %d%%" % RamManager.greed
+	)
+
+	add_item("Confiscate RAM", Action.RELEASE_RAM)
 	add_item("Talk to Sam", Action.TALK)
 
 	add_separator()
@@ -57,9 +67,9 @@ func build_menu(behavior_paused: bool) -> void:
 
 	add_item("Close SamRAM", Action.EXIT)
 
+	if RamManager.stolen_ram == 0:
+		disable_item(Action.RELEASE_RAM)
 
-	disable_item(Action.FEED)
-	disable_item(Action.RELEASE_RAM)
 	disable_item(Action.TALK)
 	disable_item(Action.SETTINGS)
 	disable_item(Action.STATISTICS)
