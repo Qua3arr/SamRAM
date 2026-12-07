@@ -13,6 +13,40 @@ position = Vector2(128, 128)
 
 [node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
 force_native = true
+item_count = 14
+item_0/text = "SamRAM"
+item_0/id = 100
+item_0/separator = true
+item_1/text = "Stolen RAM: 0 / 4096 MB"
+item_1/id = 101
+item_1/separator = true
+item_2/text = "Greed: 0%"
+item_2/id = 102
+item_2/separator = true
+item_3/text = "Confiscate RAM"
+item_3/id = 1
+item_3/disabled = true
+item_4/text = "Talk to Sam"
+item_4/id = 2
+item_5/id = 103
+item_5/separator = true
+item_6/text = "Send to bed"
+item_6/id = 3
+item_7/text = "Wake"
+item_7/id = 4
+item_8/text = "Pause"
+item_8/id = 5
+item_9/id = 104
+item_9/separator = true
+item_10/text = "Settings"
+item_10/id = 6
+item_11/text = "Stats"
+item_11/id = 7
+item_11/disabled = true
+item_12/id = 105
+item_12/separator = true
+item_13/text = "Close SamRAM"
+item_13/id = 8
 script = ExtResource("3_rpaqd")
 
 [node name="SettingsWindow" parent="." unique_id=999051936 instance=ExtResource("4_i0gsd")]

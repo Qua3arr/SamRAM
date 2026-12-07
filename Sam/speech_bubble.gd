@@ -5,7 +5,6 @@ class_name SamSpeechBubble
 @export_range(0.0, 1.0, 0.05)
 var walk_speech_chance: float = 0.2
 
-@onready var panel: PanelContainer = $PanelContainer
 @onready var label: Label = $PanelContainer/Label
 @onready var speech_timer: Timer = $SpeechTimer
 
@@ -44,50 +43,7 @@ const FULL_PHRASES = [
 
 
 func _ready() -> void:
-	setup_window()
-	setup_style()
 	_on_speech_timer_timeout()
-
-
-func setup_window() -> void:
-	transient = false
-	always_on_top = true
-	borderless = true
-	unresizable = true
-	unfocusable = true
-	mouse_passthrough = true
-	transparent = true
-	transparent_bg = true
-
-	size = Vector2i(250, 76)
-
-
-func setup_style() -> void:
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var style = StyleBoxFlat.new()
-
-	style.bg_color = Color.WHITE
-	style.border_color = Color("#252525")
-
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(12)
-
-	style.content_margin_left = 12
-	style.content_margin_right = 12
-	style.content_margin_top = 8
-	style.content_margin_bottom = 8
-
-	panel.add_theme_stylebox_override("panel", style)
-
-	label.add_theme_color_override("font_color", Color("#252525"))
-
-	label.add_theme_font_size_override("font_size", 16)
-
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func say(message: String) -> void:

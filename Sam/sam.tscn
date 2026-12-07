@@ -35,6 +35,22 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khhxn"]
 size = Vector2(128, 128)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speech"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="Sam" type="Node2D" unique_id=1013009734]
 script = ExtResource("1_ba6cm")
 
@@ -51,18 +67,35 @@ shape = SubResource("RectangleShape2D_khhxn")
 script = ExtResource("3_0aoj0")
 
 [node name="SpeechBubble" type="Window" parent="." unique_id=931912704]
+transparent_bg = true
 oversampling_override = 1.0
 position = Vector2i(0, 36)
+size = Vector2i(250, 76)
 visible = false
+unresizable = true
+borderless = true
+always_on_top = true
+transparent = true
+unfocusable = true
+mouse_passthrough = true
 force_native = true
 script = ExtResource("4_h5cx3")
 
 [node name="PanelContainer" type="PanelContainer" parent="SpeechBubble" unique_id=408444424]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_speech")
 
 [node name="Label" type="Label" parent="SpeechBubble/PanelContainer" unique_id=1793084792]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="SpeechTimer" type="Timer" parent="SpeechBubble" unique_id=1253597596]
 one_shot = true

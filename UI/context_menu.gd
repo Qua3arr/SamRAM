@@ -16,12 +16,13 @@ enum Action {
 }
 
 
-func _ready() -> void:
-	force_native = true
-	always_on_top = false
+# IDs of informational separators configured in MainScene.
+const RAM_INFO_ID: int = 101
+const GREED_INFO_ID: int = 102
+
 
 func open_menu(behavior_paused: bool) -> void:
-	build_menu(behavior_paused)
+	update_menu(behavior_paused)
 
 	popup(Rect2i(
 		DisplayServer.mouse_get_position(),
@@ -29,55 +30,23 @@ func open_menu(behavior_paused: bool) -> void:
 	))
 
 
-func build_menu(behavior_paused: bool) -> void:
-	clear()
+func update_menu(behavior_paused: bool) -> void:
+	set_text_by_id(RAM_INFO_ID, "Stolen RAM: %d / %d MB" % [
+		RamManager.stolen_ram,
+		RamManager.MAX_RAM_MB
+	])
+	set_text_by_id(GREED_INFO_ID, "Greed: %d%%" % RamManager.greed)
+	set_text_by_id(Action.PAUSE, "Resume" if behavior_paused else "Pause")
 
-	add_separator("SamRAM")
-
-	add_separator(
-		"Stolen RAM: %d / %d MB" % [
-			RamManager.stolen_ram,
-			RamManager.MAX_RAM_MB
-		]
-	)
-
-	add_separator(
-		"Greed: %d%%" % RamManager.greed
-	)
-
-	add_item("Confiscate RAM", Action.RELEASE_RAM)
-	add_item("Talk to Sam", Action.TALK)
-
-	add_separator()
-
-	add_item("Send to bed", Action.SLEEP)
-	add_item("Wake", Action.WAKE_UP)
-
-	if behavior_paused:
-		add_item("Resume", Action.PAUSE)
-	else:
-		add_item("Pause", Action.PAUSE)
-
-	add_separator()
-
-	add_item("Settings", Action.SETTINGS)
-	add_item("Stats", Action.STATISTICS)
-
-	add_separator()
-
-	add_item("Close SamRAM", Action.EXIT)
-
-	if RamManager.stolen_ram == 0:
-		disable_item(Action.RELEASE_RAM)
-
-	disable_item(Action.STATISTICS)
+	var release_index: int = get_item_index(Action.RELEASE_RAM)
+	if release_index != -1:
+		set_item_disabled(release_index, RamManager.stolen_ram == 0)
 
 
-func disable_item(id: int) -> void:
-	var index = get_item_index(id)
-
+func set_text_by_id(id: int, text: String) -> void:
+	var index: int = get_item_index(id)
 	if index != -1:
-		set_item_disabled(index, true)
+		set_item_text(index, text)
 
 
 func _on_id_pressed(id: int) -> void:
