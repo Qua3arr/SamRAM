@@ -5,6 +5,7 @@ signal walk_requested
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var state_machine: SamStateMachine = $StateMachine
+@onready var speech_bubble: SamSpeechBubble = $SpeechBubble
 
 func _ready() -> void:
 	state_machine.set_state(SamStateMachine.State.IDLE)
@@ -58,6 +59,8 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 		SamStateMachine.State.ANGRY:
 			sprite.modulate = Color.DARK_RED
 			play_animation("Angry")
+			
+	speech_bubble.react_to_state(new_state)
 
 
 func start_drag() -> void:

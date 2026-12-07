@@ -274,12 +274,18 @@ func _on_context_menu_action_requested(action: int) -> void:
 			if not is_throwing and not is_dragging and not behavior_paused:
 				stop_movement()
 				sam.state_machine.set_state(SamStateMachine.State.ANGRY)
-
+		
+		SamContextMenu.Action.TALK:
+			if not is_throwing and not is_dragging:
+				sam.speech_bubble.say_random()
+		
 	_on_context_menu_visibility_changed()
 
 
 func _on_context_menu_visibility_changed() -> void:
 	action_timer.paused = (context_menu.visible or behavior_paused)
+	if context_menu.visible:
+		sam.speech_bubble._on_speech_timer_timeout()
 
 
 func stop_movement() -> void:

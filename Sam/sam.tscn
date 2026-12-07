@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d4mkmfmwtuyfh" path="res://Sam/sam.gd" id="1_ba6cm"]
 [ext_resource type="Texture2D" uid="uid://dgq37gbq3w8da" path="res://icon.svg" id="2_h5cx3"]
 [ext_resource type="Script" uid="uid://c8fknpu2sqgu6" path="res://Sam/state_machine.gd" id="3_0aoj0"]
+[ext_resource type="Script" uid="uid://dc68l6tqq538p" path="res://Sam/speech_bubble.gd" id="4_h5cx3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
 animations = [{
@@ -49,17 +50,22 @@ shape = SubResource("RectangleShape2D_khhxn")
 [node name="StateMachine" type="Node" parent="." unique_id=1953520029]
 script = ExtResource("3_0aoj0")
 
-[node name="SpeechBubble" type="Control" parent="." unique_id=113688814]
+[node name="SpeechBubble" type="Window" parent="." unique_id=931912704]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
 visible = false
-layout_mode = 3
-anchors_preset = 0
+force_native = true
+script = ExtResource("4_h5cx3")
+
+[node name="PanelContainer" type="PanelContainer" parent="SpeechBubble" unique_id=408444424]
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="SpeechBubble" unique_id=1793084792]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Label" type="Label" parent="SpeechBubble/PanelContainer" unique_id=1793084792]
+layout_mode = 2
+
+[node name="SpeechTimer" type="Timer" parent="SpeechBubble" unique_id=1253597596]
+one_shot = true
 
 [node name="ActionTimer" type="Timer" parent="." unique_id=883682590]
 one_shot = true
@@ -67,4 +73,5 @@ one_shot = true
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=534068042]
 
 [connection signal="state_changed" from="StateMachine" to="." method="_on_state_machine_state_changed"]
+[connection signal="timeout" from="SpeechBubble/SpeechTimer" to="SpeechBubble" method="_on_speech_timer_timeout"]
 [connection signal="timeout" from="ActionTimer" to="StateMachine" method="_on_action_timer_timeout"]
