@@ -78,15 +78,16 @@ func _process(_delta: float) -> void:
 
 func update_position() -> void:
 	var main_window: Window = get_tree().root
-	var sam: Node2D = get_parent() as Node2D
+	var sam: Sam = get_parent() as Sam
 
 	var center: Vector2i = (main_window.position + Vector2i(sam.position))
 	var screen = DisplayServer.screen_get_usable_rect(main_window.current_screen)
-	var new_position = center - Vector2i(size.x / 2.0, 110 + size.y + 8)
+	var half_height: int = ceili(sam.get_input_half_size().y)
+	var new_position = center - Vector2i(size.x / 2.0, half_height + size.y + 8)
 
 	# Если сверху нет места, показываем снизу
 	if new_position.y < screen.position.y:
-		new_position.y = center.y + 118
+		new_position.y = center.y + half_height + 8
 
 	new_position.x = clampi(new_position.x, screen.position.x, maxi(screen.position.x, screen.end.x - size.x))
 	new_position.y = clampi(new_position.y, screen.position.y,maxi(screen.position.y, screen.end.y - size.y))

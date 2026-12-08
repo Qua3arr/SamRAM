@@ -9,6 +9,7 @@ const DEFAULTS = {
 	"throw_enabled": true,
 	"always_on_top": true,
 	"movement_speed": 120.0,
+	"character_size_percent": 100,
 	"max_fps": 30,
 	"real_ram_limit_mb": 64,
 	"desktop_notes_enabled": false,
@@ -68,6 +69,7 @@ func save_settings(new_values: Dictionary) -> Error:
 
 func validate_settings(data: Dictionary) -> void:
 	data["movement_speed"] = clampf(float(data["movement_speed"]), 40.0, 300.0)
+	data["character_size_percent"] = clampi(roundi(float(data["character_size_percent"]) / 5.0) * 5, 50, 200)
 
 	if int(data["max_fps"]) not in [15, 30, 60]:
 		data["max_fps"] = 30

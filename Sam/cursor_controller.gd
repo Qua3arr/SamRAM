@@ -111,12 +111,14 @@ func update(delta: float, allowed: bool) -> bool:
 		begin_chase(true)
 		return true
 
+	# Scale personal space with the pet, not the desktop itself.
+	var factor: float = sam.get_character_scale()
 	# Dodge only if the pointer is moving closer, not when it is already on Sam.
-	if distance > 75.0 and distance < 145.0 and mouse != previous_mouse and distance + 2.0 < center.distance_to(Vector2(previous_mouse)) and randf() < 0.30:
+	if distance > 75.0 * factor and distance < 145.0 * factor and mouse != previous_mouse and distance + 2.0 < center.distance_to(Vector2(previous_mouse)) and randf() < 0.30:
 		begin_escape(mouse)
 		return true
 
-	if state == State.IDLE and distance > 85.0 and distance <= chase_radius and randf() < 0.25:
+	if state == State.IDLE and distance > 85.0 * factor and distance <= chase_radius and randf() < 0.25:
 		begin_chase(false)
 		return true
 
@@ -170,7 +172,7 @@ func update_chase(delta: float, mouse: Vector2i) -> void:
 	# Stay outside the clickable rectangle instead of covering the pointer.
 	var direction: Vector2 = offset.normalized()
 	# Keep the pointer outside the enlarged pet's input polygon.
-	var half := Vector2(82, 110)
+	var half: Vector2 = sam.get_input_half_size()
 	var polygon: PackedVector2Array = get_window().mouse_passthrough_polygon
 	if not polygon.is_empty():
 		var bounds := Rect2(polygon[0], Vector2.ZERO)

@@ -7,6 +7,7 @@ signal walk_requested
 # The larger mouse-passthrough polygon is only for drawing/input, not collisions.
 # Keep this rectangle stable across poses to avoid a jittering floor or walls.
 @export var body_bounds: Rect2 = Rect2(-34.0, -91.0, 68.0, 182.0)
+const INPUT_HALF_SIZE: Vector2 = Vector2(82.0, 110.0)
 
 @onready var rig = $VisualRig
 @onready var state_machine: SamStateMachine = $StateMachine
@@ -18,7 +19,22 @@ func _ready() -> void:
 
 
 func get_body_bounds_in_window() -> Rect2:
-	return Rect2(position + body_bounds.position, body_bounds.size)
+	# Scale the stable collision silhouette along with the entire Sam node.
+	return Rect2(position + body_bounds.position * scale, body_bounds.size * scale)
+
+
+func get_input_half_size() -> Vector2:
+	return INPUT_HALF_SIZE * scale
+
+
+func get_character_scale() -> float:
+	return scale.x
+
+
+func set_character_size_percent(percent: int) -> void:
+	# Scale the parent, not the rig: its authored transforms, bone lengths,
+	# attachment coordinates and facing sign must remain unchanged.
+	scale = Vector2.ONE * (float(clampi(percent, 50, 200)) / 100.0)
 
 
 func clamp_window_position(point: Vector2, screen: Rect2i) -> Vector2:
@@ -44,7 +60,8 @@ func set_visual_paused(value: bool) -> void:
 	rig.set_visual_paused(value)
 
 func set_movement_speed(pixels_per_second: float, delta: float) -> void:
-	rig.set_movement_speed(pixels_per_second, delta)
+	# A larger character covers more distance per stride.
+	rig.set_movement_speed(pixels_per_second / get_character_scale(), delta)
 
 func set_direction(direction: float) -> void:
 	if absf(direction) > 2.0:

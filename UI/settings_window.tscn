@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://di7lecsqqbi4t" path="res://Assets/Icons/reset.svg" id="ui_reset"]
 [ext_resource type="Texture2D" uid="uid://iq0xxjeayrg7" path="res://Assets/Icons/settings.svg" id="ui_settings"]
 [ext_resource type="Theme" uid="uid://bwviokdupme7" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Sam/size_preview.png" id="size_preview"]
 
 [node name="SettingsWindow" type="Window" unique_id=999051936]
 oversampling_override = 1.0
@@ -100,6 +101,85 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
+
+[node name="AppearanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Appearance"
+
+[node name="CharacterSizeRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SizeControls" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="SizeHeading" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls"]
+layout_mode = 2
+
+[node name="SizeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls/SizeHeading"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Character size"
+
+[node name="CharacterSizeValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls/SizeHeading"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100%"
+
+[node name="CharacterSizeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+min_value = 50.0
+max_value = 200.0
+step = 5.0
+value = 100.0
+tick_count = 4
+ticks_on_borders = true
+
+[node name="SizeFooter" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls"]
+layout_mode = 2
+
+[node name="CharacterSizeHeight" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls/SizeFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Approx. 180 px"
+
+[node name="CharacterSizeReset" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls/SizeFooter"]
+layout_mode = 2
+text = "100%"
+icon = ExtResource("ui_reset")
+tooltip_text = "Reset character size to 100%."
+
+[node name="PreviewArea" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow"]
+custom_minimum_size = Vector2(82, 112)
+layout_mode = 2
+mouse_filter = 2
+clip_contents = true
+
+[node name="CharacterSizePreview" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/PreviewArea"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
+mouse_filter = 2
+texture = ExtResource("size_preview")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AppearanceSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
 
 [node name="BehaviorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=209883875]
 layout_mode = 2
@@ -398,6 +478,8 @@ text = "Apply"
 icon = ExtResource("ui_check")
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls/CharacterSizeSlider" to="." method="_on_character_size_changed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls/SizeFooter/CharacterSizeReset" to="." method="_on_character_size_reset_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Header/BackButton" to="." method="_on_back_pressed"]
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/RealRamCheck" to="." method="_on_real_ram_toggled"]
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content/DesktopNotesCheck" to="." method="_on_desktop_notes_toggled"]

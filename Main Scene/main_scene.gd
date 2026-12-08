@@ -40,6 +40,8 @@ var behavior_paused: bool = false
 var sam_hidden: bool = false
 var window_minimized: bool = false
 var _menu_navigation_pending: bool = false
+const BASE_PET_WINDOW_SIZE: int = 256
+var _applied_character_size: int = 100
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
@@ -56,6 +58,8 @@ func _ready() -> void:
 	window.borderless = true
 	window.always_on_top = true
 	window.unresizable = true
+	# The pet is scaled explicitly; prevent automatic viewport stretching.
+	window.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 
 	sam.position = get_viewport_rect().size / 2.0
 	
@@ -149,8 +153,12 @@ func _on_sam_walk_requested() -> void:
 
 
 func setup_mouse_passthrough() -> void:
-	var center = sam.position
-	var half_size = Vector2(82, 110)
+	if sam_hidden:
+		get_window().mouse_passthrough_polygon = PackedVector2Array()
+		get_window().mouse_passthrough = true
+		return
+	var center: Vector2 = sam.position
+	var half_size: Vector2 = sam.get_input_half_size()
 
 	get_window().mouse_passthrough = false
 
@@ -393,9 +401,42 @@ func _on_settings_window_visibility_changed() -> void:
 		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()
 
+func _apply_character_size() -> void:
+	var percent: int = int(SettingsManager.values["character_size_percent"])
+	if percent == _applied_character_size:
+		return
+	var window: Window = get_window()
+	# A minimized native window may report an off-screen position. Apply the
+	# saved size when restored instead of moving a minimized window.
+	if window_minimized or window.mode == Window.MODE_MINIMIZED:
+		return
+	var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+	var old_bounds: Rect2 = sam.get_body_bounds_in_window()
+	var feet: Vector2 = Vector2(window.position) + Vector2(old_bounds.get_center().x, old_bounds.end.y)
+	var was_moving: bool = is_moving or is_dragging or is_throwing
+	stop_movement()
+	if was_moving:
+		sam.state_machine.set_state(SamStateMachine.State.IDLE)
+	# Keep the world-space foot position, including when standing on the floor.
+	var side: int = roundi(float(BASE_PET_WINDOW_SIZE) * float(percent) / 100.0)
+	window.size = Vector2i(side, side)
+	sam.position = Vector2(window.size) * 0.5
+	sam.set_character_size_percent(percent)
+	var new_bounds: Rect2 = sam.get_body_bounds_in_window()
+	var desired: Vector2 = feet - Vector2(new_bounds.get_center().x, new_bounds.end.y)
+	window.position = Vector2i(sam.clamp_window_position(desired, screen).round())
+	current_position = Vector2(window.position)
+	target = current_position
+	_applied_character_size = percent
+	setup_mouse_passthrough()
+	if sam.speech_bubble.visible:
+		sam.speech_bubble.update_position()
+
+
 func apply_settings() -> void:
 	var data = SettingsManager.values
 	speed = float(data["movement_speed"])
+	_apply_character_size()
 
 	Engine.max_fps = int(data["max_fps"])
 	
@@ -438,6 +479,7 @@ func _sync_window_minimized() -> bool:
 		# Resync movement after the OS restores the native window.
 		current_position = Vector2(get_window().position)
 		target = current_position
+		_apply_character_size()
 	_on_context_menu_visibility_changed()
 	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
 	return true

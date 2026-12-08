@@ -8,6 +8,10 @@ signal back_requested
 @onready var throw_check: CheckButton = %ThrowCheck
 @onready var top_check: CheckButton = %TopCheck
 
+@onready var size_slider: HSlider = %CharacterSizeSlider
+@onready var size_value: Label = %CharacterSizeValue
+@onready var size_height: Label = %CharacterSizeHeight
+@onready var size_preview: TextureRect = %CharacterSizePreview
 @onready var speed_input: SpinBox = %SpeedInput
 @onready var fps_option: OptionButton = %FpsOption
 @onready var status_label: Label = %StatusLabel
@@ -45,6 +49,8 @@ func update_fields(data: Dictionary) -> void:
 	top_check.button_pressed = bool(data["always_on_top"])
 
 	speed_input.value = float(data["movement_speed"])
+	size_slider.set_value_no_signal(float(data["character_size_percent"]))
+	_on_character_size_changed(size_slider.value)
 
 	fps_option.select(
 		fps_option.get_item_index(int(data["max_fps"]))
@@ -79,6 +85,7 @@ func apply() -> void:
 		"throw_enabled": throw_check.button_pressed,
 		"always_on_top": top_check.button_pressed,
 		"movement_speed": speed_input.value,
+		"character_size_percent": roundi(size_slider.value),
 		"max_fps": fps_option.get_selected_id(),
 		"real_ram_limit_mb": real_limit_option.get_selected_id(),
 		"desktop_notes_enabled": desktop_notes_check.button_pressed,
@@ -102,6 +109,24 @@ func apply() -> void:
 		return
 
 	hide()
+
+
+func _on_character_size_changed(value: float) -> void:
+	var percent: int = roundi(value)
+	size_value.text = "%d%%" % percent
+	size_height.text = "Approx. %d px" % roundi(180.0 * value / 100.0)
+	# A miniature preview, not a second live pet. Keep the feet fixed and
+	# reserve enough room for the largest setting.
+	var height: float = 54.0 * value / 100.0
+	var width: float = height * float(size_preview.texture.get_width()) / float(size_preview.texture.get_height())
+	size_preview.offset_left = -width * 0.5
+	size_preview.offset_right = width * 0.5
+	size_preview.offset_top = -height
+	size_preview.offset_bottom = 0.0
+
+
+func _on_character_size_reset_pressed() -> void:
+	size_slider.value = 100.0
 
 
 func _on_real_ram_toggled(enabled: bool) -> void:
