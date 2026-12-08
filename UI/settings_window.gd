@@ -7,6 +7,11 @@ signal back_requested
 @onready var speech_check: CheckButton = %SpeechCheck
 @onready var throw_check: CheckButton = %ThrowCheck
 @onready var top_check: CheckButton = %TopCheck
+@onready var startup_check: CheckButton = %StartupCheck
+@onready var taskbar_check: CheckButton = %TaskbarCheck
+@onready var startup_notice: Label = %StartupNotice
+@onready var taskbar_notice: Label = %TaskbarNotice
+var _startup_initial: int = -1
 
 @onready var size_slider: HSlider = %CharacterSizeSlider
 @onready var size_value: Label = %CharacterSizeValue
@@ -31,11 +36,12 @@ func _ready() -> void:
 
 
 func open_settings() -> void:
+	_refresh_system_controls()
 	update_fields(SettingsManager.values)
 
 	real_ram_check.set_pressed_no_signal(RamManager.real_mode)
 	_on_real_ram_toggled(RamManager.real_mode)
-	cursor_grab_check.set_pressed_no_signal(SettingsManager.cursor_grab_enabled and cursor_check.button_pressed)
+	cursor_grab_check.set_pressed_no_signal(SettingsManager.cursor_grab_enabled and cursor_check.button_pressed and not taskbar_check.button_pressed)
 	folder_open_check.set_pressed_no_signal(SettingsManager.desktop_folder_open_enabled)
 	_set_status(RamManager.last_stop_reason)
 
@@ -47,6 +53,7 @@ func update_fields(data: Dictionary) -> void:
 	speech_check.button_pressed = bool(data["speech_enabled"])
 	throw_check.button_pressed = bool(data["throw_enabled"])
 	top_check.button_pressed = bool(data["always_on_top"])
+	taskbar_check.set_pressed_no_signal(bool(data["hide_taskbar_icon"]) and not taskbar_check.disabled)
 
 	speed_input.value = float(data["movement_speed"])
 	size_slider.set_value_no_signal(float(data["character_size_percent"]))
@@ -67,6 +74,8 @@ func update_fields(data: Dictionary) -> void:
 
 func restore_defaults() -> void:
 	update_fields(SettingsManager.get_defaults())
+	if not startup_check.disabled:
+		startup_check.set_pressed_no_signal(false)
 	cursor_grab_check.set_pressed_no_signal(false)
 	folder_open_check.set_pressed_no_signal(false)
 	real_ram_check.set_pressed_no_signal(false)
@@ -84,6 +93,7 @@ func apply() -> void:
 		"speech_enabled": speech_check.button_pressed,
 		"throw_enabled": throw_check.button_pressed,
 		"always_on_top": top_check.button_pressed,
+		"hide_taskbar_icon": taskbar_check.button_pressed if not taskbar_check.disabled else bool(SettingsManager.values["hide_taskbar_icon"]),
 		"movement_speed": speed_input.value,
 		"character_size_percent": roundi(size_slider.value),
 		"max_fps": fps_option.get_selected_id(),
@@ -101,8 +111,16 @@ func apply() -> void:
 		_set_status("Failed to save settings!")
 		return
 
-	SettingsManager.cursor_grab_enabled = cursor_check.button_pressed and cursor_grab_check.button_pressed
+	SettingsManager.cursor_grab_enabled = cursor_check.button_pressed and cursor_grab_check.button_pressed and not taskbar_check.button_pressed
 	SettingsManager.desktop_folder_open_enabled = folder_open_check.button_pressed
+
+	# Register or remove startup only if the user explicitly changed the switch.
+	if not startup_check.disabled and int(startup_check.button_pressed) != _startup_initial:
+		var startup_error: Error = SystemManager.set_startup_registration(startup_check.button_pressed)
+		if startup_error != OK:
+			_set_status("Windows startup registration failed (error %d). Other settings saved. Try again." % startup_error)
+			return
+		_startup_initial = int(startup_check.button_pressed)
 
 	if not RamManager.configure_mode(real_ram_check.button_pressed, real_limit_option.get_selected_id()):
 		_set_status(RamManager.last_stop_reason + " Other settings saved.")
@@ -151,8 +169,8 @@ func _on_desktop_notes_toggled(enabled: bool) -> void:
 
 
 func _on_cursor_toggled(enabled: bool) -> void:
-	cursor_grab_check.disabled = not enabled
-	if not enabled:
+	cursor_grab_check.disabled = not enabled or taskbar_check.button_pressed
+	if cursor_grab_check.disabled:
 		cursor_grab_check.set_pressed_no_signal(false)
 
 
@@ -163,3 +181,20 @@ func _set_status(message: String) -> void:
 
 func _on_back_pressed() -> void:
 	back_requested.emit()
+
+
+func _refresh_system_controls() -> void:
+	_startup_initial = SystemManager.get_startup_registration()
+	startup_check.disabled = _startup_initial < 0
+	startup_check.set_pressed_no_signal(_startup_initial == 1)
+	if OS.has_feature("editor"):
+		startup_notice.text = "Export SamRAM as a Windows EXE to enable startup. The Godot editor will never be registered."
+	elif startup_check.disabled:
+		startup_notice.text = "Windows startup registration is unavailable."
+	else:
+		startup_notice.text = "Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again."
+	taskbar_check.disabled = not SystemManager.can_hide_taskbar()
+	taskbar_notice.text = "Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled." if not taskbar_check.disabled else "Requires Windows, a native pet window and a working system tray."
+
+func _on_taskbar_toggled(_enabled: bool) -> void:
+	_on_cursor_toggled(cursor_check.button_pressed)

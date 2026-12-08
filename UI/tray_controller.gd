@@ -10,7 +10,8 @@ var available: bool = false
 
 func _ready() -> void:
 	# The tray is not available in embedded editor play or on unsupported platforms.
-	available = (DisplayServer.has_feature(DisplayServer.FEATURE_STATUS_INDICATOR)
+	available = (SystemManager.instance_allowed
+		and DisplayServer.has_feature(DisplayServer.FEATURE_STATUS_INDICATOR)
 		and NativeMenu.has_feature(NativeMenu.FEATURE_POPUP_MENU)
 		and not Engine.is_embedded_in_editor())
 	visible = available

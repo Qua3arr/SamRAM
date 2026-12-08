@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+SystemManager="*res://Managers/system_manager.gd"
 StatisticsManager="*res://Managers/statistics_manager.gd"
 RamManager="*uid://daxvk1t7kpt52"
 SettingsManager="*uid://4wf6foxvux6n"

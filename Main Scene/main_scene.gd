@@ -52,6 +52,11 @@ var _applied_character_size: int = 100
 @onready var tray_controller: SamTrayController = $TrayController
 
 func _ready() -> void:
+	if not SystemManager.instance_allowed:
+		hide()
+		set_process(false)
+		set_process_input(false)
+		return
 	var window = get_window()
 
 	window.transparent_bg = true
@@ -439,6 +444,7 @@ func apply_settings() -> void:
 	_apply_character_size()
 
 	Engine.max_fps = int(data["max_fps"])
+	_apply_taskbar_preference()
 	
 	get_window().always_on_top = not sam_hidden and bool(data["always_on_top"])
 	sam.speech_bubble.always_on_top = bool(data["always_on_top"])
@@ -453,6 +459,20 @@ func apply_settings() -> void:
 	if not data["throw_enabled"] and is_throwing:
 		stop_movement()
 		sam.finish_drag()
+
+
+func _apply_taskbar_preference() -> void:
+	# Godot's no-focus flag excludes this native overlay from the taskbar.
+	# Never do so without the existing tray as an alternative means of exit.
+	var hide_icon: bool = bool(SettingsManager.values["hide_taskbar_icon"]) and tray_controller.available and SystemManager.can_hide_taskbar()
+	var window: Window = get_window()
+	if window.unfocusable != hide_icon:
+		window.unfocusable = hide_icon
+	if hide_icon:
+		# Real cursor movement requires the pet to have focus. Do not bypass
+		# that safety condition or silently restore the session permission.
+		SettingsManager.cursor_grab_enabled = false
+		cursor_controller.cancel()
 
 
 func _behavior_blocked() -> bool:

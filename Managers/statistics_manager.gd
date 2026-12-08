@@ -33,6 +33,9 @@ var _save_elapsed: float = 0.0
 
 
 func _ready() -> void:
+	if not SystemManager.instance_allowed:
+		set_process(false)
+		return
 	load_progress()
 	_last_tick_ms = Time.get_ticks_msec()
 	increment("sessions")
@@ -74,6 +77,8 @@ func load_progress() -> void:
 
 
 func save_progress() -> Error:
+	if not SystemManager.instance_allowed:
+		return ERR_BUSY
 	_update_runtime()
 	var cfg := ConfigFile.new()
 	cfg.set_value("Meta", "version", 2)

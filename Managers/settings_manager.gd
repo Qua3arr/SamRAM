@@ -8,6 +8,7 @@ const DEFAULTS = {
 	"speech_enabled": true,
 	"throw_enabled": true,
 	"always_on_top": true,
+	"hide_taskbar_icon": false,
 	"movement_speed": 120.0,
 	"character_size_percent": 100,
 	"max_fps": 30,
@@ -43,6 +44,8 @@ func load_settings() -> void:
 
 
 func save_settings(new_values: Dictionary) -> Error:
+	if not SystemManager.instance_allowed:
+		return ERR_BUSY
 	var updated = values.duplicate()
 
 	for key in DEFAULTS:
@@ -68,6 +71,7 @@ func save_settings(new_values: Dictionary) -> Error:
 
 
 func validate_settings(data: Dictionary) -> void:
+	data["hide_taskbar_icon"] = bool(data["hide_taskbar_icon"])
 	data["movement_speed"] = clampf(float(data["movement_speed"]), 40.0, 300.0)
 	data["character_size_percent"] = clampi(roundi(float(data["character_size_percent"]) / 5.0) * 5, 50, 200)
 
