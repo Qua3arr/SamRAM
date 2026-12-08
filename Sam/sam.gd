@@ -50,6 +50,10 @@ func set_direction(direction: float) -> void:
 	if absf(direction) > 2.0:
 		rig.set_facing(direction)
 
+func set_talking(value: bool) -> void:
+	if is_instance_valid(rig):
+		rig.set_talking(value)
+
 
 func _on_state_machine_state_changed(new_state: int) -> void:
 	match new_state:

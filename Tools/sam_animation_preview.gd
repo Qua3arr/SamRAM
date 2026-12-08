@@ -58,7 +58,7 @@ func _replay() -> void:
 	var animation_name := _selected_name()
 	rig.play_pose(animation_name, 0.0, true)
 	rig.set_preview_rate(RATES[speed_options.selected])
-	rig.player.advance(0.0)
+	rig.refresh_preview()
 	updating_timeline = true
 	timeline.set_value_no_signal(0.0)
 	timeline.max_value = rig.player.get_animation(animation_name).length
@@ -120,4 +120,10 @@ func _on_timeline_changed(value: float) -> void:
 	pause_button.text = "Resume"
 	# Seeking to the exact end of a loop can wrap; keep the cursor just inside.
 	var end: float = rig.player.get_animation(_selected_name()).length
-	rig.player.seek(clampf(value, 0.0, maxf(0.0, end - 0.0001)), true)
+	rig.seek_preview(clampf(value, 0.0, maxf(0.0, end - 0.0001)))
+
+func _on_talk_toggled(pressed: bool) -> void:
+	rig.set_talking(pressed)
+
+func _on_drag_motion_toggled(pressed: bool) -> void:
+	rig.set_preview_drag(pressed)

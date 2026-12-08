@@ -91,6 +91,18 @@ size_flags_horizontal = 3
 max_value = 1.0
 step = 0.001
 
+[node name="Extras" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Talk" type="CheckButton" parent="Margin/Content/Extras"]
+layout_mode = 2
+text = "Talk"
+
+[node name="DragMotion" type="CheckButton" parent="Margin/Content/Extras"]
+layout_mode = 2
+text = "Drag motion (Dragged)"
+
 [node name="Status" type="Label" parent="Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -105,3 +117,6 @@ text = "Playing: Idle"
 [connection signal="pressed" from="Margin/Content/Playback/PauseButton" to="." method="_on_pause_pressed"]
 [connection signal="item_selected" from="Margin/Content/Playback/SpeedOptions" to="." method="_on_speed_selected"]
 [connection signal="value_changed" from="Margin/Content/Playback/Timeline" to="." method="_on_timeline_changed"]
+
+[connection signal="toggled" from="Margin/Content/Extras/Talk" to="." method="_on_talk_toggled"]
+[connection signal="toggled" from="Margin/Content/Extras/DragMotion" to="." method="_on_drag_motion_toggled"]

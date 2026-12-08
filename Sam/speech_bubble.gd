@@ -43,7 +43,10 @@ const FULL_PHRASES = [
 
 
 func _ready() -> void:
-	_on_speech_timer_timeout()
+	# Child _ready runs before Sam initializes its @onready fields.
+	hide()
+	speech_timer.stop()
+	set_process(false)
 
 
 func _can_show_speech() -> bool:
@@ -60,6 +63,7 @@ func say(message: String) -> void:
 
 	update_position()
 	show()
+	(get_parent() as Sam).set_talking(true)
 
 	set_process(true)
 	speech_timer.start(speech_duration)
@@ -141,3 +145,5 @@ func _on_speech_timer_timeout() -> void:
 	hide()
 	speech_timer.stop()
 	set_process(false)
+	if get_parent() is Sam:
+		(get_parent() as Sam).set_talking(false)
