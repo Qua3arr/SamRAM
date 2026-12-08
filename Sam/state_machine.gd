@@ -13,7 +13,10 @@ enum State {
 	EAT_RAM,
 	ANGRY,
 	WRITE_NOTE,
-	RANDOM_EVENT
+	RANDOM_EVENT,
+	CHASE_CURSOR,
+	RUN_AWAY,
+	GRAB_CURSOR
 }
 
 var current_state: State = State.IDLE

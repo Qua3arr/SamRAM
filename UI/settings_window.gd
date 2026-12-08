@@ -14,6 +14,8 @@ class_name SamSettingsWindow
 @onready var desktop_notes_check: CheckButton = %DesktopNotesCheck
 @onready var desktop_open_check: CheckButton = %DesktopOpenCheck
 @onready var random_events_check: CheckButton = %RandomEventsCheck
+@onready var cursor_check: CheckButton = %CursorCheck
+@onready var cursor_grab_check: CheckButton = %CursorGrabCheck
 
 
 func _ready() -> void:
@@ -25,6 +27,7 @@ func open_settings() -> void:
 
 	real_ram_check.set_pressed_no_signal(RamManager.real_mode)
 	_on_real_ram_toggled(RamManager.real_mode)
+	cursor_grab_check.set_pressed_no_signal(SettingsManager.cursor_grab_enabled and cursor_check.button_pressed)
 	status_label.text = RamManager.last_stop_reason
 
 	popup_centered()
@@ -46,10 +49,13 @@ func update_fields(data: Dictionary) -> void:
 	desktop_open_check.set_pressed_no_signal(bool(data["desktop_notes_open"]))
 	_on_desktop_notes_toggled(desktop_notes_check.button_pressed)
 	random_events_check.set_pressed_no_signal(bool(data["random_events_enabled"]))
+	cursor_check.set_pressed_no_signal(bool(data["cursor_interactions_enabled"]))
+	_on_cursor_toggled(cursor_check.button_pressed)
 
 
 func restore_defaults() -> void:
 	update_fields(SettingsManager.get_defaults())
+	cursor_grab_check.set_pressed_no_signal(false)
 	real_ram_check.set_pressed_no_signal(false)
 	_on_real_ram_toggled(false)
 	status_label.text = ""
@@ -66,7 +72,8 @@ func apply() -> void:
 		"real_ram_limit_mb": real_limit_option.get_selected_id(),
 		"desktop_notes_enabled": desktop_notes_check.button_pressed,
 		"desktop_notes_open": desktop_notes_check.button_pressed and desktop_open_check.button_pressed,
-		"random_events_enabled": random_events_check.button_pressed
+		"random_events_enabled": random_events_check.button_pressed,
+		"cursor_interactions_enabled": cursor_check.button_pressed
 	}
 
 	var error = SettingsManager.save_settings(new_values)
@@ -74,6 +81,8 @@ func apply() -> void:
 	if error != OK:
 		status_label.text = "Failed to save settings!"
 		return
+
+	SettingsManager.cursor_grab_enabled = cursor_check.button_pressed and cursor_grab_check.button_pressed
 
 	if not RamManager.configure_mode(real_ram_check.button_pressed, real_limit_option.get_selected_id()):
 		status_label.text = RamManager.last_stop_reason + " Other settings saved."
@@ -101,3 +110,9 @@ func _on_desktop_notes_toggled(enabled: bool) -> void:
 	desktop_open_check.disabled = not enabled
 	if not enabled:
 		desktop_open_check.set_pressed_no_signal(false)
+
+
+func _on_cursor_toggled(enabled: bool) -> void:
+	cursor_grab_check.disabled = not enabled
+	if not enabled:
+		cursor_grab_check.set_pressed_no_signal(false)

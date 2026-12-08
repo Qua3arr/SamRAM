@@ -209,6 +209,38 @@ theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 text = "When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional."
 
+[node name="Cursor" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CursorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Cursor pranks"
+
+[node name="CursorCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Chase and dodge cursor"
+
+[node name="CursorGrabCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Move real cursor (session only)"
+
+[node name="CursorNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
+autowrap_mode = 3
+text = "After 15 seconds of mouse inactivity, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated."
+
 [node name="StatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1918379676]
 unique_name_in_owner = true
 layout_mode = 2
@@ -238,3 +270,5 @@ text = "Apply"
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/ApplyButton" to="." method="apply"]
 
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content/DesktopNotesCheck" to="." method="_on_desktop_notes_toggled"]
+
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content/CursorCheck" to="." method="_on_cursor_toggled"]

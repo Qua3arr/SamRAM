@@ -39,6 +39,7 @@ var flight_screen: Rect2i
 var behavior_paused: bool = false
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
+@onready var cursor_controller: SamCursorController = $CursorController
 
 func _ready() -> void:
 	var window = get_window()
@@ -60,7 +61,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if context_menu.visible or settings_window.visible or behavior_paused:
+	var blocked: bool = context_menu.visible or settings_window.visible or behavior_paused
+	if cursor_controller.update(delta, not blocked and not is_dragging and not is_throwing):
+		is_moving = false
+		current_position = Vector2(get_window().position)
+		target = current_position
+		return
+	if blocked:
 		return
 	
 	if is_dragging:
@@ -145,6 +152,7 @@ func _input(event: InputEvent) -> void:
 func start_drag() -> void:
 	if is_dragging:
 		return
+	cursor_controller.cancel()
 	is_dragging = true
 	is_moving = false
 	is_throwing = false
@@ -304,10 +312,12 @@ func _on_context_menu_action_requested(action: int) -> void:
 func _on_context_menu_visibility_changed() -> void:
 	action_timer.paused = (context_menu.visible or settings_window.visible or behavior_paused)
 	if context_menu.visible:
+		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()
 
 
 func stop_movement() -> void:
+	cursor_controller.cancel()
 	is_moving = false
 	is_dragging = false
 	is_throwing = false
@@ -327,6 +337,7 @@ func _on_settings_window_visibility_changed() -> void:
 	)
 
 	if context_menu.visible or settings_window.visible:
+		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()
 
 func apply_settings() -> void:

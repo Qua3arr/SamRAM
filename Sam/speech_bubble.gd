@@ -101,6 +101,15 @@ func react_to_state(new_state: int) -> void:
 			if not message.is_empty():
 				say(message)
 
+		SamStateMachine.State.CHASE_CURSOR:
+			say("Come here, little cursor!")
+
+		SamStateMachine.State.RUN_AWAY:
+			say("You can't catch me!")
+
+		SamStateMachine.State.GRAB_CURSOR:
+			say("My cursor now!")
+
 		SamStateMachine.State.SLEEP, SamStateMachine.State.DRAGGED, SamStateMachine.State.THROWN:
 			_on_speech_timer_timeout()
 

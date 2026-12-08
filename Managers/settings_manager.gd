@@ -13,10 +13,13 @@ const DEFAULTS = {
 	"real_ram_limit_mb": 64,
 	"desktop_notes_enabled": false,
 	"desktop_notes_open": false,
-	"random_events_enabled": true
+	"random_events_enabled": true,
+	"cursor_interactions_enabled": true
 }
 
 var values: Dictionary = DEFAULTS.duplicate()
+# Explicit session-only permission; never restored from disk.
+var cursor_grab_enabled: bool = false
 
 
 func _ready() -> void:

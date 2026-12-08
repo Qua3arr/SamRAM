@@ -69,6 +69,18 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 			sprite.modulate = Color.AQUAMARINE
 			play_animation("RandomEvent")
 
+		SamStateMachine.State.CHASE_CURSOR:
+			sprite.modulate = Color.CYAN
+			play_animation("ChaseCursor")
+
+		SamStateMachine.State.RUN_AWAY:
+			sprite.modulate = Color.YELLOW
+			play_animation("RunAway")
+
+		SamStateMachine.State.GRAB_CURSOR:
+			sprite.modulate = Color.HOT_PINK
+			play_animation("GrabCursor")
+
 	speech_bubble.react_to_state(new_state)
 
 
