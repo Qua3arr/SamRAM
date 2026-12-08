@@ -1,0 +1,110 @@
+extends Node
+
+# Events are gameplay-only and never increase real memory allocations.
+enum Event { NONE, FUNDING, GPU_SHORTAGE, AGI_NEARLY_READY }
+
+const FIRST_DELAY_MIN: int = 12
+const FIRST_DELAY_MAX: int = 20
+const COOLDOWN_MIN: int = 30
+const COOLDOWN_MAX: int = 60
+const FUNDING_BONUS: float = 0.20
+const FUNDING_THEFTS: int = 2
+
+var current_event: Event = Event.NONE
+var completed_events: int = 0
+var bonus_thefts_left: int = 0
+var _next_event_ms: int = 0
+var _agi_announced: bool = false
+var _last_event: Event = Event.NONE
+
+
+func _ready() -> void:
+	SettingsManager.settings_changed.connect(_on_settings_changed)
+	RamManager.ram_changed.connect(_on_ram_changed)
+	_schedule(FIRST_DELAY_MIN, FIRST_DELAY_MAX)
+
+
+func _schedule(min_seconds: int, max_seconds: int) -> void:
+	_next_event_ms = Time.get_ticks_msec() + randi_range(min_seconds, max_seconds) * 1000
+
+
+func _enabled() -> bool:
+	return bool(SettingsManager.values["random_events_enabled"])
+
+
+func try_start_event() -> bool:
+	if not _enabled() or RamManager.real_mode or current_event != Event.NONE:
+		return false
+	if Time.get_ticks_msec() < _next_event_ms:
+		return false
+
+	if not _agi_announced and RamManager.stolen_ram >= RamManager.MAX_RAM_MB * 0.75:
+		current_event = Event.AGI_NEARLY_READY
+	else:
+		var candidates: Array[Event] = [Event.GPU_SHORTAGE]
+		if RamManager.can_steal() and bonus_thefts_left == 0:
+			candidates.append(Event.FUNDING)
+		if candidates.size() > 1:
+			candidates.erase(_last_event)
+		current_event = candidates[randi_range(0, candidates.size() - 1)]
+
+	_schedule(COOLDOWN_MIN, COOLDOWN_MAX)
+	return true
+
+
+func get_message() -> String:
+	match current_event:
+		Event.FUNDING:
+			return "We raised more money. Time to eat RAM!"
+		Event.GPU_SHORTAGE:
+			return "I could really use another GPU. Or twelve."
+		Event.AGI_NEARLY_READY:
+			return "AGI: 99% complete. Just one more upgrade!"
+	return ""
+
+
+func complete_event() -> void:
+	if current_event == Event.NONE:
+		return
+	if not _enabled() or RamManager.real_mode:
+		cancel_event()
+		return
+
+	match current_event:
+		Event.FUNDING:
+			bonus_thefts_left = FUNDING_THEFTS
+		Event.AGI_NEARLY_READY:
+			_agi_announced = true
+
+	completed_events += 1
+	_last_event = current_event
+	print("SamRAM event: ", Event.keys()[current_event])
+	current_event = Event.NONE
+
+
+func cancel_event() -> void:
+	current_event = Event.NONE
+
+
+func get_steal_chance() -> float:
+	var chance: float = RamManager.get_steal_chance()
+	if _enabled() and not RamManager.real_mode and bonus_thefts_left > 0:
+		chance += FUNDING_BONUS
+	return clampf(chance, 0.0, 0.90)
+
+
+func on_successful_theft() -> void:
+	if not RamManager.real_mode and bonus_thefts_left > 0:
+		bonus_thefts_left -= 1
+
+
+func _on_settings_changed() -> void:
+	if not _enabled():
+		cancel_event()
+		bonus_thefts_left = 0
+		_schedule(FIRST_DELAY_MIN, FIRST_DELAY_MAX)
+
+
+func _on_ram_changed(stolen_mb: int) -> void:
+	if stolen_mb == 0:
+		bonus_thefts_left = 0

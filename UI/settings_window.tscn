@@ -11,6 +11,7 @@ title = "SamRAM Settings"
 position = Vector2i(0, 36)
 size = Vector2i(520, 460)
 visible = false
+wrap_controls = false
 transient = true
 force_native = true
 min_size = Vector2i(500, 440)
@@ -36,17 +37,15 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Tabs" type="TabContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=183860985]
+[node name="Tabs" type="TabContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 0
 
-[node name="General" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=291174672]
+[node name="General" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
 layout_mode = 2
 horizontal_scroll_mode = 0
-metadata/_tab_index = 0
 
-[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General" unique_id=794992728]
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
@@ -79,6 +78,12 @@ unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Always on top"
+
+[node name="RandomEventsCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Enable random events"
 
 [node name="SpeedRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=968790833]
 layout_mode = 2
@@ -125,13 +130,11 @@ popup/item_1/id = 30
 popup/item_2/text = "60 FPS"
 popup/item_2/id = 60
 
-[node name="Memory" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1295539563]
-visible = false
+[node name="Memory" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
 layout_mode = 2
 horizontal_scroll_mode = 0
-metadata/_tab_index = 1
 
-[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory" unique_id=146733161]
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
@@ -174,39 +177,37 @@ theme_override_font_sizes/font_size = 14
 text = "Off = virtual RAM. Real mode adds a small amount of memory to SamRAM. It stops after 5 minutes or on low free memory. Switching modes clears stolen RAM."
 autowrap_mode = 3
 
-[node name="Desktop" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1324561453]
-visible = false
+[node name="Desktop" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
 layout_mode = 2
 horizontal_scroll_mode = 0
-metadata/_tab_index = 2
 
-[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop" unique_id=2046991370]
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="DesktopTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content" unique_id=329198555]
+[node name="DesktopTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Desktop pranks"
 
-[node name="DesktopNotesCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content" unique_id=691295715]
+[node name="DesktopNotesCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Allow desktop RAM notes"
 
-[node name="DesktopOpenCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content" unique_id=201709437]
+[node name="DesktopOpenCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 disabled = true
 text = "Open new notes automatically"
 
-[node name="DesktopNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content" unique_id=1119845022]
+[node name="DesktopNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
 theme_override_font_sizes/font_size = 14
-text = "When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional."
 autowrap_mode = 3
+text = "When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional."
 
 [node name="StatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1918379676]
 unique_name_in_owner = true
@@ -232,7 +233,8 @@ text = "Apply"
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content/RealRamCheck" to="." method="_on_real_ram_toggled"]
-[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content/DesktopNotesCheck" to="." method="_on_desktop_notes_toggled"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/DefaultsButton" to="." method="restore_defaults"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/CancelButton" to="." method="_on_close_requested"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/ApplyButton" to="." method="apply"]
+
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content/DesktopNotesCheck" to="." method="_on_desktop_notes_toggled"]

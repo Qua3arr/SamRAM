@@ -65,6 +65,10 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 			sprite.modulate = Color.GOLD
 			play_animation("WriteNote")
 
+		SamStateMachine.State.RANDOM_EVENT:
+			sprite.modulate = Color.AQUAMARINE
+			play_animation("RandomEvent")
+
 	speech_bubble.react_to_state(new_state)
 
 

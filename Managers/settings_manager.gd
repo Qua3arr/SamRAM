@@ -12,7 +12,8 @@ const DEFAULTS = {
 	"max_fps": 30,
 	"real_ram_limit_mb": 64,
 	"desktop_notes_enabled": false,
-	"desktop_notes_open": false
+	"desktop_notes_open": false,
+	"random_events_enabled": true
 }
 
 var values: Dictionary = DEFAULTS.duplicate()

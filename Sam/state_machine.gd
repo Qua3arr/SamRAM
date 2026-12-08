@@ -12,7 +12,8 @@ enum State {
 	LANDED,
 	EAT_RAM,
 	ANGRY,
-	WRITE_NOTE
+	WRITE_NOTE,
+	RANDOM_EVENT
 }
 
 var current_state: State = State.IDLE
@@ -20,6 +21,8 @@ var current_state: State = State.IDLE
 @onready var action_timer: Timer = $"../ActionTimer"
 
 func set_state(new_state: State) -> void:
+	if current_state == State.RANDOM_EVENT and new_state != State.RANDOM_EVENT:
+		EventManager.cancel_event()
 	action_timer.stop()
 	current_state = new_state
 
@@ -51,11 +54,18 @@ func set_state(new_state: State) -> void:
 		State.WRITE_NOTE:
 			action_timer.start(2.0)
 
+		State.RANDOM_EVENT:
+			action_timer.start(3.0)
+
 	state_changed.emit(current_state)
 
 func choose_action() -> void:
 	if not RamManager.can_steal() and DesktopManager.can_write_note():
 		set_state(State.WRITE_NOTE)
+		return
+
+	if EventManager.try_start_event():
+		set_state(State.RANDOM_EVENT)
 		return
 
 	var chance: float = randf()
@@ -65,7 +75,7 @@ func choose_action() -> void:
 		return
 
 	if RamManager.can_steal():
-		if chance < 0.1 + RamManager.get_steal_chance():
+		if chance < 0.1 + EventManager.get_steal_chance():
 			set_state(State.EAT_RAM)
 			return
 
@@ -83,10 +93,14 @@ func _on_action_timer_timeout() -> void:
 		State.LANDED:
 			set_state(State.IDLE)
 		State.EAT_RAM:
-			RamManager.steal_ram()
+			if RamManager.steal_ram() > 0:
+				EventManager.on_successful_theft()
 			set_state(State.IDLE)
 		State.ANGRY:
 			set_state(State.IDLE)
 		State.WRITE_NOTE:
 			DesktopManager.write_ram_note()
+			set_state(State.IDLE)
+		State.RANDOM_EVENT:
+			EventManager.complete_event()
 			set_state(State.IDLE)

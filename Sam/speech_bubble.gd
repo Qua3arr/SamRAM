@@ -96,6 +96,11 @@ func react_to_state(new_state: int) -> void:
 		SamStateMachine.State.WRITE_NOTE:
 			say("Time to write a letter...")
 
+		SamStateMachine.State.RANDOM_EVENT:
+			var message: String = EventManager.get_message()
+			if not message.is_empty():
+				say(message)
+
 		SamStateMachine.State.SLEEP, SamStateMachine.State.DRAGGED, SamStateMachine.State.THROWN:
 			_on_speech_timer_timeout()
 

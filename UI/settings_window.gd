@@ -13,6 +13,7 @@ class_name SamSettingsWindow
 @onready var real_limit_option: OptionButton = %RealLimitOption
 @onready var desktop_notes_check: CheckButton = %DesktopNotesCheck
 @onready var desktop_open_check: CheckButton = %DesktopOpenCheck
+@onready var random_events_check: CheckButton = %RandomEventsCheck
 
 
 func _ready() -> void:
@@ -44,6 +45,7 @@ func update_fields(data: Dictionary) -> void:
 	desktop_notes_check.set_pressed_no_signal(bool(data["desktop_notes_enabled"]))
 	desktop_open_check.set_pressed_no_signal(bool(data["desktop_notes_open"]))
 	_on_desktop_notes_toggled(desktop_notes_check.button_pressed)
+	random_events_check.set_pressed_no_signal(bool(data["random_events_enabled"]))
 
 
 func restore_defaults() -> void:
@@ -63,7 +65,8 @@ func apply() -> void:
 		"max_fps": fps_option.get_selected_id(),
 		"real_ram_limit_mb": real_limit_option.get_selected_id(),
 		"desktop_notes_enabled": desktop_notes_check.button_pressed,
-		"desktop_notes_open": desktop_notes_check.button_pressed and desktop_open_check.button_pressed
+		"desktop_notes_open": desktop_notes_check.button_pressed and desktop_open_check.button_pressed,
+		"random_events_enabled": random_events_check.button_pressed
 	}
 
 	var error = SettingsManager.save_settings(new_values)
