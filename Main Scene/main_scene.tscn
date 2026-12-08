@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://UI/achievements_window.tscn" id="8_achievements"]
 [ext_resource type="PackedScene" path="res://UI/achievement_toast.tscn" id="9_toast"]
 
+[ext_resource type="PackedScene" path="res://UI/tray_controller.tscn" id="10_tray"]
+
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
 
@@ -21,7 +23,7 @@ position = Vector2(128, 128)
 
 [node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
 force_native = true
-item_count = 16
+item_count = 17
 item_0/text = "SamRAM"
 item_0/id = 100
 item_0/separator = true
@@ -57,8 +59,11 @@ item_13/text = "Achievements"
 item_13/id = 10
 item_14/id = 105
 item_14/separator = true
-item_15/text = "Close SamRAM"
-item_15/id = 8
+item_15/text = "Hide Sam"
+item_15/id = 11
+item_15/disabled = true
+item_16/text = "Close SamRAM"
+item_16/id = 8
 script = ExtResource("3_rpaqd")
 
 [node name="SettingsWindow" parent="." unique_id=999051936 instance=ExtResource("4_i0gsd")]
@@ -75,6 +80,8 @@ script = ExtResource("5_cursor")
 [node name="DesktopController" type="Node" parent="."]
 script = ExtResource("6_desktop")
 
+[node name="TrayController" parent="." instance=ExtResource("10_tray")]
+
 [connection signal="walk_requested" from="Sam" to="." method="_on_sam_walk_requested"]
 [connection signal="action_requested" from="ContextMenu" to="." method="_on_context_menu_action_requested"]
 [connection signal="id_pressed" from="ContextMenu" to="ContextMenu" method="_on_id_pressed"]
@@ -82,3 +89,4 @@ script = ExtResource("6_desktop")
 [connection signal="visibility_changed" from="SettingsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="visibility_changed" from="StatisticsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="visibility_changed" from="AchievementsWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="action_requested" from="TrayController" to="." method="_on_context_menu_action_requested"]

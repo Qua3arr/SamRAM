@@ -37,6 +37,8 @@ var flight_screen: Rect2i
 @onready var action_timer: Timer = $Sam/ActionTimer
 
 var behavior_paused: bool = false
+var sam_hidden: bool = false
+var window_minimized: bool = false
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
@@ -44,6 +46,7 @@ var behavior_paused: bool = false
 @onready var achievement_toast: SamAchievementToast = $AchievementToast
 @onready var cursor_controller: SamCursorController = $CursorController
 @onready var desktop_controller: SamDesktopController = $DesktopController
+@onready var tray_controller: SamTrayController = $TrayController
 
 func _ready() -> void:
 	var window = get_window()
@@ -60,13 +63,21 @@ func _ready() -> void:
 	current_position = Vector2(window.position)
 	target = current_position
 	
-	AchievementManager.achievements_unlocked.connect(achievement_toast.show_unlocks)
+	AchievementManager.achievements_unlocked.connect(_on_achievements_unlocked)
 	AchievementManager.notifications_changed.connect(achievement_toast.set_notifications)
 	SettingsManager.settings_changed.connect(apply_settings)
 	apply_settings()
+	var hide_index: int = context_menu.get_item_index(SamContextMenu.Action.TOGGLE_VISIBILITY)
+	if hide_index >= 0:
+		context_menu.set_item_disabled(hide_index, not tray_controller.available)
+	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
 
 
 func _process(delta: float) -> void:
+	# Check the actual native window mode, not focus or Node2D visibility.
+	# Minimized Windows windows can report off-screen positions.
+	if _sync_window_minimized() or window_minimized:
+		return
 	var before: Vector2i = get_window().position
 	var manual_before: bool = is_dragging or is_throwing
 	_update_behavior(delta)
@@ -76,7 +87,7 @@ func _process(delta: float) -> void:
 
 
 func _update_behavior(delta: float) -> void:
-	var blocked: bool = context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or behavior_paused
+	var blocked: bool = _behavior_blocked()
 	var allowed: bool = not blocked and not is_dragging and not is_throwing
 	if desktop_controller.update(delta, allowed):
 		cursor_controller.update(delta, false)
@@ -149,7 +160,7 @@ func setup_mouse_passthrough() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventMouseButton:
+	if sam_hidden or window_minimized or not event is InputEventMouseButton:
 		return
 
 	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
@@ -294,6 +305,7 @@ func get_character_rect() -> Rect2:
 
 
 func _on_context_menu_action_requested(action: int) -> void:
+	_sync_window_minimized()
 	match action:
 		SamContextMenu.Action.SLEEP:
 			stop_movement()
@@ -311,36 +323,52 @@ func _on_context_menu_action_requested(action: int) -> void:
 
 			sam.state_machine.set_state(SamStateMachine.State.IDLE)
 
+		SamContextMenu.Action.TOGGLE_VISIBILITY:
+			if window_minimized:
+				get_window().mode = Window.MODE_WINDOWED
+				if sam_hidden:
+					_set_sam_hidden(false)
+				_sync_window_minimized()
+			else:
+				_set_sam_hidden(not sam_hidden)
+
 		SamContextMenu.Action.STOP_REAL:
-			RamManager.configure_mode(false, RamManager.real_limit_mb)
+			if RamManager.real_mode:
+				RamManager.configure_mode(false, RamManager.real_limit_mb)
 
 		SamContextMenu.Action.EXIT:
+			stop_movement()
+			if RamManager.real_mode:
+				RamManager.configure_mode(false, RamManager.real_limit_mb)
+			StatisticsManager.save_progress()
 			get_tree().quit()
+			return
 		
 		SamContextMenu.Action.RELEASE_RAM:
 			RamManager.confiscate_ram()
-			if not is_throwing and not is_dragging and not behavior_paused:
+			if not is_throwing and not is_dragging and not behavior_paused and not sam_hidden and not window_minimized:
 				stop_movement()
 				sam.state_machine.set_state(SamStateMachine.State.ANGRY)
 		
 		SamContextMenu.Action.TALK:
-			if not is_throwing and not is_dragging:
+			if not is_throwing and not is_dragging and not sam_hidden and not window_minimized:
 				sam.speech_bubble.say_random()
 				
 		SamContextMenu.Action.SETTINGS:
-			settings_window.open_settings.call_deferred()
+			_open_utility_window.call_deferred(settings_window)
 
 		SamContextMenu.Action.STATISTICS:
-			statistics_window.open_statistics.call_deferred()
+			_open_utility_window.call_deferred(statistics_window)
 
 		SamContextMenu.Action.ACHIEVEMENTS:
-			achievements_window.open_achievements.call_deferred()
+			_open_utility_window.call_deferred(achievements_window)
 		
 	_on_context_menu_visibility_changed()
+	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
 
 
 func _on_context_menu_visibility_changed() -> void:
-	action_timer.paused = (context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or behavior_paused)
+	action_timer.paused = _behavior_blocked()
 	if context_menu.visible:
 		desktop_controller.cancel()
 		cursor_controller.cancel()
@@ -362,13 +390,7 @@ func stop_movement() -> void:
 
 
 func _on_settings_window_visibility_changed() -> void:
-	action_timer.paused = (
-		context_menu.visible
-		or settings_window.visible
-		or statistics_window.visible
-		or achievements_window.visible
-		or behavior_paused
-	)
+	action_timer.paused = _behavior_blocked()
 
 	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
 		desktop_controller.cancel()
@@ -381,7 +403,7 @@ func apply_settings() -> void:
 
 	Engine.max_fps = int(data["max_fps"])
 	
-	get_window().always_on_top = bool(data["always_on_top"])
+	get_window().always_on_top = not sam_hidden and bool(data["always_on_top"])
 	sam.speech_bubble.always_on_top = bool(data["always_on_top"])
 
 	if not data["speech_enabled"]:
@@ -394,3 +416,88 @@ func apply_settings() -> void:
 	if not data["throw_enabled"] and is_throwing:
 		stop_movement()
 		sam.finish_drag()
+
+
+func _behavior_blocked() -> bool:
+	return window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible
+
+
+func _sync_window_minimized() -> bool:
+	var minimized_now: bool = DisplayServer.window_get_mode(get_window().get_window_id()) == DisplayServer.WINDOW_MODE_MINIMIZED
+	if minimized_now == window_minimized:
+		return false
+	window_minimized = minimized_now
+	if window_minimized:
+		# Stop all pet actions and separate floating windows on taskbar minimize.
+		stop_movement()
+		sam.state_machine.set_state(SamStateMachine.State.IDLE)
+		sam.speech_bubble._on_speech_timer_timeout()
+		achievement_toast.set_notifications(false)
+		if context_menu.visible:
+			context_menu.hide()
+		if RamManager.real_mode:
+			RamManager.configure_mode(false, RamManager.real_limit_mb)
+		StatisticsManager.save_progress()
+	else:
+		# Resync movement after the OS restores the native window.
+		current_position = Vector2(get_window().position)
+		target = current_position
+	_on_context_menu_visibility_changed()
+	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
+	return true
+
+
+func _set_sam_hidden(hidden: bool) -> void:
+	if not tray_controller.available or sam_hidden == hidden:
+		return
+	sam_hidden = hidden
+	var window: Window = get_window()
+	if hidden:
+		stop_movement()
+		sam.state_machine.set_state(SamStateMachine.State.IDLE)
+		sam.speech_bubble._on_speech_timer_timeout()
+		achievement_toast.set_notifications(false)
+		# Leave the root native window alive so its utility windows still work.
+		# Its contents are invisible and the entire window passes mouse clicks through.
+		sam.hide()
+		window.mouse_passthrough_polygon = PackedVector2Array()
+		window.mouse_passthrough = true
+		window.always_on_top = false
+		if RamManager.real_mode:
+			RamManager.configure_mode(false, RamManager.real_limit_mb)
+		StatisticsManager.save_progress()
+	else:
+		sam.show()
+		setup_mouse_passthrough()
+		window.always_on_top = bool(SettingsManager.values["always_on_top"])
+		# Respect an existing explicit Pause; hiding is an independent state.
+		current_position = Vector2(window.position)
+		target = current_position
+	_on_context_menu_visibility_changed()
+	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
+
+
+func _on_achievements_unlocked(titles: PackedStringArray) -> void:
+	if not sam_hidden and not window_minimized:
+		achievement_toast.show_unlocks(titles)
+
+
+func _open_utility_window(window: Window) -> void:
+	if window.visible:
+		window.grab_focus()
+		return
+	# Avoid overlapping utility windows. A visible settings dialog is not
+	# discarded by a tray click: the user must apply or cancel it first.
+	if settings_window.visible and window != settings_window:
+		settings_window.grab_focus()
+		return
+	if statistics_window.visible:
+		statistics_window.hide()
+	if achievements_window.visible:
+		achievements_window.hide()
+	if window == settings_window:
+		settings_window.open_settings()
+	elif window == statistics_window:
+		statistics_window.open_statistics()
+	elif window == achievements_window:
+		achievements_window.open_achievements()

@@ -46,8 +46,15 @@ func _ready() -> void:
 	_on_speech_timer_timeout()
 
 
+func _can_show_speech() -> bool:
+	var main_window: Window = get_tree().root
+	return (bool(SettingsManager.values["speech_enabled"])
+		and (get_parent() as Node2D).is_visible_in_tree()
+		and DisplayServer.window_get_mode(main_window.get_window_id()) != DisplayServer.WINDOW_MODE_MINIMIZED)
+
+
 func say(message: String) -> void:
-	if not SettingsManager.values["speech_enabled"]:
+	if not _can_show_speech():
 		return
 	label.text = message
 
@@ -59,6 +66,9 @@ func say(message: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	if not _can_show_speech():
+		_on_speech_timer_timeout()
+		return
 	update_position()
 
 
