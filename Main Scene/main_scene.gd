@@ -40,6 +40,8 @@ var behavior_paused: bool = false
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
+@onready var achievements_window: SamAchievementsWindow = $AchievementsWindow
+@onready var achievement_toast: SamAchievementToast = $AchievementToast
 @onready var cursor_controller: SamCursorController = $CursorController
 @onready var desktop_controller: SamDesktopController = $DesktopController
 
@@ -58,6 +60,8 @@ func _ready() -> void:
 	current_position = Vector2(window.position)
 	target = current_position
 	
+	AchievementManager.achievements_unlocked.connect(achievement_toast.show_unlocks)
+	AchievementManager.notifications_changed.connect(achievement_toast.set_notifications)
 	SettingsManager.settings_changed.connect(apply_settings)
 	apply_settings()
 
@@ -72,7 +76,7 @@ func _process(delta: float) -> void:
 
 
 func _update_behavior(delta: float) -> void:
-	var blocked: bool = context_menu.visible or settings_window.visible or statistics_window.visible or behavior_paused
+	var blocked: bool = context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or behavior_paused
 	var allowed: bool = not blocked and not is_dragging and not is_throwing
 	if desktop_controller.update(delta, allowed):
 		cursor_controller.update(delta, false)
@@ -148,7 +152,7 @@ func _input(event: InputEvent) -> void:
 	if not event is InputEventMouseButton:
 		return
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
 		return
 
 	match event.button_index:
@@ -328,12 +332,15 @@ func _on_context_menu_action_requested(action: int) -> void:
 
 		SamContextMenu.Action.STATISTICS:
 			statistics_window.open_statistics.call_deferred()
+
+		SamContextMenu.Action.ACHIEVEMENTS:
+			achievements_window.open_achievements.call_deferred()
 		
 	_on_context_menu_visibility_changed()
 
 
 func _on_context_menu_visibility_changed() -> void:
-	action_timer.paused = (context_menu.visible or settings_window.visible or statistics_window.visible or behavior_paused)
+	action_timer.paused = (context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or behavior_paused)
 	if context_menu.visible:
 		desktop_controller.cancel()
 		cursor_controller.cancel()
@@ -359,10 +366,11 @@ func _on_settings_window_visibility_changed() -> void:
 		context_menu.visible
 		or settings_window.visible
 		or statistics_window.visible
+		or achievements_window.visible
 		or behavior_paused
 	)
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
 		desktop_controller.cancel()
 		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()

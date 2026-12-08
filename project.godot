@@ -23,6 +23,7 @@ RamManager="*uid://daxvk1t7kpt52"
 SettingsManager="*uid://4wf6foxvux6n"
 DesktopManager="*res://Managers/desktop_manager.gd"
 EventManager="*res://Managers/event_manager.gd"
+AchievementManager="*res://Managers/achievement_manager.gd"
 
 [display]
 

@@ -24,6 +24,8 @@ const DEFAULTS: Dictionary = {
 }
 
 var values: Dictionary = DEFAULTS.duplicate()
+var achievement_unlocks: Dictionary = {}
+var achievement_notifications: bool = true
 var last_save_error: Error = OK
 var load_warning: String = ""
 var _last_tick_ms: int = 0
@@ -40,6 +42,8 @@ func _ready() -> void:
 
 func load_progress() -> void:
 	values = DEFAULTS.duplicate()
+	achievement_unlocks = {}
+	achievement_notifications = true
 	var cfg := ConfigFile.new()
 	var error: Error = cfg.load(SAVE_PATH)
 	if error != OK:
@@ -55,6 +59,14 @@ func load_progress() -> void:
 			var number: float = float(value)
 			if is_finite(number) and number >= 0.0:
 				values[key] = number
+	var saved_unlocks: Variant = cfg.get_value("Achievements", "unlocked", {})
+	if saved_unlocks is Dictionary:
+		for key in saved_unlocks:
+			if key is String and saved_unlocks[key] is int and int(saved_unlocks[key]) > 0:
+				achievement_unlocks[key] = saved_unlocks[key]
+	var saved_notifications: Variant = cfg.get_value("Achievements", "notifications", true)
+	if saved_notifications is bool:
+		achievement_notifications = saved_notifications
 	values["greed"] = clampi(int(values["greed"]), 0, 100)
 	values["virtual_current_mb"] = clampi(int(values["virtual_current_mb"]), 0, 4096)
 	values["virtual_peak_mb"] = clampi(maxi(int(values["virtual_peak_mb"]), int(values["virtual_current_mb"])), 0, 4096)
@@ -64,9 +76,11 @@ func load_progress() -> void:
 func save_progress() -> Error:
 	_update_runtime()
 	var cfg := ConfigFile.new()
-	cfg.set_value("Meta", "version", 1)
+	cfg.set_value("Meta", "version", 2)
 	for key in DEFAULTS:
 		cfg.set_value("Progress", key, values[key])
+	cfg.set_value("Achievements", "unlocked", achievement_unlocks)
+	cfg.set_value("Achievements", "notifications", achievement_notifications)
 	# Write to a temporary file before replacing the old save.
 	var error: Error = cfg.save(TEMP_PATH)
 	if error == OK:

@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://Sam/desktop_controller.gd" id="6_desktop"]
 
 [ext_resource type="PackedScene" path="res://UI/statistics_window.tscn" id="7_stats"]
+[ext_resource type="PackedScene" path="res://UI/achievements_window.tscn" id="8_achievements"]
+[ext_resource type="PackedScene" path="res://UI/achievement_toast.tscn" id="9_toast"]
 
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
@@ -19,7 +21,7 @@ position = Vector2(128, 128)
 
 [node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
 force_native = true
-item_count = 15
+item_count = 16
 item_0/text = "SamRAM"
 item_0/id = 100
 item_0/separator = true
@@ -51,15 +53,21 @@ item_11/text = "Settings"
 item_11/id = 6
 item_12/text = "Statistics"
 item_12/id = 7
-item_13/id = 105
-item_13/separator = true
-item_14/text = "Close SamRAM"
-item_14/id = 8
+item_13/text = "Achievements"
+item_13/id = 10
+item_14/id = 105
+item_14/separator = true
+item_15/text = "Close SamRAM"
+item_15/id = 8
 script = ExtResource("3_rpaqd")
 
 [node name="SettingsWindow" parent="." unique_id=999051936 instance=ExtResource("4_i0gsd")]
 
 [node name="StatisticsWindow" parent="." instance=ExtResource("7_stats")]
+
+[node name="AchievementsWindow" parent="." instance=ExtResource("8_achievements")]
+
+[node name="AchievementToast" parent="." instance=ExtResource("9_toast")]
 
 [node name="CursorController" type="Node" parent="."]
 script = ExtResource("5_cursor")
@@ -73,3 +81,4 @@ script = ExtResource("6_desktop")
 [connection signal="visibility_changed" from="ContextMenu" to="." method="_on_context_menu_visibility_changed"]
 [connection signal="visibility_changed" from="SettingsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="visibility_changed" from="StatisticsWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="visibility_changed" from="AchievementsWindow" to="." method="_on_settings_window_visibility_changed"]

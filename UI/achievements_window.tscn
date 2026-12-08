@@ -1,0 +1,483 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://UI/achievements_window.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.12549, 0.14118, 0.17255, 1)
+
+[node name="AchievementsWindow" type="Window"]
+title = "SamRAM Achievements"
+size = Vector2i(530, 560)
+min_size = Vector2i(470, 400)
+max_size = Vector2i(700, 700)
+visible = false
+wrap_controls = false
+transient = true
+force_native = true
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Summary" type="Label" parent="Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0 / 12 unlocked"
+
+[node name="Overall" type="ProgressBar" parent="Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+max_value = 12.0
+show_percentage = false
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Margin/Content/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="first_byte" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/first_byte/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "First Byte"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/first_byte/Header"]
+layout_mode = 2
+text = "0 / 1"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Steal RAM for the first time."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 1.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+layout_mode = 2
+
+[node name="rampocalypse" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "RAMpocalypse"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse/Header"]
+layout_mode = 2
+text = "0 / 4096"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Reach 4 GB of virtual RAM at once."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 4096.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
+layout_mode = 2
+
+[node name="greed" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/greed"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/greed/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "Unlimited Greed"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/greed/Header"]
+layout_mode = 2
+text = "0 / 100"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/greed"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Reach 100% greed."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/greed"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 100.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/greed"]
+layout_mode = 2
+
+[node name="frequent_flyer" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "Frequent Flyer"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer/Header"]
+layout_mode = 2
+text = "0 / 50"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Throw Sam 50 times."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 50.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
+layout_mode = 2
+
+[node name="cursor" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/cursor/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "My Cursor Now"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/cursor/Header"]
+layout_mode = 2
+text = "0 / 10"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Successfully move the cursor 10 times."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 10.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
+layout_mode = 2
+
+[node name="note" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/note"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/note/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "Dear Human"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/note/Header"]
+layout_mode = 2
+text = "0 / 1"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/note"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Create your first desktop note."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/note"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 1.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/note"]
+layout_mode = 2
+
+[node name="explorer" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/explorer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "Explorer"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/explorer/Header"]
+layout_mode = 2
+text = "0 / 5"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Open 5 approved desktop folders."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 5.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
+layout_mode = 2
+
+[node name="agi" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/agi"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/agi/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "AGI Soon"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/agi/Header"]
+layout_mode = 2
+text = "0 / 102400"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/agi"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Steal 100 GB of virtual RAM in total."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/agi"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 102400.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/agi"]
+layout_mode = 2
+
+[node name="confiscation" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/confiscation/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "Give It Back!"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/confiscation/Header"]
+layout_mode = 2
+text = "0 / 10"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Confiscate RAM 10 times."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 10.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
+layout_mode = 2
+
+[node name="walk" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/walk"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/walk/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "World Traveler"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/walk/Header"]
+layout_mode = 2
+text = "0 / 100000"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/walk"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Walk 100,000 pixels autonomously."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/walk"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 100000.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/walk"]
+layout_mode = 2
+
+[node name="events" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/events"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/events/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "Drama Queen"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/events/Header"]
+layout_mode = 2
+text = "0 / 25"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/events"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Complete 25 random events."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/events"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 25.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/events"]
+layout_mode = 2
+
+[node name="runtime" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/runtime/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "Always Online"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/runtime/Header"]
+layout_mode = 2
+text = "0 / 3600"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Run SamRAM for 1 hour in total."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 3600.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
+layout_mode = 2
+
+[node name="Notifications" type="CheckButton" parent="Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show achievement notifications"
+button_pressed = true
+
+[node name="SaveStatus" type="Label" parent="Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Progress is saved automatically."
+theme_override_font_sizes/font_size = 14
+
+[node name="CloseButton" type="Button" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_horizontal = 8
+custom_minimum_size = Vector2(90, 0)
+text = "Close"
+
+[node name="RefreshTimer" type="Timer" parent="."]
+autostart = true
+wait_time = 1.0
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="pressed" from="Panel/Margin/Content/CloseButton" to="." method="_on_close_requested"]
+[connection signal="toggled" from="Panel/Margin/Content/Notifications" to="." method="_on_notifications_toggled"]
+[connection signal="timeout" from="RefreshTimer" to="." method="_on_refresh_timer_timeout"]

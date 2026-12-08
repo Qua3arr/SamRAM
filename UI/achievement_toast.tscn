@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://UI/achievement_toast.gd" id="1_toast"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+bg_color = Color(0.12549, 0.14118, 0.17255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.64, 0.28, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[node name="AchievementToast" type="Window"]
+size = Vector2i(320, 84)
+visible = false
+wrap_controls = false
+unresizable = true
+borderless = true
+always_on_top = true
+unfocusable = true
+mouse_passthrough = true
+force_native = true
+script = ExtResource("1_toast")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 3
+
+[node name="Heading" type="Label" parent="Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.78, 0.37, 1)
+text = "ACHIEVEMENT UNLOCKED"
+horizontal_alignment = 1
+
+[node name="Reward" type="Label" parent="Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "First Byte"
+horizontal_alignment = 1
+
+[node name="ToastTimer" type="Timer" parent="."]
+wait_time = 3.5
+one_shot = true
+
+[connection signal="timeout" from="ToastTimer" to="." method="_on_toast_timer_timeout"]
