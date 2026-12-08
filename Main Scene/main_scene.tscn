@@ -4,8 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://hofktgqaglt2" path="res://Sam/sam.tscn" id="2_el5ou"]
 [ext_resource type="Script" uid="uid://dunj5ndx3q6p5" path="res://UI/context_menu.gd" id="3_rpaqd"]
 [ext_resource type="PackedScene" uid="uid://cs70t0tiyne7j" path="res://UI/settings_window.tscn" id="4_i0gsd"]
-[ext_resource type="Script" uid="uid://ysb6g3vlcxrh" path="res://Sam/cursor_controller.gd" id="5_cursor"]
-[ext_resource type="Script" uid="uid://bp2b13rtiw284" path="res://Sam/desktop_controller.gd" id="6_desktop"]
+
+[ext_resource type="Script" path="res://Sam/cursor_controller.gd" id="5_cursor"]
+
+[ext_resource type="Script" path="res://Sam/desktop_controller.gd" id="6_desktop"]
+
+[ext_resource type="PackedScene" path="res://UI/statistics_window.tscn" id="7_stats"]
 
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
@@ -45,9 +49,8 @@ item_10/id = 104
 item_10/separator = true
 item_11/text = "Settings"
 item_11/id = 6
-item_12/text = "Stats"
+item_12/text = "Statistics"
 item_12/id = 7
-item_12/disabled = true
 item_13/id = 105
 item_13/separator = true
 item_14/text = "Close SamRAM"
@@ -56,10 +59,12 @@ script = ExtResource("3_rpaqd")
 
 [node name="SettingsWindow" parent="." unique_id=999051936 instance=ExtResource("4_i0gsd")]
 
-[node name="CursorController" type="Node" parent="." unique_id=2011442908]
+[node name="StatisticsWindow" parent="." instance=ExtResource("7_stats")]
+
+[node name="CursorController" type="Node" parent="."]
 script = ExtResource("5_cursor")
 
-[node name="DesktopController" type="Node" parent="." unique_id=408770151]
+[node name="DesktopController" type="Node" parent="."]
 script = ExtResource("6_desktop")
 
 [connection signal="walk_requested" from="Sam" to="." method="_on_sam_walk_requested"]
@@ -67,3 +72,4 @@ script = ExtResource("6_desktop")
 [connection signal="id_pressed" from="ContextMenu" to="ContextMenu" method="_on_id_pressed"]
 [connection signal="visibility_changed" from="ContextMenu" to="." method="_on_context_menu_visibility_changed"]
 [connection signal="visibility_changed" from="SettingsWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="visibility_changed" from="StatisticsWindow" to="." method="_on_settings_window_visibility_changed"]

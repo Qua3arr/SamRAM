@@ -48,6 +48,7 @@ func write_ram_note() -> bool:
 		push_warning("SamRAM: Note write failed: " + str(write_error))
 		return false
 
+	StatisticsManager.increment("notes")
 	note_written.emit(path)
 	print("SamRAM: RAM note created.")
 
@@ -88,4 +89,6 @@ func open_allowed_folder(folder_name: String) -> bool:
 	var result: Error = OS.shell_open(path)
 	if result != OK:
 		push_warning("[Desktop] Cannot open folder: " + str(result))
+	if result == OK:
+		StatisticsManager.increment("folders")
 	return result == OK

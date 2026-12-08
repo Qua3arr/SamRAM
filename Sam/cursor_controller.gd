@@ -1,7 +1,7 @@
 extends Node
 class_name SamCursorController
 
-@export var idle_before_grab: float = 15.0
+@export var idle_before_grab: float = 3.0
 @export var chase_radius: float = 320.0
 @export var chase_speed: float = 190.0
 @export var escape_speed: float = 240.0
@@ -27,6 +27,7 @@ var expected_mouse: Vector2i
 var grab_start: Vector2i
 var grab_window_start: Vector2i
 var grab_offset: Vector2i
+var _grab_counted: bool = false
 
 
 func _ready() -> void:
@@ -222,6 +223,7 @@ func begin_grab(mouse: Vector2i) -> void:
 	if absf(displacement) < 12.0:
 		cancel()
 		return
+	_grab_counted = false
 	grab_start = mouse
 	expected_mouse = mouse
 	grab_window_start = window.position
@@ -247,6 +249,9 @@ func update_grab(mouse: Vector2i) -> void:
 		if DisplayServer.mouse_get_position() != desired:
 			cancel()
 			return
+		if not _grab_counted:
+			StatisticsManager.increment("cursor_grabs")
+			_grab_counted = true
 		expected_mouse = desired
 		last_mouse = desired
 		window.position = grab_window_start + displacement

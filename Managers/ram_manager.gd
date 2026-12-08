@@ -29,6 +29,11 @@ var _session_elapsed: float = 0.0
 
 
 func _ready() -> void:
+	# Restore simulated progress only. Real allocations always start empty.
+	stolen_ram = int(StatisticsManager.values["virtual_current_mb"])
+	greed = int(StatisticsManager.values["greed"])
+	total_stolen_ram = int(StatisticsManager.values["virtual_total_mb"]) + int(StatisticsManager.values["real_total_mb"])
+	confiscations = int(StatisticsManager.values["confiscations"])
 	set_process(false)
 
 
@@ -109,6 +114,7 @@ func steal_ram() -> int:
 	stolen_ram += amount
 	total_stolen_ram += amount
 	greed = mini(greed + 5, MAX_GREED)
+	StatisticsManager.record_theft(amount, stolen_ram, real_mode, greed)
 
 	ram_changed.emit(stolen_ram)
 	greed_changed.emit(greed)
@@ -123,12 +129,15 @@ func confiscate_ram() -> void:
 	if stolen_ram == 0:
 		return
 	confiscations += 1
+	StatisticsManager.increment("confiscations")
 	_clear_current_ram()
 	print("RAM confiscated!")
 
 
 func _clear_current_ram() -> void:
 	_blocks.clear()
+	if not real_mode:
+		StatisticsManager.clear_virtual_ram()
 	stolen_ram = 0
 	ram_changed.emit(stolen_ram)
 

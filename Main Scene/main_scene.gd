@@ -39,6 +39,7 @@ var flight_screen: Rect2i
 var behavior_paused: bool = false
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
+@onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
 @onready var cursor_controller: SamCursorController = $CursorController
 @onready var desktop_controller: SamDesktopController = $DesktopController
 
@@ -62,7 +63,16 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var blocked: bool = context_menu.visible or settings_window.visible or behavior_paused
+	var before: Vector2i = get_window().position
+	var manual_before: bool = is_dragging or is_throwing
+	_update_behavior(delta)
+	# Count only autonomous movement, not drag/throw distance.
+	if not manual_before and not is_dragging and not is_throwing:
+		StatisticsManager.record_distance(Vector2(before).distance_to(Vector2(get_window().position)))
+
+
+func _update_behavior(delta: float) -> void:
+	var blocked: bool = context_menu.visible or settings_window.visible or statistics_window.visible or behavior_paused
 	var allowed: bool = not blocked and not is_dragging and not is_throwing
 	if desktop_controller.update(delta, allowed):
 		cursor_controller.update(delta, false)
@@ -138,7 +148,7 @@ func _input(event: InputEvent) -> void:
 	if not event is InputEventMouseButton:
 		return
 
-	if context_menu.visible or settings_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible:
 		return
 
 	match event.button_index:
@@ -187,6 +197,7 @@ func finish_drag() -> void:
 
 	is_dragging = false
 	is_throwing = true
+	StatisticsManager.increment("throws")
 
 	current_position = Vector2(get_window().position)
 	velocity = drag_velocity * throw_multiplier
@@ -314,12 +325,15 @@ func _on_context_menu_action_requested(action: int) -> void:
 				
 		SamContextMenu.Action.SETTINGS:
 			settings_window.open_settings.call_deferred()
+
+		SamContextMenu.Action.STATISTICS:
+			statistics_window.open_statistics.call_deferred()
 		
 	_on_context_menu_visibility_changed()
 
 
 func _on_context_menu_visibility_changed() -> void:
-	action_timer.paused = (context_menu.visible or settings_window.visible or behavior_paused)
+	action_timer.paused = (context_menu.visible or settings_window.visible or statistics_window.visible or behavior_paused)
 	if context_menu.visible:
 		desktop_controller.cancel()
 		cursor_controller.cancel()
@@ -344,10 +358,11 @@ func _on_settings_window_visibility_changed() -> void:
 	action_timer.paused = (
 		context_menu.visible
 		or settings_window.visible
+		or statistics_window.visible
 		or behavior_paused
 	)
 
-	if context_menu.visible or settings_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible:
 		desktop_controller.cancel()
 		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()

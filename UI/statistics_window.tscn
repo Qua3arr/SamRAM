@@ -1,0 +1,253 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://UI/statistics_window.gd" id="1_stats"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.1254902, 0.14117648, 0.17254902, 1)
+
+[node name="StatisticsWindow" type="Window"]
+title = "SamRAM Statistics"
+size = Vector2i(500, 530)
+min_size = Vector2i(420, 400)
+max_size = Vector2i(700, 700)
+visible = false
+wrap_controls = false
+transient = true
+force_native = true
+script = ExtResource("1_stats")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Panel/Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Lifetime statistics"
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Panel/Margin/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 9
+columns = 2
+
+[node name="VirtualCurrentLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Current virtual RAM"
+
+[node name="VirtualCurrent" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="GreedLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Greed"
+
+[node name="Greed" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="VirtualTotalLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Lifetime virtual RAM"
+
+[node name="VirtualTotal" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="VirtualPeakLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Peak virtual RAM"
+
+[node name="VirtualPeak" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="RealTotalLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Lifetime real demo RAM"
+
+[node name="RealTotal" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="RealPeakLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Peak real demo RAM"
+
+[node name="RealPeak" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="TheftsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Successful thefts"
+
+[node name="Thefts" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="ConfiscationsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RAM confiscations"
+
+[node name="Confiscations" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="ThrowsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Throws"
+
+[node name="Throws" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="DistanceLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Autonomous distance"
+
+[node name="Distance" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="NotesLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Notes created"
+
+[node name="Notes" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="CursorGrabsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Successful cursor grabs"
+
+[node name="CursorGrabs" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="FoldersLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Folders opened"
+
+[node name="Folders" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="EventsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Completed random events"
+
+[node name="Events" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="SessionsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sessions"
+
+[node name="Sessions" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="RuntimeLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Total runtime"
+
+[node name="Runtime" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content"]
+layout_mode = 2
+
+[node name="SaveStatus" type="Label" parent="Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+text = "Autosave every 15 seconds and on exit."
+
+[node name="CloseButton" type="Button" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_horizontal = 8
+custom_minimum_size = Vector2(90, 0)
+text = "Close"
+
+[node name="RefreshTimer" type="Timer" parent="."]
+autostart = true
+wait_time = 1.0
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="pressed" from="Panel/Margin/Content/CloseButton" to="." method="_on_close_requested"]
+[connection signal="timeout" from="RefreshTimer" to="." method="_on_refresh_timer_timeout"]

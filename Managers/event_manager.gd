@@ -19,6 +19,7 @@ var _last_event: Event = Event.NONE
 
 
 func _ready() -> void:
+	completed_events = int(StatisticsManager.values["events"])
 	SettingsManager.settings_changed.connect(_on_settings_changed)
 	RamManager.ram_changed.connect(_on_ram_changed)
 	_schedule(FIRST_DELAY_MIN, FIRST_DELAY_MAX)
@@ -77,6 +78,7 @@ func complete_event() -> void:
 			_agi_announced = true
 
 	completed_events += 1
+	StatisticsManager.increment("events")
 	_last_event = current_event
 	print("SamRAM event: ", Event.keys()[current_event])
 	current_event = Event.NONE
