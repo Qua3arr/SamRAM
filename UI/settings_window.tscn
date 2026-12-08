@@ -209,6 +209,36 @@ theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 text = "When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional."
 
+[node name="FolderSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+layout_mode = 2
+
+[node name="FolderTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Folder visits"
+
+[node name="FolderOpenCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Allow folder visits (session only)"
+
+[node name="FolderNameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+layout_mode = 2
+text = "Desktop folder name"
+
+[node name="FolderNameInput" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "e.g. SamRAM Test"
+max_length = 128
+
+[node name="FolderNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
+autowrap_mode = 3
+text = "Windows only. Sam may walk to this folder's desktop icon and open it once per session. No files are modified. A folder must be a direct child of your desktop."
+
 [node name="Cursor" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
 layout_mode = 2
 horizontal_scroll_mode = 0

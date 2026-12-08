@@ -57,3 +57,35 @@ func write_ram_note() -> bool:
 			push_warning("SamRAM: Cannot open note: " + str(open_error))
 
 	return true
+
+
+# Only direct, existing, explicitly named desktop folders are permitted.
+func get_allowed_folder(folder_name: String) -> String:
+	if OS.get_name() != "Windows" or folder_name.is_empty() or folder_name.length() > 128:
+		return ""
+	if folder_name in [".", ".."] or folder_name.ends_with("."):
+		return ""
+	for forbidden in ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"]:
+		if folder_name.contains(forbidden):
+			return ""
+	var desktop: String = OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP)
+	if desktop.is_empty() or not desktop.is_absolute_path():
+		return ""
+	var directory := DirAccess.open(desktop)
+	if directory == null or not directory.dir_exists(folder_name) or directory.is_link(folder_name):
+		return ""
+	return desktop.path_join(folder_name)
+
+
+func open_allowed_folder(folder_name: String) -> bool:
+	if not SettingsManager.desktop_folder_open_enabled:
+		return false
+	if folder_name != str(SettingsManager.values["desktop_folder_name"]):
+		return false
+	var path: String = get_allowed_folder(folder_name)
+	if path.is_empty():
+		return false
+	var result: Error = OS.shell_open(path)
+	if result != OK:
+		push_warning("[Desktop] Cannot open folder: " + str(result))
+	return result == OK

@@ -16,7 +16,10 @@ enum State {
 	RANDOM_EVENT,
 	CHASE_CURSOR,
 	RUN_AWAY,
-	GRAB_CURSOR
+	GRAB_CURSOR,
+	FIND_FOLDER,
+	WALK_TO_FOLDER,
+	OPEN_FOLDER
 }
 
 var current_state: State = State.IDLE

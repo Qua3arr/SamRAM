@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://hofktgqaglt2" path="res://Sam/sam.tscn" id="2_el5ou"]
 [ext_resource type="Script" uid="uid://dunj5ndx3q6p5" path="res://UI/context_menu.gd" id="3_rpaqd"]
 [ext_resource type="PackedScene" uid="uid://cs70t0tiyne7j" path="res://UI/settings_window.tscn" id="4_i0gsd"]
-
-[ext_resource type="Script" path="res://Sam/cursor_controller.gd" id="5_cursor"]
+[ext_resource type="Script" uid="uid://ysb6g3vlcxrh" path="res://Sam/cursor_controller.gd" id="5_cursor"]
+[ext_resource type="Script" uid="uid://bp2b13rtiw284" path="res://Sam/desktop_controller.gd" id="6_desktop"]
 
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
@@ -56,8 +56,11 @@ script = ExtResource("3_rpaqd")
 
 [node name="SettingsWindow" parent="." unique_id=999051936 instance=ExtResource("4_i0gsd")]
 
-[node name="CursorController" type="Node" parent="."]
+[node name="CursorController" type="Node" parent="." unique_id=2011442908]
 script = ExtResource("5_cursor")
+
+[node name="DesktopController" type="Node" parent="." unique_id=408770151]
+script = ExtResource("6_desktop")
 
 [connection signal="walk_requested" from="Sam" to="." method="_on_sam_walk_requested"]
 [connection signal="action_requested" from="ContextMenu" to="." method="_on_context_menu_action_requested"]

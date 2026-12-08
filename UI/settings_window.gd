@@ -16,6 +16,8 @@ class_name SamSettingsWindow
 @onready var random_events_check: CheckButton = %RandomEventsCheck
 @onready var cursor_check: CheckButton = %CursorCheck
 @onready var cursor_grab_check: CheckButton = %CursorGrabCheck
+@onready var folder_open_check: CheckButton = %FolderOpenCheck
+@onready var folder_name_input: LineEdit = %FolderNameInput
 
 
 func _ready() -> void:
@@ -28,6 +30,7 @@ func open_settings() -> void:
 	real_ram_check.set_pressed_no_signal(RamManager.real_mode)
 	_on_real_ram_toggled(RamManager.real_mode)
 	cursor_grab_check.set_pressed_no_signal(SettingsManager.cursor_grab_enabled and cursor_check.button_pressed)
+	folder_open_check.set_pressed_no_signal(SettingsManager.desktop_folder_open_enabled)
 	status_label.text = RamManager.last_stop_reason
 
 	popup_centered()
@@ -51,17 +54,23 @@ func update_fields(data: Dictionary) -> void:
 	random_events_check.set_pressed_no_signal(bool(data["random_events_enabled"]))
 	cursor_check.set_pressed_no_signal(bool(data["cursor_interactions_enabled"]))
 	_on_cursor_toggled(cursor_check.button_pressed)
+	folder_name_input.text = str(data["desktop_folder_name"])
 
 
 func restore_defaults() -> void:
 	update_fields(SettingsManager.get_defaults())
 	cursor_grab_check.set_pressed_no_signal(false)
+	folder_open_check.set_pressed_no_signal(false)
 	real_ram_check.set_pressed_no_signal(false)
 	_on_real_ram_toggled(false)
 	status_label.text = ""
 
 
 func apply() -> void:
+	var folder_name: String = folder_name_input.text.strip_edges()
+	if folder_open_check.button_pressed and DesktopManager.get_allowed_folder(folder_name).is_empty():
+		status_label.text = "Enter the exact name of an existing folder on your desktop."
+		return
 	var new_values = {
 		"movement_enabled": movement_check.button_pressed,
 		"speech_enabled": speech_check.button_pressed,
@@ -73,7 +82,8 @@ func apply() -> void:
 		"desktop_notes_enabled": desktop_notes_check.button_pressed,
 		"desktop_notes_open": desktop_notes_check.button_pressed and desktop_open_check.button_pressed,
 		"random_events_enabled": random_events_check.button_pressed,
-		"cursor_interactions_enabled": cursor_check.button_pressed
+		"cursor_interactions_enabled": cursor_check.button_pressed,
+		"desktop_folder_name": folder_name
 	}
 
 	var error = SettingsManager.save_settings(new_values)
@@ -83,6 +93,7 @@ func apply() -> void:
 		return
 
 	SettingsManager.cursor_grab_enabled = cursor_check.button_pressed and cursor_grab_check.button_pressed
+	SettingsManager.desktop_folder_open_enabled = folder_open_check.button_pressed
 
 	if not RamManager.configure_mode(real_ram_check.button_pressed, real_limit_option.get_selected_id()):
 		status_label.text = RamManager.last_stop_reason + " Other settings saved."

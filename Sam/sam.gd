@@ -81,6 +81,18 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 			sprite.modulate = Color.HOT_PINK
 			play_animation("GrabCursor")
 
+		SamStateMachine.State.FIND_FOLDER:
+			sprite.modulate = Color.LIGHT_YELLOW
+			play_animation("Idle")
+
+		SamStateMachine.State.WALK_TO_FOLDER:
+			sprite.modulate = Color.SANDY_BROWN
+			play_animation("WalkToFolder" if sprite.sprite_frames.has_animation("WalkToFolder") else "Walk")
+
+		SamStateMachine.State.OPEN_FOLDER:
+			sprite.modulate = Color.GOLDENROD
+			play_animation("OpenFolder")
+
 	speech_bubble.react_to_state(new_state)
 
 

@@ -14,12 +14,14 @@ const DEFAULTS = {
 	"desktop_notes_enabled": false,
 	"desktop_notes_open": false,
 	"random_events_enabled": true,
-	"cursor_interactions_enabled": true
+	"cursor_interactions_enabled": true,
+	"desktop_folder_name": ""
 }
 
 var values: Dictionary = DEFAULTS.duplicate()
 # Explicit session-only permission; never restored from disk.
 var cursor_grab_enabled: bool = false
+var desktop_folder_open_enabled: bool = false
 
 
 func _ready() -> void:

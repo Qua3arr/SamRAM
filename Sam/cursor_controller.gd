@@ -1,7 +1,7 @@
 extends Node
 class_name SamCursorController
 
-@export var idle_before_grab: float = 3.0
+@export var idle_before_grab: float = 15.0
 @export var chase_radius: float = 320.0
 @export var chase_speed: float = 190.0
 @export var escape_speed: float = 240.0

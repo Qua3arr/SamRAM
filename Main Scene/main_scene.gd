@@ -40,6 +40,7 @@ var behavior_paused: bool = false
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var cursor_controller: SamCursorController = $CursorController
+@onready var desktop_controller: SamDesktopController = $DesktopController
 
 func _ready() -> void:
 	var window = get_window()
@@ -62,7 +63,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var blocked: bool = context_menu.visible or settings_window.visible or behavior_paused
-	if cursor_controller.update(delta, not blocked and not is_dragging and not is_throwing):
+	var allowed: bool = not blocked and not is_dragging and not is_throwing
+	if desktop_controller.update(delta, allowed):
+		cursor_controller.update(delta, false)
+		is_moving = false
+		current_position = Vector2(get_window().position)
+		target = current_position
+		return
+	if cursor_controller.update(delta, allowed):
 		is_moving = false
 		current_position = Vector2(get_window().position)
 		target = current_position
@@ -152,6 +160,7 @@ func _input(event: InputEvent) -> void:
 func start_drag() -> void:
 	if is_dragging:
 		return
+	desktop_controller.cancel()
 	cursor_controller.cancel()
 	is_dragging = true
 	is_moving = false
@@ -312,11 +321,13 @@ func _on_context_menu_action_requested(action: int) -> void:
 func _on_context_menu_visibility_changed() -> void:
 	action_timer.paused = (context_menu.visible or settings_window.visible or behavior_paused)
 	if context_menu.visible:
+		desktop_controller.cancel()
 		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()
 
 
 func stop_movement() -> void:
+	desktop_controller.cancel()
 	cursor_controller.cancel()
 	is_moving = false
 	is_dragging = false
@@ -337,6 +348,7 @@ func _on_settings_window_visibility_changed() -> void:
 	)
 
 	if context_menu.visible or settings_window.visible:
+		desktop_controller.cancel()
 		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()
 

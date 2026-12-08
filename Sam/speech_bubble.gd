@@ -110,6 +110,12 @@ func react_to_state(new_state: int) -> void:
 		SamStateMachine.State.GRAB_CURSOR:
 			say("My cursor now!")
 
+		SamStateMachine.State.WALK_TO_FOLDER:
+			say("What's in that folder?")
+
+		SamStateMachine.State.OPEN_FOLDER:
+			say("Maybe there's more RAM in here!")
+
 		SamStateMachine.State.SLEEP, SamStateMachine.State.DRAGGED, SamStateMachine.State.THROWN:
 			_on_speech_timer_timeout()
 
