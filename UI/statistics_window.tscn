@@ -1,20 +1,26 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Icons/back.svg" id="ui_back"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/close.svg" id="ui_close"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/memory.svg" id="ui_memory"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/stats.svg" id="ui_stats"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/up.svg" id="ui_up"]
+
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
 [ext_resource type="Script" path="res://UI/statistics_window.gd" id="1_stats"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0.1254902, 0.14117648, 0.17254902, 1)
-
 [node name="StatisticsWindow" type="Window"]
 title = "SamRAM Statistics"
-size = Vector2i(500, 530)
-min_size = Vector2i(420, 400)
+size = Vector2i(550, 550)
+min_size = Vector2i(480, 420)
 max_size = Vector2i(700, 700)
 visible = false
 wrap_controls = false
 transient = true
 force_native = true
 script = ExtResource("1_stats")
+theme = ExtResource("ui_theme")
 
 [node name="Panel" type="PanelContainer" parent="."]
 anchors_preset = 15
@@ -22,7 +28,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
@@ -35,196 +40,351 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Heading" type="Label" parent="Panel/Margin/Content"]
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Lifetime statistics"
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 30)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_stats")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Titles" type="VBoxContainer" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="PageTitle" type="Label" parent="Panel/Margin/Content/Header/Titles"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Statistics"
+
+[node name="PageSubtitle" type="Label" parent="Panel/Margin/Content/Header/Titles"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Your lifetime activity and RAM collection."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(84, 36)
+text = "Back"
+icon = ExtResource("ui_back")
+tooltip_text = "Return to the context menu."
 
 [node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Content"]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+follow_focus = false
 
-[node name="Grid" type="GridContainer" parent="Panel/Margin/Content/Scroll"]
+[node name="ScrollPadding" type="MarginContainer" parent="Panel/Margin/Content/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 18
-theme_override_constants/v_separation = 9
-columns = 2
+mouse_filter = 1
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
 
-[node name="VirtualCurrentLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Metrics" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
+layout_mode = 2
+
+[node name="VirtualCurrentCard" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/VirtualCurrentCard"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Caption" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/VirtualCurrentCard/Data"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/VirtualCurrentCard/Data/Caption"]
+layout_mode = 2
+custom_minimum_size = Vector2(18, 18)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_memory")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="CaptionText" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/VirtualCurrentCard/Data/Caption"]
+layout_mode = 2
+theme_type_variation = &"MetricLabel"
 text = "Current virtual RAM"
 
-[node name="VirtualCurrent" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="VirtualCurrent" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/VirtualCurrentCard/Data"]
 layout_mode = 2
-horizontal_alignment = 2
+theme_type_variation = &"MetricValue"
 text = "0"
+unique_name_in_owner = true
+autowrap_mode = 3
 
-[node name="GreedLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="GreedCard" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/GreedCard"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Caption" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/GreedCard/Data"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/GreedCard/Data/Caption"]
+layout_mode = 2
+custom_minimum_size = Vector2(18, 18)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_up")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="CaptionText" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/GreedCard/Data/Caption"]
+layout_mode = 2
+theme_type_variation = &"MetricLabel"
 text = "Greed"
 
-[node name="Greed" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Greed" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/GreedCard/Data"]
 layout_mode = 2
-horizontal_alignment = 2
+theme_type_variation = &"MetricValue"
 text = "0"
+unique_name_in_owner = true
+autowrap_mode = 3
 
-[node name="VirtualTotalLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="Memory" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Section" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Memory totals"
+
+[node name="Grid" type="GridContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data"]
+layout_mode = 2
+columns = 2
+
+[node name="VirtualTotalLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "Lifetime virtual RAM"
+size_flags_horizontal = 3
 
-[node name="VirtualTotal" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="VirtualTotal" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="VirtualPeakLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="VirtualPeakLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Peak virtual RAM"
+size_flags_horizontal = 3
 
-[node name="VirtualPeak" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="VirtualPeak" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="RealTotalLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="RealTotalLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Lifetime real demo RAM"
+size_flags_horizontal = 3
 
-[node name="RealTotal" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="RealTotal" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="RealPeakLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="RealPeakLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Peak real demo RAM"
+size_flags_horizontal = 3
 
-[node name="RealPeak" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="RealPeak" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="TheftsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="Activity" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Section" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Desktop activity"
+
+[node name="Grid" type="GridContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data"]
+layout_mode = 2
+columns = 2
+
+[node name="TheftsLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "Successful thefts"
+size_flags_horizontal = 3
 
-[node name="Thefts" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Thefts" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="ConfiscationsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="ConfiscationsLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "RAM confiscations"
+size_flags_horizontal = 3
 
-[node name="Confiscations" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Confiscations" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="ThrowsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="ThrowsLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Throws"
+size_flags_horizontal = 3
 
-[node name="Throws" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Throws" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="DistanceLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="DistanceLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Autonomous distance"
+size_flags_horizontal = 3
 
-[node name="Distance" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Distance" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="NotesLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="NotesLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Notes created"
+size_flags_horizontal = 3
 
-[node name="Notes" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Notes" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="CursorGrabsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="CursorGrabsLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Successful cursor grabs"
+size_flags_horizontal = 3
 
-[node name="CursorGrabs" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="CursorGrabs" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="FoldersLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="FoldersLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Folders opened"
+size_flags_horizontal = 3
 
-[node name="Folders" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Folders" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="EventsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="EventsLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Completed random events"
+size_flags_horizontal = 3
 
-[node name="Events" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Events" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Activity/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="SessionsLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="Time" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Time"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Section" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Time/Data"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Session history"
+
+[node name="Grid" type="GridContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Time/Data"]
+layout_mode = 2
+columns = 2
+
+[node name="SessionsLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Time/Data/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "Sessions"
+size_flags_horizontal = 3
 
-[node name="Sessions" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Sessions" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Time/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
-[node name="RuntimeLabel" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
+[node name="RuntimeLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Time/Data/Grid"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
 text = "Total runtime"
+size_flags_horizontal = 3
 
-[node name="Runtime" type="Label" parent="Panel/Margin/Content/Scroll/Grid"]
-unique_name_in_owner = true
+[node name="Runtime" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Time/Data/Grid"]
 layout_mode = 2
+unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
@@ -235,14 +395,16 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 autowrap_mode = 3
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
 text = "Autosave every 15 seconds and on exit."
+theme_type_variation = &"MutedLabel"
 
 [node name="CloseButton" type="Button" parent="Panel/Margin/Content"]
 layout_mode = 2
 size_flags_horizontal = 8
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(100, 36)
 text = "Close"
+theme_type_variation = &"PrimaryButton"
+icon = ExtResource("ui_close")
 
 [node name="RefreshTimer" type="Timer" parent="."]
 autostart = true
@@ -251,3 +413,5 @@ wait_time = 1.0
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="pressed" from="Panel/Margin/Content/CloseButton" to="." method="_on_close_requested"]
 [connection signal="timeout" from="RefreshTimer" to="." method="_on_refresh_timer_timeout"]
+
+[connection signal="pressed" from="Panel/Margin/Content/Header/BackButton" to="." method="_on_back_pressed"]

@@ -1,21 +1,24 @@
 [gd_scene format=3 uid="uid://cs70t0tiyne7j"]
 
 [ext_resource type="Script" uid="uid://bo6eco6refk0" path="res://UI/settings_window.gd" id="1_nktkv"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings_bg"]
-bg_color = Color(0.1254902, 0.14117648, 0.17254902, 1)
+[ext_resource type="Texture2D" uid="uid://2ipjccgg58uc" path="res://Assets/Icons/back.svg" id="ui_back"]
+[ext_resource type="Texture2D" uid="uid://2q6a44tbdk8b" path="res://Assets/Icons/check.svg" id="ui_check"]
+[ext_resource type="Texture2D" uid="uid://bs7kabuafefp8" path="res://Assets/Icons/close.svg" id="ui_close"]
+[ext_resource type="Texture2D" uid="uid://di7lecsqqbi4t" path="res://Assets/Icons/reset.svg" id="ui_reset"]
+[ext_resource type="Texture2D" uid="uid://iq0xxjeayrg7" path="res://Assets/Icons/settings.svg" id="ui_settings"]
+[ext_resource type="Theme" uid="uid://bwviokdupme7" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
 [node name="SettingsWindow" type="Window" unique_id=999051936]
 oversampling_override = 1.0
 title = "SamRAM Settings"
 position = Vector2i(0, 36)
-size = Vector2i(520, 460)
+size = Vector2i(560, 550)
 visible = false
-wrap_controls = false
 transient = true
 force_native = true
-min_size = Vector2i(500, 440)
+min_size = Vector2i(510, 450)
 max_size = Vector2i(700, 650)
+theme = ExtResource("ui_theme")
 script = ExtResource("1_nktkv")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1748602103]
@@ -24,7 +27,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_settings_bg")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1431670101]
 layout_mode = 2
@@ -37,64 +39,119 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Tabs" type="TabContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Header" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=688551535]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=215623838]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("ui_settings")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titles" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1062978793]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="PageTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Header/Titles" unique_id=858313928]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Settings"
+
+[node name="PageSubtitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Header/Titles" unique_id=217313819]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Customize Sam’s behavior and desktop permissions."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1736335482]
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Return to the context menu without applying unsaved changes."
+text = "Back"
+icon = ExtResource("ui_back")
+
+[node name="Tabs" type="TabContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1429611685]
 layout_mode = 2
 size_flags_vertical = 3
+current_tab = 1
 
-[node name="General" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
+[node name="General" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1408342158]
+visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
+metadata/_tab_index = 0
 
-[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General"]
+[node name="ScrollPadding" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General" unique_id=1400324374]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding" unique_id=72745866]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="BehaviorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=209883875]
+[node name="BehaviorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=209883875]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SectionTitle"
 text = "Behavior"
 
-[node name="MovementCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=390500861]
+[node name="MovementCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=390500861]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 button_pressed = true
 text = "Enable autonomous movement"
 
-[node name="SpeechCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=312418017]
+[node name="SpeechCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=312418017]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 button_pressed = true
 text = "Enable speech bubbles"
 
-[node name="ThrowCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=1461788334]
+[node name="ThrowCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1461788334]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 button_pressed = true
 text = "Enable throw physics"
 
-[node name="TopCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=1570725338]
+[node name="TopCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1570725338]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 button_pressed = true
 text = "Always on top"
 
-[node name="RandomEventsCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content"]
+[node name="RandomEventsCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1493223378]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 button_pressed = true
 text = "Enable random events"
 
-[node name="SpeedRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=968790833]
+[node name="SpeedRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=968790833]
 layout_mode = 2
 
-[node name="SpeedLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content/SpeedRow" unique_id=1493506956]
+[node name="SpeedLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/SpeedRow" unique_id=1493506956]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Movement speed"
 
-[node name="SpeedInput" type="SpinBox" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content/SpeedRow" unique_id=2141380590]
+[node name="SpeedInput" type="SpinBox" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/SpeedRow" unique_id=2141380590]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(115, 34)
 layout_mode = 2
 min_value = 40.0
 max_value = 300.0
@@ -102,24 +159,25 @@ step = 10.0
 value = 120.0
 suffix = "px/s"
 
-[node name="Separator1" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=1504398154]
+[node name="Separator1" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1504398154]
 layout_mode = 2
 
-[node name="PerformanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=1078299668]
+[node name="PerformanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1078299668]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SectionTitle"
 text = "Performance"
 
-[node name="FpsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content" unique_id=201067433]
+[node name="FpsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=201067433]
 layout_mode = 2
 
-[node name="FpsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content/FpsRow" unique_id=806364564]
+[node name="FpsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/FpsRow" unique_id=806364564]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "FPS limit"
 
-[node name="FpsOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/Content/FpsRow" unique_id=975031066]
+[node name="FpsOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/FpsRow" unique_id=975031066]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(115, 34)
 layout_mode = 2
 selected = 1
 item_count = 3
@@ -130,35 +188,46 @@ popup/item_1/id = 30
 popup/item_2/text = "60 FPS"
 popup/item_2/id = 60
 
-[node name="Memory" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
+[node name="Memory" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=700168687]
 layout_mode = 2
 horizontal_scroll_mode = 0
+metadata/_tab_index = 1
 
-[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory"]
+[node name="ScrollPadding" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory" unique_id=2078461155]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding" unique_id=2126585158]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="MemoryTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content" unique_id=1093302857]
+[node name="MemoryTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content" unique_id=1093302857]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SectionTitle"
 text = "Memory"
 
-[node name="RealRamCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content" unique_id=1137555512]
+[node name="RealRamCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content" unique_id=1137555512]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Real RAM demo (session only)"
 
-[node name="RealLimitRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content" unique_id=283501973]
+[node name="RealLimitRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content" unique_id=283501973]
 layout_mode = 2
 
-[node name="RealLimitLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content/RealLimitRow" unique_id=429649476]
+[node name="RealLimitLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/RealLimitRow" unique_id=429649476]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Real allocation limit"
 
-[node name="RealLimitOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content/RealLimitRow" unique_id=1738630773]
+[node name="RealLimitOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/RealLimitRow" unique_id=1738630773]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(115, 34)
 layout_mode = 2
 disabled = true
 selected = 1
@@ -170,135 +239,169 @@ popup/item_1/id = 64
 popup/item_2/text = "128 MB"
 popup/item_2/id = 128
 
-[node name="RealModeNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content" unique_id=1798660114]
+[node name="RealModeNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content" unique_id=1798660114]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 text = "Off = virtual RAM. Real mode adds a small amount of memory to SamRAM. It stops after 5 minutes or on low free memory. Switching modes clears stolen RAM."
 autowrap_mode = 3
 
-[node name="Desktop" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
+[node name="Desktop" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1800463491]
+visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
+metadata/_tab_index = 2
 
-[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop"]
+[node name="ScrollPadding" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop" unique_id=1975696994]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding" unique_id=1244477248]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="DesktopTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="DesktopTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=1798918523]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SectionTitle"
 text = "Desktop pranks"
 
-[node name="DesktopNotesCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="DesktopNotesCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=1716371465]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Allow desktop RAM notes"
 
-[node name="DesktopOpenCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="DesktopOpenCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=50893414]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 disabled = true
 text = "Open new notes automatically"
 
-[node name="DesktopNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="DesktopNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=396857150]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
-theme_override_font_sizes/font_size = 14
-autowrap_mode = 3
+theme_type_variation = &"MutedLabel"
 text = "When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional."
+autowrap_mode = 3
 
-[node name="FolderSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="FolderSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=742638093]
 layout_mode = 2
 
-[node name="FolderTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="FolderTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=85157451]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"SectionTitle"
 text = "Folder visits"
 
-[node name="FolderOpenCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="FolderOpenCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=1132908897]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Allow folder visits (session only)"
 
-[node name="FolderNameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="FolderNameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=1668457216]
 layout_mode = 2
 text = "Desktop folder name"
 
-[node name="FolderNameInput" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="FolderNameInput" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=1148811022]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "e.g. SamRAM Test"
 max_length = 128
 
-[node name="FolderNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content"]
+[node name="FolderNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=675705018]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
-autowrap_mode = 3
+theme_type_variation = &"MutedLabel"
 text = "Windows only. Sam may walk to this folder's desktop icon and open it once per session. No files are modified. A folder must be a direct child of your desktop."
+autowrap_mode = 3
 
-[node name="Cursor" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
+[node name="Cursor" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1162743083]
+visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
+metadata/_tab_index = 3
 
-[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor"]
+[node name="ScrollPadding" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor" unique_id=1735201799]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/ScrollPadding" unique_id=1647554022]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="CursorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+[node name="CursorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/ScrollPadding/Content" unique_id=403115778]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SectionTitle"
 text = "Cursor pranks"
 
-[node name="CursorCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+[node name="CursorCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/ScrollPadding/Content" unique_id=289542210]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 button_pressed = true
 text = "Chase and dodge cursor"
 
-[node name="CursorGrabCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+[node name="CursorGrabCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/ScrollPadding/Content" unique_id=1237397100]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Move real cursor (session only)"
 
-[node name="CursorNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content"]
+[node name="CursorNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/ScrollPadding/Content" unique_id=903331075]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
+theme_type_variation = &"MutedLabel"
+text = "After the configured mouse idle interval, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated."
 autowrap_mode = 3
-text = "After 15 seconds of mouse inactivity, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated."
 
 [node name="StatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1918379676]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2040625006]
 layout_mode = 2
 theme_override_constants/separation = 8
-alignment = 2
 
 [node name="DefaultsButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1212582479]
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
+size_flags_horizontal = 0
 text = "Restore defaults"
+icon = ExtResource("ui_reset")
+
+[node name="FooterSpacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1085693891]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
 
 [node name="CancelButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=2089106607]
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 text = "Cancel"
+icon = ExtResource("ui_close")
 
 [node name="ApplyButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1115466095]
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
+theme_type_variation = &"PrimaryButton"
 text = "Apply"
+icon = ExtResource("ui_check")
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
-[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/Content/RealRamCheck" to="." method="_on_real_ram_toggled"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Header/BackButton" to="." method="_on_back_pressed"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/RealRamCheck" to="." method="_on_real_ram_toggled"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content/DesktopNotesCheck" to="." method="_on_desktop_notes_toggled"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/ScrollPadding/Content/CursorCheck" to="." method="_on_cursor_toggled"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/DefaultsButton" to="." method="restore_defaults"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/CancelButton" to="." method="_on_close_requested"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/ApplyButton" to="." method="apply"]
-
-[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/Content/DesktopNotesCheck" to="." method="_on_desktop_notes_toggled"]
-
-[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/Content/CursorCheck" to="." method="_on_cursor_toggled"]

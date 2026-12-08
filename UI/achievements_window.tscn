@@ -1,20 +1,33 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Icons/back.svg" id="ui_back"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/bolt.svg" id="ui_bolt"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/clock.svg" id="ui_clock"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/close.svg" id="ui_close"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/cursor.svg" id="ui_cursor"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/folder.svg" id="ui_folder"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/memory.svg" id="ui_memory"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/note.svg" id="ui_note"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="ui_trophy"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/undo.svg" id="ui_undo"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/up.svg" id="ui_up"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/walk.svg" id="ui_walk"]
+
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
 [ext_resource type="Script" path="res://UI/achievements_window.gd" id="1_script"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0.12549, 0.14118, 0.17255, 1)
-
 [node name="AchievementsWindow" type="Window"]
 title = "SamRAM Achievements"
-size = Vector2i(530, 560)
-min_size = Vector2i(470, 400)
+size = Vector2i(560, 560)
+min_size = Vector2i(500, 420)
 max_size = Vector2i(700, 700)
 visible = false
 wrap_controls = false
 transient = true
 force_native = true
 script = ExtResource("1_script")
+theme = ExtResource("ui_theme")
 
 [node name="Panel" type="PanelContainer" parent="."]
 anchors_preset = 15
@@ -22,7 +35,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
@@ -35,11 +47,49 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 10
 
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 30)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Titles" type="VBoxContainer" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="PageTitle" type="Label" parent="Panel/Margin/Content/Header/Titles"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Achievements"
+
+[node name="PageSubtitle" type="Label" parent="Panel/Margin/Content/Header/Titles"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Collect milestones as Sam explores your desktop."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(84, 36)
+text = "Back"
+icon = ExtResource("ui_back")
+tooltip_text = "Return to the context menu."
+
 [node name="Summary" type="Label" parent="Panel/Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 text = "0 / 12 unlocked"
+theme_type_variation = &"SectionTitle"
 
 [node name="Overall" type="ProgressBar" parent="Panel/Margin/Content"]
 unique_name_in_owner = true
@@ -52,408 +102,550 @@ show_percentage = false
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+follow_focus = false
 
-[node name="Rows" type="VBoxContainer" parent="Panel/Margin/Content/Scroll"]
+[node name="ScrollPadding" type="MarginContainer" parent="Panel/Margin/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="first_byte" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="first_byte" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_type_variation = &"CardPanel"
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte/Body"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/first_byte/Header"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_memory")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "First Byte"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/first_byte/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 1"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Steal RAM for the first time."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 1.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/first_byte"]
+[node name="rampocalypse" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse/Body"]
 layout_mode = 2
 
-[node name="rampocalypse" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_memory")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "RAMpocalypse"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 4096"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Reach 4 GB of virtual RAM at once."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 4096.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/rampocalypse"]
+[node name="greed" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed/Body"]
 layout_mode = 2
 
-[node name="greed" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_up")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/greed"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/greed/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "Unlimited Greed"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/greed/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 100"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/greed"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Reach 100% greed."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/greed"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 100.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/greed"]
+[node name="frequent_flyer" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer/Body"]
 layout_mode = 2
 
-[node name="frequent_flyer" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_bolt")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "Frequent Flyer"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 50"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Throw Sam 50 times."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 50.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/frequent_flyer"]
+[node name="cursor" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor/Body"]
 layout_mode = 2
 
-[node name="cursor" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_cursor")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/cursor/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "My Cursor Now"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/cursor/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 10"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Successfully move the cursor 10 times."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 10.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/cursor"]
+[node name="note" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note/Body"]
 layout_mode = 2
 
-[node name="note" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_note")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/note"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/note/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "Dear Human"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/note/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 1"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/note"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Create your first desktop note."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/note"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 1.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/note"]
+[node name="explorer" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer/Body"]
 layout_mode = 2
 
-[node name="explorer" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_folder")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/explorer/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "Explorer"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/explorer/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 5"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Open 5 approved desktop folders."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 5.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/explorer"]
+[node name="agi" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi/Body"]
 layout_mode = 2
 
-[node name="agi" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_bolt")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/agi"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/agi/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "AGI Soon"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/agi/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 102400"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/agi"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Steal 100 GB of virtual RAM in total."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/agi"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 102400.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/agi"]
+[node name="confiscation" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation/Body"]
 layout_mode = 2
 
-[node name="confiscation" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_undo")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/confiscation/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "Give It Back!"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/confiscation/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 10"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Confiscate RAM 10 times."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 10.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/confiscation"]
+[node name="walk" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk/Body"]
 layout_mode = 2
 
-[node name="walk" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_walk")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/walk"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/walk/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "World Traveler"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/walk/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 100000"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/walk"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Walk 100,000 pixels autonomously."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/walk"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 100000.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/walk"]
+[node name="events" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events/Body"]
 layout_mode = 2
 
-[node name="events" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_bolt")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/events"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/events/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "Drama Queen"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/events/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 25"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/events"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Complete 25 random events."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/events"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 25.0
 show_percentage = false
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/events"]
+[node name="runtime" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime/Body"]
 layout_mode = 2
 
-[node name="runtime" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Rows"]
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime/Body/Header"]
 layout_mode = 2
-theme_override_constants/separation = 3
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_clock")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Rows/runtime/Header"]
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime/Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"CardTitle"
 text = "Always Online"
 
-[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/Rows/runtime/Header"]
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime/Body/Header"]
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "0 / 3600"
 
-[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 text = "Run SamRAM for 1 hour in total."
 
-[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 9)
 max_value = 3600.0
 show_percentage = false
-
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Content/Scroll/Rows/runtime"]
-layout_mode = 2
 
 [node name="Notifications" type="CheckButton" parent="Panel/Margin/Content"]
 unique_name_in_owner = true
@@ -465,13 +657,16 @@ button_pressed = true
 unique_name_in_owner = true
 layout_mode = 2
 text = "Progress is saved automatically."
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
 
 [node name="CloseButton" type="Button" parent="Panel/Margin/Content"]
 layout_mode = 2
 size_flags_horizontal = 8
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(100, 36)
 text = "Close"
+theme_type_variation = &"PrimaryButton"
+icon = ExtResource("ui_close")
 
 [node name="RefreshTimer" type="Timer" parent="."]
 autostart = true
@@ -481,3 +676,5 @@ wait_time = 1.0
 [connection signal="pressed" from="Panel/Margin/Content/CloseButton" to="." method="_on_close_requested"]
 [connection signal="toggled" from="Panel/Margin/Content/Notifications" to="." method="_on_notifications_toggled"]
 [connection signal="timeout" from="RefreshTimer" to="." method="_on_refresh_timer_timeout"]
+
+[connection signal="pressed" from="Panel/Margin/Content/Header/BackButton" to="." method="_on_back_pressed"]

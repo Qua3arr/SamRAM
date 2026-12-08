@@ -1,0 +1,5 @@
+Original SVG icons created for SamRAM. No third-party artwork is included in this icon directory.
+These icons are dedicated to the public domain under CC0 1.0 Universal to the extent rights exist.
+https://creativecommons.org/publicdomain/zero/1.0/
+You may copy, modify and distribute them, including commercially, without attribution.
+This notice applies only to the SVG files in this directory, not the existing project or Godot assets.

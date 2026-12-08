@@ -1,5 +1,19 @@
 [gd_scene format=3 uid="uid://bsciy4tkt3vsg"]
 
+[ext_resource type="Texture2D" path="res://Assets/Icons/exit.svg" id="ui_exit"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/hide.svg" id="ui_hide"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/pause.svg" id="ui_pause"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/settings.svg" id="ui_settings"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/sleep.svg" id="ui_sleep"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/stats.svg" id="ui_stats"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/stop.svg" id="ui_stop"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/sun.svg" id="ui_sun"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/talk.svg" id="ui_talk"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="ui_trophy"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/undo.svg" id="ui_undo"]
+
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
+
 [ext_resource type="Script" uid="uid://bydfrc47e6d60" path="res://Main Scene/main_scene.gd" id="1_0f027"]
 [ext_resource type="PackedScene" uid="uid://hofktgqaglt2" path="res://Sam/sam.tscn" id="2_el5ou"]
 [ext_resource type="Script" uid="uid://dunj5ndx3q6p5" path="res://UI/context_menu.gd" id="3_rpaqd"]
@@ -35,36 +49,49 @@ item_2/id = 102
 item_2/separator = true
 item_3/text = "Confiscate RAM"
 item_3/id = 1
+item_3/icon = ExtResource("ui_undo")
 item_3/disabled = true
 item_4/text = "Stop real RAM demo"
 item_4/id = 9
+item_4/icon = ExtResource("ui_stop")
 item_4/disabled = true
 item_5/text = "Talk to Sam"
 item_5/id = 2
+item_5/icon = ExtResource("ui_talk")
 item_6/id = 103
 item_6/separator = true
 item_7/text = "Send to bed"
 item_7/id = 3
+item_7/icon = ExtResource("ui_sleep")
 item_8/text = "Wake"
 item_8/id = 4
+item_8/icon = ExtResource("ui_sun")
 item_9/text = "Pause"
 item_9/id = 5
+item_9/icon = ExtResource("ui_pause")
 item_10/id = 104
 item_10/separator = true
 item_11/text = "Settings"
 item_11/id = 6
+item_11/icon = ExtResource("ui_settings")
 item_12/text = "Statistics"
 item_12/id = 7
+item_12/icon = ExtResource("ui_stats")
 item_13/text = "Achievements"
 item_13/id = 10
+item_13/icon = ExtResource("ui_trophy")
 item_14/id = 105
 item_14/separator = true
 item_15/text = "Hide Sam"
 item_15/id = 11
+item_15/icon = ExtResource("ui_hide")
 item_15/disabled = true
 item_16/text = "Close SamRAM"
 item_16/id = 8
+item_16/icon = ExtResource("ui_exit")
 script = ExtResource("3_rpaqd")
+theme = ExtResource("ui_theme")
+prefer_native_menu = false
 
 [node name="SettingsWindow" parent="." unique_id=999051936 instance=ExtResource("4_i0gsd")]
 
@@ -90,3 +117,7 @@ script = ExtResource("6_desktop")
 [connection signal="visibility_changed" from="StatisticsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="visibility_changed" from="AchievementsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="action_requested" from="TrayController" to="." method="_on_context_menu_action_requested"]
+
+[connection signal="back_requested" from="SettingsWindow" to="." method="_on_utility_back_requested"]
+[connection signal="back_requested" from="StatisticsWindow" to="." method="_on_utility_back_requested"]
+[connection signal="back_requested" from="AchievementsWindow" to="." method="_on_utility_back_requested"]

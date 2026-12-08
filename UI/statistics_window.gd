@@ -1,6 +1,8 @@
 extends Window
 class_name SamStatisticsWindow
 
+signal back_requested
+
 
 func open_statistics() -> void:
 	refresh()
@@ -53,3 +55,7 @@ func _on_refresh_timer_timeout() -> void:
 
 func _on_close_requested() -> void:
 	hide()
+
+
+func _on_back_pressed() -> void:
+	back_requested.emit()

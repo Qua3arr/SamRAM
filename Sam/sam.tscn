@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://hofktgqaglt2"]
 
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
+
 [ext_resource type="Script" uid="uid://d4mkmfmwtuyfh" path="res://Sam/sam.gd" id="1_ba6cm"]
 [ext_resource type="Texture2D" uid="uid://dgq37gbq3w8da" path="res://icon.svg" id="2_h5cx3"]
 [ext_resource type="Script" uid="uid://c8fknpu2sqgu6" path="res://Sam/state_machine.gd" id="3_0aoj0"]
@@ -40,12 +42,12 @@ content_margin_left = 12.0
 content_margin_top = 8.0
 content_margin_right = 12.0
 content_margin_bottom = 8.0
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(0.10196, 0.15686, 0.21176, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+border_color = Color(0.28627, 0.38824, 0.47843, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -70,7 +72,7 @@ script = ExtResource("3_0aoj0")
 transparent_bg = true
 oversampling_override = 1.0
 position = Vector2i(0, 36)
-size = Vector2i(250, 76)
+size = Vector2i(270, 80)
 visible = false
 unresizable = true
 borderless = true
@@ -80,6 +82,7 @@ unfocusable = true
 mouse_passthrough = true
 force_native = true
 script = ExtResource("4_h5cx3")
+theme = ExtResource("ui_theme")
 
 [node name="PanelContainer" type="PanelContainer" parent="SpeechBubble" unique_id=408444424]
 anchors_preset = 15
@@ -91,7 +94,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_speech")
 
 [node name="Label" type="Label" parent="SpeechBubble/PanelContainer" unique_id=1793084792]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+theme_override_colors/font_color = Color(0.91373, 0.93725, 0.96863, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1

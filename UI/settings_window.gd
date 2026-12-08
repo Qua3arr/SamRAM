@@ -1,6 +1,8 @@
 extends Window
 class_name SamSettingsWindow
 
+signal back_requested
+
 @onready var movement_check: CheckButton = %MovementCheck
 @onready var speech_check: CheckButton = %SpeechCheck
 @onready var throw_check: CheckButton = %ThrowCheck
@@ -31,7 +33,7 @@ func open_settings() -> void:
 	_on_real_ram_toggled(RamManager.real_mode)
 	cursor_grab_check.set_pressed_no_signal(SettingsManager.cursor_grab_enabled and cursor_check.button_pressed)
 	folder_open_check.set_pressed_no_signal(SettingsManager.desktop_folder_open_enabled)
-	status_label.text = RamManager.last_stop_reason
+	_set_status(RamManager.last_stop_reason)
 
 	popup_centered()
 
@@ -63,13 +65,13 @@ func restore_defaults() -> void:
 	folder_open_check.set_pressed_no_signal(false)
 	real_ram_check.set_pressed_no_signal(false)
 	_on_real_ram_toggled(false)
-	status_label.text = ""
+	_set_status("")
 
 
 func apply() -> void:
 	var folder_name: String = folder_name_input.text.strip_edges()
 	if folder_open_check.button_pressed and DesktopManager.get_allowed_folder(folder_name).is_empty():
-		status_label.text = "Enter the exact name of an existing folder on your desktop."
+		_set_status("Enter the exact name of an existing folder on your desktop.")
 		return
 	var new_values = {
 		"movement_enabled": movement_check.button_pressed,
@@ -89,14 +91,14 @@ func apply() -> void:
 	var error = SettingsManager.save_settings(new_values)
 
 	if error != OK:
-		status_label.text = "Failed to save settings!"
+		_set_status("Failed to save settings!")
 		return
 
 	SettingsManager.cursor_grab_enabled = cursor_check.button_pressed and cursor_grab_check.button_pressed
 	SettingsManager.desktop_folder_open_enabled = folder_open_check.button_pressed
 
 	if not RamManager.configure_mode(real_ram_check.button_pressed, real_limit_option.get_selected_id()):
-		status_label.text = RamManager.last_stop_reason + " Other settings saved."
+		_set_status(RamManager.last_stop_reason + " Other settings saved.")
 		return
 
 	hide()
@@ -110,7 +112,7 @@ func _on_real_mode_stopped(reason: String) -> void:
 	if visible:
 		real_ram_check.set_pressed_no_signal(false)
 		_on_real_ram_toggled(false)
-		status_label.text = reason
+		_set_status(reason)
 
 
 func _on_close_requested() -> void:
@@ -127,3 +129,12 @@ func _on_cursor_toggled(enabled: bool) -> void:
 	cursor_grab_check.disabled = not enabled
 	if not enabled:
 		cursor_grab_check.set_pressed_no_signal(false)
+
+
+func _set_status(message: String) -> void:
+	status_label.text = message
+	status_label.visible = not message.is_empty()
+
+
+func _on_back_pressed() -> void:
+	back_requested.emit()

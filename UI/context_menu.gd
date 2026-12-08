@@ -54,6 +54,7 @@ func update_menu(behavior_paused: bool) -> void:
 	])
 	set_text_by_id(GREED_INFO_ID, "Greed: %d%%" % RamManager.greed)
 	set_text_by_id(Action.PAUSE, "Resume" if behavior_paused else "Pause")
+	set_item_icon(get_item_index(Action.PAUSE), preload("res://Assets/Icons/play.svg") if behavior_paused else preload("res://Assets/Icons/pause.svg"))
 	set_text_by_id(Action.ACHIEVEMENTS, "Achievements (%d/%d)" % [AchievementManager.unlocked_count(), AchievementManager.DEFINITIONS.size()])
 
 	var release_index: int = get_item_index(Action.RELEASE_RAM)

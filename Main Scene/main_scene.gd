@@ -39,6 +39,7 @@ var flight_screen: Rect2i
 var behavior_paused: bool = false
 var sam_hidden: bool = false
 var window_minimized: bool = false
+var _menu_navigation_pending: bool = false
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
@@ -160,7 +161,7 @@ func setup_mouse_passthrough() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if sam_hidden or window_minimized or not event is InputEventMouseButton:
+	if sam_hidden or window_minimized or _menu_navigation_pending or not event is InputEventMouseButton:
 		return
 
 	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
@@ -178,7 +179,7 @@ func _input(event: InputEvent) -> void:
 
 		MOUSE_BUTTON_RIGHT:
 			if not event.pressed and not is_dragging:
-				context_menu.open_menu(behavior_paused)
+				_open_context_menu()
 				get_viewport().set_input_as_handled()
 
 
@@ -419,7 +420,7 @@ func apply_settings() -> void:
 
 
 func _behavior_blocked() -> bool:
-	return window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible
+	return _menu_navigation_pending or window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible
 
 
 func _sync_window_minimized() -> bool:
@@ -501,3 +502,34 @@ func _open_utility_window(window: Window) -> void:
 		statistics_window.open_statistics()
 	elif window == achievements_window:
 		achievements_window.open_achievements()
+
+
+func _open_context_menu() -> void:
+	var hidden: bool = sam_hidden or window_minimized
+	context_menu.set_text_by_id(SamContextMenu.Action.TOGGLE_VISIBILITY, "Show Sam" if hidden else "Hide Sam")
+	var index: int = context_menu.get_item_index(SamContextMenu.Action.TOGGLE_VISIBILITY)
+	if index >= 0:
+		context_menu.set_item_icon(index, preload("res://Assets/Icons/eye.svg") if hidden else preload("res://Assets/Icons/hide.svg"))
+	context_menu.open_menu(behavior_paused)
+
+
+func _on_utility_back_requested() -> void:
+	if _menu_navigation_pending:
+		return
+	_menu_navigation_pending = true
+	# Keep behavior paused across the dialog-to-popup transition.
+	action_timer.paused = true
+	for utility: Window in [settings_window, statistics_window, achievements_window]:
+		if utility.visible:
+			utility.hide()
+	# A minimized parent cannot reliably own a native popup. Back is an explicit
+	# user action, so restore the native window without overriding Hide/Pause.
+	if window_minimized:
+		get_window().mode = Window.MODE_WINDOWED
+		_sync_window_minimized()
+	# Wait for the closed native dialog to release focus before showing the menu.
+	await get_tree().process_frame
+	if not settings_window.visible and not statistics_window.visible and not achievements_window.visible and not window_minimized:
+		_open_context_menu()
+	_menu_navigation_pending = false
+	_on_context_menu_visibility_changed()

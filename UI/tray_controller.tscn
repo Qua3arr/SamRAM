@@ -1,10 +1,13 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Icons/tray.svg" id="ui_tray"]
+
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
 [ext_resource type="Script" path="res://UI/tray_controller.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="2_icon"]
 
 [node name="TrayController" type="StatusIndicator"]
-icon = ExtResource("2_icon")
+icon = ExtResource("ui_tray")
 menu = NodePath("TrayMenu")
 tooltip = "SamRAM"
 visible = false
@@ -38,5 +41,6 @@ item_10/id = 105
 item_10/separator = true
 item_11/text = "Exit SamRAM"
 item_11/id = 8
+theme = ExtResource("ui_theme")
 
 [connection signal="id_pressed" from="TrayMenu" to="." method="_on_tray_menu_id_pressed"]

@@ -1,21 +1,25 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="ui_trophy"]
+
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
 [ext_resource type="Script" path="res://UI/achievement_toast.gd" id="1_toast"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
-bg_color = Color(0.12549, 0.14118, 0.17255, 1)
+bg_color = Color(0.10196, 0.15686, 0.21176, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.78, 0.64, 0.28, 1)
-content_margin_left = 12.0
-content_margin_right = 12.0
+border_color = Color(0.94510, 0.80392, 0.48235, 1)
+content_margin_left = 16.0
+content_margin_right = 16.0
 content_margin_top = 8.0
 content_margin_bottom = 8.0
 
 [node name="AchievementToast" type="Window"]
-size = Vector2i(320, 84)
+size = Vector2i(340, 90)
 visible = false
 wrap_controls = false
 unresizable = true
@@ -25,6 +29,7 @@ unfocusable = true
 mouse_passthrough = true
 force_native = true
 script = ExtResource("1_toast")
+theme = ExtResource("ui_theme")
 
 [node name="Panel" type="PanelContainer" parent="."]
 anchors_preset = 15
@@ -34,23 +39,38 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
 
-[node name="Content" type="VBoxContainer" parent="Panel"]
+[node name="Row" type="HBoxContainer" parent="Panel"]
 layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Icon" type="TextureRect" parent="Panel/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 36)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
 alignment = 1
-theme_override_constants/separation = 3
+theme_override_constants/separation = 4
 
-[node name="Heading" type="Label" parent="Panel/Content"]
+[node name="Heading" type="Label" parent="Panel/Row/Content"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.78, 0.37, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.94510, 0.80392, 0.48235, 1)
 text = "ACHIEVEMENT UNLOCKED"
-horizontal_alignment = 1
 
-[node name="Reward" type="Label" parent="Panel/Content"]
-unique_name_in_owner = true
+[node name="Reward" type="Label" parent="Panel/Row/Content"]
 layout_mode = 2
+unique_name_in_owner = true
 theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
 text = "First Byte"
-horizontal_alignment = 1
 
 [node name="ToastTimer" type="Timer" parent="."]
 wait_time = 3.5
