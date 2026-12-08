@@ -3,39 +3,12 @@
 [ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
 [ext_resource type="Script" uid="uid://d4mkmfmwtuyfh" path="res://Sam/sam.gd" id="1_ba6cm"]
-[ext_resource type="Texture2D" uid="uid://dgq37gbq3w8da" path="res://icon.svg" id="2_h5cx3"]
+[ext_resource type="PackedScene" path="res://Sam/sam_rig.tscn" id="rig"]
 [ext_resource type="Script" uid="uid://c8fknpu2sqgu6" path="res://Sam/state_machine.gd" id="3_0aoj0"]
 [ext_resource type="Script" uid="uid://dc68l6tqq538p" path="res://Sam/speech_bubble.gd" id="4_h5cx3"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_h5cx3")
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_h5cx3")
-}],
-"loop": 1,
-"name": &"Sleep",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_h5cx3")
-}],
-"loop": 1,
-"name": &"Walk",
-"speed": 5.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khhxn"]
-size = Vector2(128, 128)
+size = Vector2(164, 220)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speech"]
 content_margin_left = 12.0
@@ -56,9 +29,7 @@ corner_radius_bottom_left = 12
 [node name="Sam" type="Node2D" unique_id=1013009734]
 script = ExtResource("1_ba6cm")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=883244974]
-sprite_frames = SubResource("SpriteFrames_s1fef")
-animation = &"Walk"
+[node name="VisualRig" parent="." instance=ExtResource("rig")]
 
 [node name="Area2D" type="Area2D" parent="." unique_id=162071392]
 

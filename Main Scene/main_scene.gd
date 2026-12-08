@@ -78,13 +78,18 @@ func _process(delta: float) -> void:
 	# Check the actual native window mode, not focus or Node2D visibility.
 	# Minimized Windows windows can report off-screen positions.
 	if _sync_window_minimized() or window_minimized:
+		sam.set_visual_paused(window_minimized or _behavior_blocked())
 		return
+	sam.set_visual_paused(_behavior_blocked())
 	var before: Vector2i = get_window().position
 	var manual_before: bool = is_dragging or is_throwing
 	_update_behavior(delta)
 	# Count only autonomous movement, not drag/throw distance.
 	if not manual_before and not is_dragging and not is_throwing:
-		StatisticsManager.record_distance(Vector2(before).distance_to(Vector2(get_window().position)))
+		var distance: float = Vector2(before).distance_to(Vector2(get_window().position))
+		StatisticsManager.record_distance(distance)
+		if not _behavior_blocked():
+			sam.set_movement_speed(distance / maxf(delta, 0.001), delta)
 
 
 func _update_behavior(delta: float) -> void:
@@ -121,7 +126,7 @@ func _update_behavior(delta: float) -> void:
 
 	current_position = current_position.move_toward(target, speed * delta)
 
-	get_window().position = Vector2i(current_position)
+	get_window().position = Vector2i(current_position.round())
 
 	if current_position.distance_to(target) < 1.0:
 		is_moving = false
@@ -136,10 +141,7 @@ func _on_sam_walk_requested() -> void:
 	var direction = Vector2.RIGHT.rotated(randf_range(0.0, TAU))
 	var distance = randf_range(min_walk_distance,max_walk_distance)
 
-	var character_rect = get_character_rect()
-	target = current_position + direction * distance
-	target.x = clampf(target.x, screen.position.x - character_rect.position.x, screen.end.x - character_rect.end.x)
-	target.y = clampf(target.y, screen.position.y - character_rect.position.y, screen.end.y - character_rect.end.y)
+	target = sam.clamp_window_position(current_position + direction * distance, screen)
 
 	sam.set_direction(target.x - current_position.x)
 
@@ -148,7 +150,7 @@ func _on_sam_walk_requested() -> void:
 
 func setup_mouse_passthrough() -> void:
 	var center = sam.position
-	var half_size = Vector2(64, 64)
+	var half_size = Vector2(82, 110)
 
 	get_window().mouse_passthrough = false
 
@@ -221,6 +223,7 @@ func finish_drag() -> void:
 	flight_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
 
 	sam.start_throw()
+	sam.set_flight_velocity(velocity)
 
 
 func update_drag(delta: float) -> void:
@@ -239,6 +242,7 @@ func update_throw(delta: float) -> void:
 	var window = get_window()
 
 	velocity.y += gravity * delta
+	sam.set_flight_velocity(velocity)
 	current_position += velocity * delta
 
 	var character_rect = get_character_rect()
@@ -292,17 +296,8 @@ func finish_throw() -> void:
 	sam.finish_throw()
 
 func get_character_rect() -> Rect2:
-	var polygon = get_window().mouse_passthrough_polygon
-
-	if polygon.is_empty():
-		return Rect2(Vector2.ZERO, Vector2(get_window().size))
-
-	var rect = Rect2(polygon[0], Vector2.ZERO)
-
-	for point in polygon:
-		rect = rect.expand(point)
-
-	return rect
+	# Screen collisions use the stable body silhouette, not the input region.
+	return sam.get_body_bounds_in_window()
 
 
 func _on_context_menu_action_requested(action: int) -> void:

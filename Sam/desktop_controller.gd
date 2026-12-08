@@ -21,13 +21,13 @@ using System.Runtime.InteropServices;
 using System.Text;
 public static class SamDesktopNative {
     private delegate bool EnumProc(IntPtr hwnd, IntPtr param);
-    [DllImport("user32.dll")]
+	[DllImport("user32.dll")]
     private static extern bool EnumWindows(EnumProc callback, IntPtr param);
-    [DllImport("user32.dll")]
+	[DllImport("user32.dll")]
     private static extern bool EnumChildWindows(IntPtr parent, EnumProc callback, IntPtr param);
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+	[DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int maxCount);
-    [DllImport("user32.dll")]
+	[DllImport("user32.dll")]
     private static extern bool IsWindowVisible(IntPtr hwnd);
     private static string Kind(IntPtr hwnd) {
         var name = new StringBuilder(256);
@@ -38,9 +38,9 @@ public static class SamDesktopNative {
         var views = new HashSet<IntPtr>();
         EnumWindows(delegate(IntPtr host, IntPtr ignored) {
             string kind = Kind(host);
-            if (kind != "Progman" && kind != "WorkerW") return true;
+			if (kind != "Progman" && kind != "WorkerW") return true;
             EnumChildWindows(host, delegate(IntPtr child, IntPtr unused) {
-                if (Kind(child) == "SHELLDLL_DefView" && IsWindowVisible(child))
+				if (Kind(child) == "SHELLDLL_DefView" && IsWindowVisible(child))
                     views.Add(child);
                 return true;
             }, IntPtr.Zero);
@@ -53,7 +53,7 @@ public static class SamDesktopNative {
     public static IntPtr[] FindIconLists(IntPtr view) {
         var lists = new HashSet<IntPtr>();
         EnumChildWindows(view, delegate(IntPtr child, IntPtr unused) {
-            if (Kind(child) == "SysListView32" && IsWindowVisible(child))
+			if (Kind(child) == "SysListView32" && IsWindowVisible(child))
                 lists.Add(child);
             return true;
         }, IntPtr.Zero);
@@ -110,25 +110,25 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Accessibility;
 public static class SamDesktopAccessible {
-    [DllImport("oleacc.dll")]
+	[DllImport("oleacc.dll")]
     private static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint objectId,
         ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out IAccessible accessible);
-    [DllImport("oleacc.dll")]
+	[DllImport("oleacc.dll")]
     private static extern int AccessibleChildren(IAccessible container, int start,
         int count, [Out, MarshalAs(UnmanagedType.LPArray, SizeParamIndex=2, ArraySubType=UnmanagedType.Struct)] object[] children,
         out int obtained);
     public static string[] Find(IntPtr hwnd, string wanted) {
-        Guid iid = new Guid("618736E0-3C3D-11CF-810C-00AA00389B71");
+		Guid iid = new Guid("618736E0-3C3D-11CF-810C-00AA00389B71");
         IAccessible root;
         int hr = AccessibleObjectFromWindow(hwnd, unchecked((uint)-4), ref iid, out root);
-        if (hr < 0 || root == null) return new string[] {"ERROR: MSAA object HRESULT=" + hr};
+		if (hr < 0 || root == null) return new string[] {"ERROR: MSAA object HRESULT=" + hr};
         int count = root.accChildCount;
-        if (count < 0 || count > 4096) return new string[] {"ERROR: MSAA unsupported child count=" + count};
+		if (count < 0 || count > 4096) return new string[] {"ERROR: MSAA unsupported child count=" + count};
         var children = new object[count];
         int obtained = 0;
         if (count > 0) {
             hr = AccessibleChildren(root, 0, count, children, out obtained);
-            if (hr < 0 || obtained != count) return new string[] {"ERROR: MSAA children HRESULT=" + hr + "; obtained=" + obtained + "/" + count};
+			if (hr < 0 || obtained != count) return new string[] {"ERROR: MSAA children HRESULT=" + hr + "; obtained=" + obtained + "/" + count};
         }
         var result = new List<string>();
         int matches = 0, errors = 0;
@@ -144,10 +144,10 @@ public static class SamDesktopAccessible {
                 if ((state & (0x8000 | 0x10000)) != 0) continue;
                 int x, y, w, h;
                 item.accLocation(out x, out y, out w, out h, child);
-                if (w > 0 && h > 0) result.Add(String.Format("{0},{1},{2},{3}", x, y, w, h));
+				if (w > 0 && h > 0) result.Add(String.Format("{0},{1},{2},{3}", x, y, w, h));
             } catch { errors++; }
         }
-        result.Insert(0, "MSAA children=" + obtained + "; matches=" + matches + "; errors=" + errors);
+		result.Insert(0, "MSAA children=" + obtained + "; matches=" + matches + "; errors=" + errors);
         if (errors > 0 || matches != 1 || result.Count != 2) {
             return new string[] {result[0]};
         }
@@ -336,13 +336,7 @@ func _poll_lookup() -> void:
 
 
 func _character_bounds() -> Rect2:
-	var polygon: PackedVector2Array = get_window().mouse_passthrough_polygon
-	if polygon.is_empty():
-		return Rect2(Vector2.ZERO, Vector2(get_window().size))
-	var bounds := Rect2(polygon[0], Vector2.ZERO)
-	for point in polygon:
-		bounds = bounds.expand(point)
-	return bounds
+	return sam.get_body_bounds_in_window()
 
 
 func _clamp(point: Vector2, bounds: Rect2) -> Vector2:

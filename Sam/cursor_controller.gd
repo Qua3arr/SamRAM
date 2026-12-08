@@ -130,15 +130,7 @@ func get_center() -> Vector2:
 func clamp_window(point: Vector2) -> Vector2:
 	var window: Window = get_window()
 	var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
-	var bounds: Rect2 = Rect2(Vector2.ZERO, Vector2(window.size))
-	var polygon: PackedVector2Array = window.mouse_passthrough_polygon
-	if not polygon.is_empty():
-		bounds = Rect2(polygon[0], Vector2.ZERO)
-		for vertex in polygon:
-			bounds = bounds.expand(vertex)
-	var minimum: Vector2 = Vector2(screen.position) - bounds.position
-	var maximum: Vector2 = Vector2(screen.end) - bounds.end
-	return Vector2(clampf(point.x, minimum.x, maxf(minimum.x, maximum.x)), clampf(point.y, minimum.y, maxf(minimum.y, maximum.y)))
+	return sam.clamp_window_position(point, screen)
 
 
 func move_window(destination: Vector2, speed: float, delta: float) -> bool:
@@ -177,10 +169,18 @@ func update_chase(delta: float, mouse: Vector2i) -> void:
 		offset = Vector2.LEFT
 	# Stay outside the clickable rectangle instead of covering the pointer.
 	var direction: Vector2 = offset.normalized()
-	var margin: float = 78.0 / maxf(absf(direction.x), absf(direction.y))
+	# Keep the pointer outside the enlarged pet's input polygon.
+	var half := Vector2(82, 110)
+	var polygon: PackedVector2Array = get_window().mouse_passthrough_polygon
+	if not polygon.is_empty():
+		var bounds := Rect2(polygon[0], Vector2.ZERO)
+		for vertex in polygon:
+			bounds = bounds.expand(vertex)
+		half = bounds.size * 0.5
+	var margin: float = minf((half.x + 14.0) / maxf(absf(direction.x), 0.001), (half.y + 14.0) / maxf(absf(direction.y), 0.001))
 	var destination: Vector2 = Vector2(mouse) + direction * margin - sam.position
 	if move_window(destination, chase_speed, delta):
-		if wants_grab and get_center().distance_to(Vector2(mouse)) <= 125.0:
+		if wants_grab and get_center().distance_to(Vector2(mouse)) <= margin + 2.0:
 			if can_grab():
 				begin_grab(mouse)
 			else:

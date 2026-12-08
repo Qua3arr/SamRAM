@@ -78,11 +78,11 @@ func update_position() -> void:
 
 	var center: Vector2i = (main_window.position + Vector2i(sam.position))
 	var screen = DisplayServer.screen_get_usable_rect(main_window.current_screen)
-	var new_position = center - Vector2i(size.x / 2.0, 64 + size.y + 8)
+	var new_position = center - Vector2i(size.x / 2.0, 110 + size.y + 8)
 
 	# Если сверху нет места, показываем снизу
 	if new_position.y < screen.position.y:
-		new_position.y = center.y + 72
+		new_position.y = center.y + 118
 
 	new_position.x = clampi(new_position.x, screen.position.x, maxi(screen.position.x, screen.end.x - size.x))
 	new_position.y = clampi(new_position.y, screen.position.y,maxi(screen.position.y, screen.end.y - size.y))

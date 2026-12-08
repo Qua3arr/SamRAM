@@ -1,0 +1,107 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Tools/sam_animation_preview.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Sam/sam_rig.tscn" id="2_rig"]
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="3_theme"]
+
+[node name="AnimationPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.071, 0.106, 0.149, 1)
+
+[node name="VisualRig" parent="." instance=ExtResource("2_rig")]
+position = Vector2(380, 340)
+scale = Vector2(2.4, 2.4)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Animation preview"
+
+[node name="Controls" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AnimationOptions" type="OptionButton" parent="Margin/Content/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(165, 36)
+layout_mode = 2
+
+[node name="Replay" type="Button" parent="Margin/Content/Controls"]
+layout_mode = 2
+text = "Replay"
+
+[node name="Flip" type="CheckButton" parent="Margin/Content/Controls"]
+layout_mode = 2
+text = "Face left"
+
+[node name="RepeatCheck" type="CheckButton" parent="Margin/Content/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Repeat"
+
+[node name="Playback" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PauseButton" type="Button" parent="Margin/Content/Playback"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 34)
+layout_mode = 2
+text = "Pause"
+
+[node name="SpeedOptions" type="OptionButton" parent="Margin/Content/Playback"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 34)
+layout_mode = 2
+
+[node name="Timeline" type="HSlider" parent="Margin/Content/Playback"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.001
+
+[node name="Status" type="Label" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Playing: Idle"
+
+[connection signal="item_selected" from="Margin/Content/Controls/AnimationOptions" to="." method="_on_animation_selected"]
+[connection signal="pressed" from="Margin/Content/Controls/Replay" to="." method="_replay"]
+[connection signal="toggled" from="Margin/Content/Controls/Flip" to="." method="_on_flip_toggled"]
+
+[connection signal="toggled" from="Margin/Content/Controls/RepeatCheck" to="." method="_on_repeat_toggled"]
+
+[connection signal="pressed" from="Margin/Content/Playback/PauseButton" to="." method="_on_pause_pressed"]
+[connection signal="item_selected" from="Margin/Content/Playback/SpeedOptions" to="." method="_on_speed_selected"]
+[connection signal="value_changed" from="Margin/Content/Playback/Timeline" to="." method="_on_timeline_changed"]
