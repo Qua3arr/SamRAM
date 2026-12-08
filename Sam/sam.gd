@@ -8,6 +8,7 @@ signal walk_requested
 @onready var speech_bubble: SamSpeechBubble = $SpeechBubble
 
 func _ready() -> void:
+	DesktopManager.note_written.connect(_on_note_written)
 	state_machine.set_state(SamStateMachine.State.IDLE)
 
 
@@ -60,6 +61,10 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 			sprite.modulate = Color.DARK_RED
 			play_animation("Angry")
 			
+		SamStateMachine.State.WRITE_NOTE:
+			sprite.modulate = Color.GOLD
+			play_animation("WriteNote")
+
 	speech_bubble.react_to_state(new_state)
 
 
@@ -75,3 +80,7 @@ func start_throw() -> void:
 
 func finish_throw() -> void:
 	state_machine.set_state(SamStateMachine.State.LANDED)
+
+
+func _on_note_written(_path: String) -> void:
+	speech_bubble.say("Check your desktop!")

@@ -93,6 +93,9 @@ func react_to_state(new_state: int) -> void:
 		SamStateMachine.State.ANGRY:
 			say(ANGRY_PHRASES.pick_random())
 
+		SamStateMachine.State.WRITE_NOTE:
+			say("Time to write a letter...")
+
 		SamStateMachine.State.SLEEP, SamStateMachine.State.DRAGGED, SamStateMachine.State.THROWN:
 			_on_speech_timer_timeout()
 

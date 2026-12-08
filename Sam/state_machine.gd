@@ -11,7 +11,8 @@ enum State {
 	THROWN,
 	LANDED,
 	EAT_RAM,
-	ANGRY
+	ANGRY,
+	WRITE_NOTE
 }
 
 var current_state: State = State.IDLE
@@ -47,9 +48,16 @@ func set_state(new_state: State) -> void:
 		State.ANGRY:
 			action_timer.start(3.0)
 
+		State.WRITE_NOTE:
+			action_timer.start(2.0)
+
 	state_changed.emit(current_state)
 
 func choose_action() -> void:
+	if not RamManager.can_steal() and DesktopManager.can_write_note():
+		set_state(State.WRITE_NOTE)
+		return
+
 	var chance: float = randf()
 
 	if chance < 0.1:
@@ -78,4 +86,7 @@ func _on_action_timer_timeout() -> void:
 			RamManager.steal_ram()
 			set_state(State.IDLE)
 		State.ANGRY:
+			set_state(State.IDLE)
+		State.WRITE_NOTE:
+			DesktopManager.write_ram_note()
 			set_state(State.IDLE)

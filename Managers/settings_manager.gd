@@ -10,7 +10,9 @@ const DEFAULTS = {
 	"always_on_top": true,
 	"movement_speed": 120.0,
 	"max_fps": 30,
-	"real_ram_limit_mb": 64
+	"real_ram_limit_mb": 64,
+	"desktop_notes_enabled": false,
+	"desktop_notes_open": false
 }
 
 var values: Dictionary = DEFAULTS.duplicate()
