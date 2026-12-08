@@ -12,13 +12,26 @@ enum Action {
 	PAUSE,
 	SETTINGS,
 	STATISTICS,
-	EXIT
+	EXIT,
+	STOP_REAL
 }
 
 
 # IDs of informational separators configured in MainScene.
 const RAM_INFO_ID: int = 101
 const GREED_INFO_ID: int = 102
+
+
+var _last_paused: bool = false
+
+
+func _ready() -> void:
+	RamManager.real_mode_stopped.connect(_on_real_mode_stopped)
+
+
+func _on_real_mode_stopped(_reason: String) -> void:
+	if visible:
+		update_menu(_last_paused)
 
 
 func open_menu(behavior_paused: bool) -> void:
@@ -31,9 +44,11 @@ func open_menu(behavior_paused: bool) -> void:
 
 
 func update_menu(behavior_paused: bool) -> void:
-	set_text_by_id(RAM_INFO_ID, "Stolen RAM: %d / %d MB" % [
+	_last_paused = behavior_paused
+	set_text_by_id(RAM_INFO_ID, "%s RAM: %d / %d MB" % [
+		"Real" if RamManager.real_mode else "Virtual",
 		RamManager.stolen_ram,
-		RamManager.MAX_RAM_MB
+		RamManager.get_limit_mb()
 	])
 	set_text_by_id(GREED_INFO_ID, "Greed: %d%%" % RamManager.greed)
 	set_text_by_id(Action.PAUSE, "Resume" if behavior_paused else "Pause")
@@ -41,6 +56,10 @@ func update_menu(behavior_paused: bool) -> void:
 	var release_index: int = get_item_index(Action.RELEASE_RAM)
 	if release_index != -1:
 		set_item_disabled(release_index, RamManager.stolen_ram == 0)
+
+	var stop_index: int = get_item_index(Action.STOP_REAL)
+	if stop_index != -1:
+		set_item_disabled(stop_index, not RamManager.real_mode)
 
 
 func set_text_by_id(id: int, text: String) -> void:

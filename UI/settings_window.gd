@@ -9,12 +9,20 @@ class_name SamSettingsWindow
 @onready var speed_input: SpinBox = %SpeedInput
 @onready var fps_option: OptionButton = %FpsOption
 @onready var status_label: Label = %StatusLabel
+@onready var real_ram_check: CheckButton = %RealRamCheck
+@onready var real_limit_option: OptionButton = %RealLimitOption
+
+
+func _ready() -> void:
+	RamManager.real_mode_stopped.connect(_on_real_mode_stopped)
 
 
 func open_settings() -> void:
 	update_fields(SettingsManager.values)
 
-	status_label.text = ""
+	real_ram_check.set_pressed_no_signal(RamManager.real_mode)
+	_on_real_ram_toggled(RamManager.real_mode)
+	status_label.text = RamManager.last_stop_reason
 
 	popup_centered()
 
@@ -30,10 +38,14 @@ func update_fields(data: Dictionary) -> void:
 	fps_option.select(
 		fps_option.get_item_index(int(data["max_fps"]))
 	)
+	real_limit_option.select(real_limit_option.get_item_index(int(data["real_ram_limit_mb"])))
 
 
 func restore_defaults() -> void:
 	update_fields(SettingsManager.get_defaults())
+	real_ram_check.set_pressed_no_signal(false)
+	_on_real_ram_toggled(false)
+	status_label.text = ""
 
 
 func apply() -> void:
@@ -43,7 +55,8 @@ func apply() -> void:
 		"throw_enabled": throw_check.button_pressed,
 		"always_on_top": top_check.button_pressed,
 		"movement_speed": speed_input.value,
-		"max_fps": fps_option.get_selected_id()
+		"max_fps": fps_option.get_selected_id(),
+		"real_ram_limit_mb": real_limit_option.get_selected_id()
 	}
 
 	var error = SettingsManager.save_settings(new_values)
@@ -52,7 +65,22 @@ func apply() -> void:
 		status_label.text = "Failed to save settings!"
 		return
 
+	if not RamManager.configure_mode(real_ram_check.button_pressed, real_limit_option.get_selected_id()):
+		status_label.text = RamManager.last_stop_reason + " Other settings saved."
+		return
+
 	hide()
+
+
+func _on_real_ram_toggled(enabled: bool) -> void:
+	real_limit_option.disabled = not enabled
+
+
+func _on_real_mode_stopped(reason: String) -> void:
+	if visible:
+		real_ram_check.set_pressed_no_signal(false)
+		_on_real_ram_toggled(false)
+		status_label.text = reason
 
 
 func _on_close_requested() -> void:

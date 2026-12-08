@@ -9,7 +9,8 @@ const DEFAULTS = {
 	"throw_enabled": true,
 	"always_on_top": true,
 	"movement_speed": 120.0,
-	"max_fps": 30
+	"max_fps": 30,
+	"real_ram_limit_mb": 64
 }
 
 var values: Dictionary = DEFAULTS.duplicate()
@@ -62,6 +63,9 @@ func validate_settings(data: Dictionary) -> void:
 
 	if int(data["max_fps"]) not in [15, 30, 60]:
 		data["max_fps"] = 30
+
+	if int(data["real_ram_limit_mb"]) not in [32, 64, 128]:
+		data["real_ram_limit_mb"] = 64
 
 
 func get_defaults() -> Dictionary:

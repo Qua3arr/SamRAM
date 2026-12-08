@@ -279,6 +279,9 @@ func _on_context_menu_action_requested(action: int) -> void:
 
 			sam.state_machine.set_state(SamStateMachine.State.IDLE)
 
+		SamContextMenu.Action.STOP_REAL:
+			RamManager.configure_mode(false, RamManager.real_limit_mb)
+
 		SamContextMenu.Action.EXIT:
 			get_tree().quit()
 		
@@ -299,7 +302,7 @@ func _on_context_menu_action_requested(action: int) -> void:
 
 
 func _on_context_menu_visibility_changed() -> void:
-	action_timer.paused = (context_menu.visible or behavior_paused)
+	action_timer.paused = (context_menu.visible or settings_window.visible or behavior_paused)
 	if context_menu.visible:
 		sam.speech_bubble._on_speech_timer_timeout()
 

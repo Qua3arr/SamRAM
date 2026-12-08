@@ -3,23 +3,22 @@
 [ext_resource type="Script" uid="uid://bo6eco6refk0" path="res://UI/settings_window.gd" id="1_nktkv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings_bg"]
-bg_color = Color(0.1254902, 0.14117647, 0.17254902, 1)
+bg_color = Color(0.1254902, 0.14117648, 0.17254902, 1)
 
 [node name="SettingsWindow" type="Window" unique_id=999051936]
 oversampling_override = 1.0
 title = "SamRAM Settings"
-size = Vector2i(500, 540)
-min_size = Vector2i(480, 500)
+position = Vector2i(0, 36)
+size = Vector2i(520, 656)
 visible = false
-transient = true
-unresizable = true
-force_native = true
 wrap_controls = true
-transparent = false
-transparent_bg = false
+transient = true
+force_native = true
+min_size = Vector2i(500, 620)
+max_size = Vector2i(520, 700)
 script = ExtResource("1_nktkv")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1748602103]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -27,56 +26,55 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_settings_bg")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1431670101]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=2090737949]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BehaviorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="BehaviorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=209883875]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Behavior"
 
-[node name="MovementCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="MovementCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=390500861]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Enable autonomous movement"
 
-[node name="SpeechCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="SpeechCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=312418017]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Enable speech bubbles"
 
-[node name="ThrowCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="ThrowCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1461788334]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Enable throw physics"
 
-[node name="TopCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="TopCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1570725338]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Always on top"
 
-[node name="SpeedRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="SpeedRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=968790833]
 layout_mode = 2
 
-
-[node name="SpeedLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SpeedRow"]
+[node name="SpeedLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SpeedRow" unique_id=1493506956]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Movement speed"
 
-[node name="SpeedInput" type="SpinBox" parent="PanelContainer/MarginContainer/VBoxContainer/SpeedRow"]
+[node name="SpeedInput" type="SpinBox" parent="PanelContainer/MarginContainer/VBoxContainer/SpeedRow" unique_id=2141380590]
 unique_name_in_owner = true
 layout_mode = 2
 min_value = 40.0
@@ -85,27 +83,26 @@ step = 10.0
 value = 120.0
 suffix = "px/s"
 
-[node name="Separator1" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Separator1" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1504398154]
 layout_mode = 2
 
-
-[node name="PerformanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="PerformanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1078299668]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Performance"
 
-[node name="FpsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="FpsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=201067433]
 layout_mode = 2
 
-
-[node name="FpsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/FpsRow"]
+[node name="FpsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/FpsRow" unique_id=806364564]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "FPS limit"
 
-[node name="FpsOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/FpsRow"]
+[node name="FpsOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/FpsRow" unique_id=975031066]
 unique_name_in_owner = true
 layout_mode = 2
+selected = 1
 item_count = 3
 popup/item_0/text = "15 FPS"
 popup/item_0/id = 15
@@ -113,39 +110,75 @@ popup/item_1/text = "30 FPS"
 popup/item_1/id = 30
 popup/item_2/text = "60 FPS"
 popup/item_2/id = 60
-selected = 1
 
-[node name="Separator2" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Separator2" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1176167281]
 layout_mode = 2
 
+[node name="MemoryTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1093302857]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Memory"
 
-[node name="StatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="RealRamCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1137555512]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Real RAM demo (session only)"
+
+[node name="RealLimitRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=283501973]
+layout_mode = 2
+
+[node name="RealLimitLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/RealLimitRow" unique_id=429649476]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Real allocation limit"
+
+[node name="RealLimitOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/RealLimitRow" unique_id=1738630773]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+selected = 1
+item_count = 3
+popup/item_0/text = "32 MB"
+popup/item_0/id = 32
+popup/item_1/text = "64 MB"
+popup/item_1/id = 64
+popup/item_2/text = "128 MB"
+popup/item_2/id = 128
+
+[node name="RealModeNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1798660114]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Off = virtual RAM. Real mode adds a small amount of memory to SamRAM. It stops after 5 minutes or on low free memory. Switching modes clears stolen RAM."
+autowrap_mode = 3
+
+[node name="MemorySeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1949546270]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1918379676]
 unique_name_in_owner = true
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Buttons" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Buttons" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2040625006]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="DefaultsButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons"]
+[node name="DefaultsButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1212582479]
 layout_mode = 2
 text = "Restore defaults"
 
-[node name="CancelButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons"]
+[node name="CancelButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=2089106607]
 layout_mode = 2
 text = "Cancel"
 
-[node name="ApplyButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons"]
+[node name="ApplyButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1115466095]
 layout_mode = 2
 text = "Apply"
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/RealRamCheck" to="." method="_on_real_ram_toggled"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/DefaultsButton" to="." method="restore_defaults"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/CancelButton" to="." method="_on_close_requested"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/ApplyButton" to="." method="apply"]
