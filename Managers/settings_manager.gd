@@ -5,6 +5,12 @@ const SAVE_PATH = "user://settings.cfg"
 
 const DEFAULTS = {
 	"movement_enabled": true,
+	"audio_enabled": true,
+	"audio_master": 65,
+	"audio_voice": 45,
+	"audio_steps": 20,
+	"audio_effects": 60,
+	"audio_notifications": 70,
 	"speech_enabled": true,
 	"throw_enabled": true,
 	"always_on_top": true,
@@ -72,6 +78,10 @@ func save_settings(new_values: Dictionary) -> Error:
 
 
 func validate_settings(data: Dictionary) -> void:
+	data["audio_enabled"] = bool(data["audio_enabled"])
+	for category in ["master", "voice", "steps", "effects", "notifications"]:
+		var key: String = "audio_" + category
+		data[key] = clampi(int(data[key]), 0, 100)
 	data["window_interactions_enabled"] = bool(data["window_interactions_enabled"])
 	data["hide_taskbar_icon"] = bool(data["hide_taskbar_icon"])
 	data["movement_speed"] = clampf(float(data["movement_speed"]), 40.0, 300.0)

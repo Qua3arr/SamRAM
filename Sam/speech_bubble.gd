@@ -64,6 +64,10 @@ func say(message: String) -> void:
 	update_position()
 	show()
 	(get_parent() as Sam).set_talking(true)
+	# A short original cartoon vocal cue, not speech synthesis.
+	var state: int = (get_parent() as Sam).state_machine.current_state
+	if state not in [SamStateMachine.State.ANGRY, SamStateMachine.State.EAT_RAM, SamStateMachine.State.SLEEP]:
+		AudioManager.speech_cue()
 
 	set_process(true)
 	speech_timer.start(speech_duration)

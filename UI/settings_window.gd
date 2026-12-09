@@ -13,6 +13,31 @@ signal back_requested
 @onready var taskbar_notice: Label = %TaskbarNotice
 var _startup_initial: int = -1
 
+const AUDIO_CATEGORIES = ["master", "voice", "steps", "effects", "notifications"]
+@onready var audio_enabled: CheckButton = %AudioEnabled
+@onready var audio_sliders: Dictionary = {
+	"master": %AudioMasterSlider,
+	"voice": %AudioVoiceSlider,
+	"steps": %AudioStepsSlider,
+	"effects": %AudioEffectsSlider,
+	"notifications": %AudioNotificationsSlider
+}
+@onready var audio_values: Dictionary = {
+	"master": %AudioMasterValue,
+	"voice": %AudioVoiceValue,
+	"steps": %AudioStepsValue,
+	"effects": %AudioEffectsValue,
+	"notifications": %AudioNotificationsValue
+}
+@onready var audio_samples: Dictionary = {
+	"master": %AudioMasterSample,
+	"voice": %AudioVoiceSample,
+	"steps": %AudioStepsSample,
+	"effects": %AudioEffectsSample,
+	"notifications": %AudioNotificationsSample
+}
+
+
 @onready var size_slider: HSlider = %CharacterSizeSlider
 @onready var size_value: Label = %CharacterSizeValue
 @onready var size_height: Label = %CharacterSizeHeight
@@ -34,6 +59,7 @@ var _startup_initial: int = -1
 
 func _ready() -> void:
 	RamManager.real_mode_stopped.connect(_on_real_mode_stopped)
+	visibility_changed.connect(_on_audio_window_visibility_changed)
 
 
 func open_settings() -> void:
@@ -50,6 +76,11 @@ func open_settings() -> void:
 
 
 func update_fields(data: Dictionary) -> void:
+	audio_enabled.set_pressed_no_signal(bool(data["audio_enabled"]))
+	for category in AUDIO_CATEGORIES:
+		audio_sliders[category].set_value_no_signal(float(data["audio_" + category]))
+		_on_audio_volume_changed(audio_sliders[category].value, category)
+	_on_audio_enabled_toggled(audio_enabled.button_pressed)
 	movement_check.button_pressed = bool(data["movement_enabled"])
 	speech_check.button_pressed = bool(data["speech_enabled"])
 	throw_check.button_pressed = bool(data["throw_enabled"])
@@ -109,6 +140,7 @@ func apply() -> void:
 		"desktop_folder_name": folder_name
 	}
 
+	new_values.merge(_audio_draft(), true)
 	var error = SettingsManager.save_settings(new_values)
 
 	if error != OK:
@@ -202,3 +234,28 @@ func _refresh_system_controls() -> void:
 
 func _on_taskbar_toggled(_enabled: bool) -> void:
 	_on_cursor_toggled(cursor_check.button_pressed)
+
+
+func _audio_draft() -> Dictionary:
+	var data: Dictionary = {"audio_enabled": audio_enabled.button_pressed}
+	for category in AUDIO_CATEGORIES:
+		data["audio_" + category] = roundi(audio_sliders[category].value)
+	return data
+
+func _on_audio_volume_changed(value: float, category: String) -> void:
+	audio_values[category].text = "%d%%" % roundi(value)
+	AudioManager.stop_preview()
+
+func _on_audio_enabled_toggled(enabled: bool) -> void:
+	for category in AUDIO_CATEGORIES:
+		audio_sliders[category].editable = enabled
+		audio_samples[category].disabled = not enabled
+	if not enabled:
+		AudioManager.stop_preview()
+
+func _on_audio_sample_pressed(category: String) -> void:
+	AudioManager.preview(category, _audio_draft())
+
+func _on_audio_window_visibility_changed() -> void:
+	if not visible:
+		AudioManager.stop_preview()

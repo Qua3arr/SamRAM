@@ -27,6 +27,7 @@ DatacenterManager="*res://Managers/datacenter_manager.gd"
 AgiManager="*res://Managers/agi_manager.gd"
 EventManager="*res://Managers/event_manager.gd"
 AchievementManager="*res://Managers/achievement_manager.gd"
+AudioManager="*res://Managers/audio_manager.gd"
 
 [display]
 

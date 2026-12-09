@@ -94,10 +94,12 @@ func _process(delta: float) -> void:
 	# Check the actual native window mode, not focus or Node2D visibility.
 	# Minimized Windows windows can report off-screen positions.
 	if _sync_window_minimized() or window_minimized:
+		AudioManager.set_blocked(true)
 		DatacenterManager.set_display(false, false)
 		sam.set_visual_paused(window_minimized or _behavior_blocked())
 		return
 	var blocked: bool = _behavior_blocked()
+	AudioManager.set_blocked(blocked)
 	DatacenterManager.set_display(not sam_hidden and not RamManager.real_mode, bool(SettingsManager.values["always_on_top"]))
 	sam.set_visual_paused(blocked)
 	if not blocked:
@@ -119,6 +121,12 @@ func _process(delta: float) -> void:
 		StatisticsManager.record_distance(distance)
 		if not _behavior_blocked():
 			sam.set_movement_speed(distance / maxf(delta, 0.001), delta)
+	var anim_player: AnimationPlayer = sam.rig.player
+	var pose: StringName = sam.rig.current_pose
+	var anim_time: float = anim_player.current_animation_position if anim_player.is_playing() else 0.0
+	var anim_length: float = anim_player.current_animation_length if anim_player.is_playing() else 0.0
+	var moved: float = Vector2(before).distance_to(Vector2(get_window().position)) if not manual_before and not is_dragging and not is_throwing else 0.0
+	AudioManager.tick(delta, sam.state_machine.current_state, pose, anim_time, anim_length, moved, _behavior_blocked(), sam.speech_bubble.visible)
 
 
 func _update_behavior(delta: float) -> void:
@@ -368,6 +376,7 @@ func update_throw(delta: float) -> void:
 	if current_position.y >= max_y:
 		current_position.y = max_y
 		if velocity.y > 0:
+			AudioManager.impact(velocity.y)
 			if velocity.y > min_bounce_speed:
 				velocity.y *= -bounce
 			else:
@@ -650,6 +659,7 @@ func _set_sam_hidden(hidden: bool) -> void:
 func _on_achievements_unlocked(titles: PackedStringArray) -> void:
 	if not sam_hidden and not window_minimized:
 		achievement_toast.show_unlocks(titles)
+		AudioManager.notify_achievement()
 
 
 func _open_utility_window(window: Window) -> void:

@@ -532,6 +532,212 @@ theme_type_variation = &"MutedLabel"
 text = "On Windows, a second SamRAM instance cannot start or overwrite your progress. The lock is automatically released when the first instance exits."
 autowrap_mode = 3
 
+[node name="Audio" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 5
+
+[node name="ScrollPadding" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="AudioTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Sound settings"
+
+[node name="AudioEnabled" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enable sounds"
+button_pressed = true
+
+[node name="AudioNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Play samples before applying. Character sounds are cartoon effects, not recorded speech."
+autowrap_mode = 3
+
+[node name="MasterGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup"]
+layout_mode = 2
+text = "Master volume"
+
+[node name="Controls" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioMasterSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 65.0
+
+[node name="AudioMasterValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "65%"
+horizontal_alignment = 2
+
+[node name="AudioMasterSample" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+tooltip_text = "Play sample with current draft volume"
+
+[node name="VoiceGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup"]
+layout_mode = 2
+text = "Character sounds"
+
+[node name="Controls" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioVoiceSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 45.0
+
+[node name="AudioVoiceValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "45%"
+horizontal_alignment = 2
+
+[node name="AudioVoiceSample" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+tooltip_text = "Play sample with current draft volume"
+
+[node name="StepsGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup"]
+layout_mode = 2
+text = "Footsteps"
+
+[node name="Controls" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioStepsSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 20.0
+
+[node name="AudioStepsValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "20%"
+horizontal_alignment = 2
+
+[node name="AudioStepsSample" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+tooltip_text = "Play sample with current draft volume"
+
+[node name="EffectsGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup"]
+layout_mode = 2
+text = "Sound effects"
+
+[node name="Controls" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioEffectsSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 60.0
+
+[node name="AudioEffectsValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "60%"
+horizontal_alignment = 2
+
+[node name="AudioEffectsSample" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+tooltip_text = "Play sample with current draft volume"
+
+[node name="NotificationsGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup"]
+layout_mode = 2
+text = "Notifications"
+
+[node name="Controls" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioNotificationsSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 70.0
+
+[node name="AudioNotificationsValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "70%"
+horizontal_alignment = 2
+
+[node name="AudioNotificationsSample" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+tooltip_text = "Play sample with current draft volume"
+
 [node name="StatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1918379676]
 unique_name_in_owner = true
 visible = false
@@ -580,3 +786,15 @@ icon = ExtResource("ui_check")
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Buttons/ApplyButton" to="." method="apply"]
 
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content/TaskbarCheck" to="." method="_on_taskbar_toggled"]
+
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/AudioEnabled" to="." method="_on_audio_enabled_toggled"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup/Controls/AudioMasterSlider" to="." method="_on_audio_volume_changed" binds= ["master"]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup/Controls/AudioMasterSample" to="." method="_on_audio_sample_pressed" binds= ["master"]]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup/Controls/AudioVoiceSlider" to="." method="_on_audio_volume_changed" binds= ["voice"]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup/Controls/AudioVoiceSample" to="." method="_on_audio_sample_pressed" binds= ["voice"]]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup/Controls/AudioStepsSlider" to="." method="_on_audio_volume_changed" binds= ["steps"]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup/Controls/AudioStepsSample" to="." method="_on_audio_sample_pressed" binds= ["steps"]]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup/Controls/AudioEffectsSlider" to="." method="_on_audio_volume_changed" binds= ["effects"]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup/Controls/AudioEffectsSample" to="." method="_on_audio_sample_pressed" binds= ["effects"]]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls/AudioNotificationsSlider" to="." method="_on_audio_volume_changed" binds= ["notifications"]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls/AudioNotificationsSample" to="." method="_on_audio_sample_pressed" binds= ["notifications"]]
