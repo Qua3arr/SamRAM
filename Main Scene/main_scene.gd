@@ -747,7 +747,7 @@ func _open_utility_window(window: Window) -> void:
 
 func _open_context_menu() -> void:
 	var hidden: bool = sam_hidden or window_minimized
-	context_menu.set_text_by_id(SamContextMenu.Action.TOGGLE_VISIBILITY, "Show Sam" if hidden else "Hide Sam")
+	context_menu.set_text_by_id(SamContextMenu.Action.TOGGLE_VISIBILITY, LocaleManager.text("Show Sam") if hidden else LocaleManager.text("Hide Sam"))
 	var index: int = context_menu.get_item_index(SamContextMenu.Action.TOGGLE_VISIBILITY)
 	if index >= 0:
 		context_menu.set_item_icon(index, preload("res://Assets/Icons/eye.svg") if hidden else preload("res://Assets/Icons/hide.svg"))

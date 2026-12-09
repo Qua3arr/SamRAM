@@ -2,10 +2,13 @@ extends Window
 
 # One small native window per fictional rack. No mouse warping or OS files.
 var server_id: int = 0
+var _level: int = 1
 var _dragging: bool = false
 var _drag_offset: Vector2i
 
 func _ready() -> void:
+	LocaleManager.language_changed.connect(_refresh_locale)
+	_refresh_locale()
 	set_process(false)
 
 func setup(id: int, level: int) -> void:
@@ -34,8 +37,9 @@ func _restore_saved_position(saved_position: Vector2i) -> void:
 		DisplayServer.window_set_position(saved_position, window_id)
 
 func update_level(level: int) -> void:
-	%RackTitle.text = "SERVER %02d" % server_id
-	%Tier.text = "TIER %d" % level
+	_level = level
+	%RackTitle.text = LocaleManager.text("SERVER %02d") % server_id
+	%Tier.text = LocaleManager.text("TIER %d") % level
 	%Light2.visible = level >= 2
 	%Light3.visible = level >= 3
 
@@ -70,3 +74,7 @@ func _on_close_requested() -> void:
 	StatisticsManager.show_servers = false
 	StatisticsManager.save_progress()
 	DatacenterManager.refresh_display()
+
+func _refresh_locale() -> void:
+	title = LocaleManager.text("SamRAM server")
+	update_level(_level)

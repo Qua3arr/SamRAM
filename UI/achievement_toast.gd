@@ -2,6 +2,14 @@ extends Window
 class_name SamAchievementToast
 
 var _pending := PackedStringArray()
+var _current_titles := PackedStringArray()
+
+func _ready() -> void:
+	LocaleManager.language_changed.connect(_refresh_locale)
+
+func _refresh_locale() -> void:
+	if not _current_titles.is_empty():
+		%Reward.text = LocaleManager.text(_current_titles[0]) if _current_titles.size() == 1 else LocaleManager.text("%d achievements unlocked!") % _current_titles.size()
 
 
 func show_unlocks(titles: PackedStringArray) -> void:
@@ -17,7 +25,8 @@ func _show_next() -> void:
 		hide()
 		return
 	# Combine simultaneous unlocks into one notification.
-	%Reward.text = _pending[0] if _pending.size() == 1 else "%d achievements unlocked!" % _pending.size()
+	_current_titles = _pending.duplicate()
+	_refresh_locale()
 	_pending.clear()
 	var screen: Rect2i = DisplayServer.screen_get_usable_rect(get_tree().root.current_screen)
 	position = Vector2i(maxi(screen.position.x, screen.end.x - size.x - 16), screen.position.y + 16)

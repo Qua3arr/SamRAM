@@ -3,6 +3,9 @@
 .nomedia
 ~*.dll
 
+# Generated translation resources (Godot CSV importer)
+/Localization/translations.*.translation
+
 # Export credentials
 export_credentials.cfg
 

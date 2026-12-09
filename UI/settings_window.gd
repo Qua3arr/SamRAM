@@ -3,6 +3,9 @@ class_name SamSettingsWindow
 
 signal back_requested
 
+@onready var language_option: OptionButton = %LanguageOption
+@onready var tabs: TabContainer = %Tabs
+
 const ACTIVITY_CATEGORIES = ["speech", "ram", "events", "desktop"]
 @onready var activity_mode: OptionButton = %ActivityMode
 @onready var multi_monitor: CheckButton = %MultiMonitorCheck
@@ -70,6 +73,8 @@ const AUDIO_CATEGORIES = ["master", "voice", "steps", "effects", "notifications"
 
 
 func _ready() -> void:
+	LocaleManager.language_changed.connect(_refresh_locale)
+	_refresh_locale()
 	RamManager.real_mode_stopped.connect(_on_real_mode_stopped)
 	visibility_changed.connect(_on_audio_window_visibility_changed)
 
@@ -88,6 +93,7 @@ func open_settings() -> void:
 
 
 func update_fields(data: Dictionary) -> void:
+	language_option.select(1 if str(data["language"]) == "ru" else 0)
 	activity_mode.select(int(data["activity_mode"]))
 	multi_monitor.set_pressed_no_signal(bool(data["multi_monitor"]))
 	for category in ACTIVITY_CATEGORIES:
@@ -137,9 +143,10 @@ func restore_defaults() -> void:
 func apply() -> void:
 	var folder_name: String = folder_name_input.text.strip_edges()
 	if folder_open_check.button_pressed and DesktopManager.get_allowed_folder(folder_name).is_empty():
-		_set_status("Enter the exact name of an existing folder on your desktop.")
+		_set_status(LocaleManager.text("Enter the exact name of an existing folder on your desktop."))
 		return
 	var new_values = {
+		"language": "ru" if language_option.selected == 1 else "en",
 		"movement_enabled": movement_check.button_pressed,
 		"activity_mode": activity_mode.selected,
 		"multi_monitor": multi_monitor.button_pressed,
@@ -165,7 +172,7 @@ func apply() -> void:
 	var error = SettingsManager.save_settings(new_values)
 
 	if error != OK:
-		_set_status("Failed to save settings!")
+		_set_status(LocaleManager.text("Failed to save settings!"))
 		return
 
 	SettingsManager.cursor_grab_enabled = cursor_check.button_pressed and cursor_grab_check.button_pressed and not taskbar_check.button_pressed
@@ -175,12 +182,12 @@ func apply() -> void:
 	if not startup_check.disabled and int(startup_check.button_pressed) != _startup_initial:
 		var startup_error: Error = SystemManager.set_startup_registration(startup_check.button_pressed)
 		if startup_error != OK:
-			_set_status("Windows startup registration failed (error %d). Other settings saved. Try again." % startup_error)
+			_set_status(LocaleManager.text("Windows startup registration failed (error %d). Other settings saved. Try again.") % startup_error)
 			return
 		_startup_initial = int(startup_check.button_pressed)
 
 	if not RamManager.configure_mode(real_ram_check.button_pressed, real_limit_option.get_selected_id()):
-		_set_status(RamManager.last_stop_reason + " Other settings saved.")
+		_set_status(LocaleManager.text(RamManager.last_stop_reason) + LocaleManager.text(" Other settings saved."))
 		return
 
 	hide()
@@ -189,7 +196,7 @@ func apply() -> void:
 func _on_character_size_changed(value: float) -> void:
 	var percent: int = roundi(value)
 	size_value.text = "%d%%" % percent
-	size_height.text = "Approx. %d px" % roundi(180.0 * value / 100.0)
+	size_height.text = LocaleManager.text("Approx. %d px") % roundi(180.0 * value / 100.0)
 	# A miniature preview, not a second live pet. Keep the feet fixed and
 	# reserve enough room for the largest setting.
 	var height: float = 54.0 * value / 100.0
@@ -232,7 +239,7 @@ func _on_cursor_toggled(enabled: bool) -> void:
 
 
 func _set_status(message: String) -> void:
-	status_label.text = message
+	status_label.text = LocaleManager.text(message)
 	status_label.visible = not message.is_empty()
 
 
@@ -244,14 +251,18 @@ func _refresh_system_controls() -> void:
 	_startup_initial = SystemManager.get_startup_registration()
 	startup_check.disabled = _startup_initial < 0
 	startup_check.set_pressed_no_signal(_startup_initial == 1)
-	if OS.has_feature("editor"):
-		startup_notice.text = "Export SamRAM as a Windows EXE to enable startup. The Godot editor will never be registered."
-	elif startup_check.disabled:
-		startup_notice.text = "Windows startup registration is unavailable."
-	else:
-		startup_notice.text = "Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again."
 	taskbar_check.disabled = not SystemManager.can_hide_taskbar()
-	taskbar_notice.text = "Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled." if not taskbar_check.disabled else "Requires Windows, a native pet window and a working system tray."
+	_refresh_system_notices()
+
+
+func _refresh_system_notices() -> void:
+	if OS.has_feature("editor"):
+		startup_notice.text = LocaleManager.text("Export SamRAM as a Windows EXE to enable startup. The Godot editor will never be registered.")
+	elif startup_check.disabled:
+		startup_notice.text = LocaleManager.text("Windows startup registration is unavailable.")
+	else:
+		startup_notice.text = LocaleManager.text("Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again.")
+	taskbar_notice.text = LocaleManager.text("Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled.") if not taskbar_check.disabled else LocaleManager.text("Requires Windows, a native pet window and a working system tray.")
 
 func _on_taskbar_toggled(_enabled: bool) -> void:
 	_on_cursor_toggled(cursor_check.button_pressed)
@@ -284,3 +295,19 @@ func _on_audio_window_visibility_changed() -> void:
 
 func _on_activity_value_changed(value: float, category: String) -> void:
 	activity_labels[category].text = "%d%%" % roundi(value)
+
+
+func _refresh_locale() -> void:
+	title = LocaleManager.text("SamRAM Settings")
+	var tab_names: Array[String] = ["General", "Memory", "Desktop", "Cursor", "System", "Audio"]
+	for i in range(tab_names.size()):
+		tabs.set_tab_title(i, LocaleManager.text(tab_names[i]))
+	var mode_names: Array[String] = ["Calm", "Relaxed", "Normal", "Active", "Chaos"]
+	for i in range(mode_names.size()):
+		activity_mode.set_item_text(i, LocaleManager.text(mode_names[i]))
+	for i in range(real_limit_option.item_count):
+		real_limit_option.set_item_text(i, LocaleManager.text("%d MB") % real_limit_option.get_item_id(i))
+	_on_character_size_changed(size_slider.value)
+	speed_input.suffix = LocaleManager.text("px/s")
+	# Do not reload or reset the draft startup checkbox during Apply.
+	_refresh_system_notices()

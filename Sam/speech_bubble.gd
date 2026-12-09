@@ -1,6 +1,8 @@
 extends Window
 class_name SamSpeechBubble
 
+var _source_message: String = ""
+
 @export var speech_duration: float = 3.0
 @export_range(0.0, 1.0, 0.05)
 var walk_speech_chance: float = 0.2
@@ -43,6 +45,7 @@ const FULL_PHRASES = [
 
 
 func _ready() -> void:
+	LocaleManager.language_changed.connect(_refresh_locale)
 	# Child _ready runs before Sam initializes its @onready fields.
 	hide()
 	speech_timer.stop()
@@ -59,7 +62,8 @@ func _can_show_speech() -> bool:
 func say(message: String) -> void:
 	if not _can_show_speech():
 		return
-	label.text = message
+	_source_message = message
+	_refresh_locale()
 
 	update_position()
 	show()
@@ -171,3 +175,7 @@ func _on_speech_timer_timeout() -> void:
 	set_process(false)
 	if get_parent() is Sam:
 		(get_parent() as Sam).set_talking(false)
+
+
+func _refresh_locale() -> void:
+	label.text = LocaleManager.text(_source_message)

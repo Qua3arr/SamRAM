@@ -29,7 +29,7 @@ func _ready() -> void:
 		var message: String = "SamRAM is already running, or its instance lock could not be opened. Check the system tray and close the existing instance before trying again."
 		print("[System] ", message)
 		if DisplayServer.get_name() != "headless":
-			OS.alert(message, "SamRAM")
+			OS.alert(LocaleManager.text(message), "SamRAM")
 		get_tree().quit(1)
 	else:
 		# Keep the handle open until ALL other autoloads have finished saving.

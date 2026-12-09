@@ -29,18 +29,20 @@ func write_ram_note() -> bool:
 		push_warning("SamRAM: Cannot access Desktop.")
 		return false
 
-	var path: String = desktop.path_join(NOTE_NAME)
+	var note_name: String = LocaleManager.text(NOTE_NAME)
+	var path: String = desktop.path_join(note_name)
 	# Never intentionally overwrite or open an existing note or link.
-	if directory.file_exists(NOTE_NAME) or directory.dir_exists(NOTE_NAME) or directory.is_link(NOTE_NAME):
-		print("SamRAM: Note already exists; skipping.")
-		return false
+	for existing_name in [NOTE_NAME, "МНЕ НУЖНО БОЛЬШЕ ОЗУ.txt"]:
+		if directory.file_exists(existing_name) or directory.dir_exists(existing_name) or directory.is_link(existing_name):
+			print("SamRAM: Note already exists; skipping.")
+			return false
 
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		push_warning("SamRAM: Cannot create note: " + str(FileAccess.get_open_error()))
 		return false
 
-	file.store_string(NOTE_TEXT)
+	file.store_string(LocaleManager.text(NOTE_TEXT))
 	file.flush()
 	var write_error: Error = file.get_error()
 	file.close()

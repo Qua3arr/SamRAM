@@ -30,10 +30,11 @@ func _ready() -> void:
 	window.unresizable = false
 	window.min_size = Vector2i(760, 550)
 	window.size = Vector2i(760, 550)
-	window.title = "SamRAM - Animation Preview"
+	window.title = LocaleManager.text("SamRAM - Animation Preview")
 	for animation_name in NAMES:
 		if rig.player.has_animation(animation_name):
-			options.add_item(animation_name)
+			options.add_item(LocaleManager.text(animation_name))
+			options.set_item_metadata(options.item_count - 1, animation_name)
 			original_loops[animation_name] = rig.player.get_animation(animation_name).loop_mode
 		else:
 			push_error("Preview: missing animation " + animation_name)
@@ -47,7 +48,7 @@ func _ready() -> void:
 	_replay()
 
 func _selected_name() -> StringName:
-	return StringName(options.get_item_text(options.selected))
+	return StringName(options.get_item_metadata(options.selected))
 
 func _replay() -> void:
 	if options.selected < 0:
@@ -56,7 +57,7 @@ func _replay() -> void:
 	rig.end_preview_grab()
 	preview_finished = false
 	preview_paused = false
-	pause_button.text = "Pause"
+	pause_button.text = LocaleManager.text("Pause")
 	rig.set_visual_paused(false)
 	_apply_repeat_mode()
 	var animation_name := _selected_name()
@@ -74,10 +75,10 @@ func _process(_delta: float) -> void:
 	var duration: float = rig.player.get_animation(_selected_name()).length
 	var pos: float = duration if preview_finished else rig.player.current_animation_position
 	timeline.set_value_no_signal(pos)
-	var state: String = "Finished" if preview_finished else ("Paused" if preview_paused else "Playing")
-	status.text = "%s: %s    %.2f / %.2f s    %d FPS" % [state, _selected_name(), pos, duration, Engine.get_frames_per_second()]
+	var state: String = LocaleManager.text("Finished") if preview_finished else (LocaleManager.text("Paused") if preview_paused else LocaleManager.text("Playing"))
+	status.text = LocaleManager.text("%s: %s    %.2f / %.2f s    %d FPS") % [state, LocaleManager.text(String(_selected_name())), pos, duration, Engine.get_frames_per_second()]
 	if _selected_name() == &"Dragged":
-		status.text += "   |   " + (rig.get_grab_label() if _holding_part else "Grab head, hand or foot")
+		status.text += "   |   " + (LocaleManager.text(rig.get_grab_label()) if _holding_part else LocaleManager.text("Grab head, hand or foot"))
 	if _holding_part:
 		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			_holding_part = false
@@ -120,7 +121,7 @@ func _on_pause_pressed() -> void:
 		return
 	preview_paused = not preview_paused
 	rig.set_visual_paused(preview_paused)
-	pause_button.text = "Resume" if preview_paused else "Pause"
+	pause_button.text = LocaleManager.text("Resume") if preview_paused else LocaleManager.text("Pause")
 
 func _on_timeline_changed(value: float) -> void:
 	if updating_timeline or options.selected < 0:
@@ -129,7 +130,7 @@ func _on_timeline_changed(value: float) -> void:
 		_replay()
 	preview_paused = true
 	rig.set_visual_paused(true)
-	pause_button.text = "Resume"
+	pause_button.text = LocaleManager.text("Resume")
 	# Seeking to the exact end of a loop can wrap; keep the cursor just inside.
 	var end: float = rig.player.get_animation(_selected_name()).length
 	rig.seek_preview(clampf(value, 0.0, maxf(0.0, end - 0.0001)))

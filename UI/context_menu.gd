@@ -47,15 +47,17 @@ func open_menu(behavior_paused: bool) -> void:
 
 func update_menu(behavior_paused: bool) -> void:
 	_last_paused = behavior_paused
-	set_text_by_id(RAM_INFO_ID, "%s RAM: %d / %d MB" % [
-		"Real" if RamManager.real_mode else "Virtual",
+	for entry in [[Action.RELEASE_RAM, "Confiscate RAM"], [Action.STOP_REAL, "Stop real RAM demo"], [Action.TALK, "Talk to Sam"], [Action.SLEEP, "Send to bed"], [Action.WAKE_UP, "Wake"], [Action.SETTINGS, "Settings"], [Action.STATISTICS, "Statistics"], [Action.EXIT, "Close SamRAM"]]:
+		set_text_by_id(int(entry[0]), LocaleManager.text(str(entry[1])))
+	set_text_by_id(RAM_INFO_ID, LocaleManager.text("%s RAM: %d / %d MB") % [
+		LocaleManager.text("Real") if RamManager.real_mode else LocaleManager.text("Virtual"),
 		RamManager.stolen_ram,
 		RamManager.get_limit_mb()
 	])
-	set_text_by_id(GREED_INFO_ID, "Greed: %d%%" % RamManager.greed)
-	set_text_by_id(Action.PAUSE, "Resume" if behavior_paused else "Pause")
+	set_text_by_id(GREED_INFO_ID, LocaleManager.text("Greed: %d%%") % RamManager.greed)
+	set_text_by_id(Action.PAUSE, LocaleManager.text("Resume") if behavior_paused else LocaleManager.text("Pause"))
 	set_item_icon(get_item_index(Action.PAUSE), preload("res://Assets/Icons/play.svg") if behavior_paused else preload("res://Assets/Icons/pause.svg"))
-	set_text_by_id(Action.ACHIEVEMENTS, "Achievements (%d/%d)" % [AchievementManager.unlocked_count(), AchievementManager.DEFINITIONS.size()])
+	set_text_by_id(Action.ACHIEVEMENTS, LocaleManager.text("Achievements (%d/%d)") % [AchievementManager.unlocked_count(), AchievementManager.DEFINITIONS.size()])
 
 	var release_index: int = get_item_index(Action.RELEASE_RAM)
 	if release_index != -1:

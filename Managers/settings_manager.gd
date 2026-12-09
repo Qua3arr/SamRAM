@@ -4,6 +4,7 @@ signal settings_changed
 const SAVE_PATH = "user://settings.cfg"
 
 const DEFAULTS = {
+	"language": "en",
 	"movement_enabled": true,
 	"activity_mode": 2,
 	"activity_speech": 100,
@@ -53,6 +54,7 @@ func load_settings() -> void:
 			values[key] = config.get_value("Settings", key, DEFAULTS[key])
 
 	validate_settings(values)
+	LocaleManager.set_language(str(values["language"]))
 	settings_changed.emit()
 
 
@@ -78,12 +80,14 @@ func save_settings(new_values: Dictionary) -> Error:
 		return error
 
 	values = updated
+	LocaleManager.set_language(str(values["language"]))
 	settings_changed.emit()
 
 	return OK
 
 
 func validate_settings(data: Dictionary) -> void:
+	data["language"] = "ru" if str(data["language"]) == "ru" else "en"
 	data["activity_mode"] = clampi(int(data["activity_mode"]), 0, 4)
 	data["multi_monitor"] = bool(data["multi_monitor"])
 	for category in ["speech", "ram", "events", "desktop"]:

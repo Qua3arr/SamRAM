@@ -53,13 +53,13 @@ func recover_research() -> void:
 
 func status() -> String:
 	if RamManager.real_mode:
-		return "Unavailable in real RAM demo"
+		return LocaleManager.text("Unavailable in real RAM demo")
 	if progress() >= 100.0:
-		return "AGI complete (fictional)"
+		return LocaleManager.text("AGI complete (fictional)")
 	if not StatisticsManager.auto_infrastructure:
-		return "Automatic research paused"
+		return LocaleManager.text("Automatic research paused")
 	if _penalty_seconds > 0.0:
-		return "Research delayed: %d s" % ceili(_penalty_seconds)
+		return LocaleManager.text("Research delayed: %d s") % ceili(_penalty_seconds)
 	if DatacenterManager.count() == 0:
-		return "Build the first server to start research"
-	return "Next 1%%: %d MB / every %.0f s (with sufficient RAM)" % [research_cost(), interval()]
+		return LocaleManager.text("Build the first server to start research")
+	return LocaleManager.text("Next 1%%: %d MB / every %.0f s (with sufficient RAM)") % [research_cost(), interval()]

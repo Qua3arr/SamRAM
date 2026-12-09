@@ -88,7 +88,7 @@ tooltip_text = "Return to the context menu."
 [node name="Summary" type="Label" parent="Panel/Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "0 / 12 unlocked"
+text = "0 / 22 unlocked"
 theme_type_variation = &"SectionTitle"
 
 [node name="Overall" type="ProgressBar" parent="Panel/Margin/Content"]
