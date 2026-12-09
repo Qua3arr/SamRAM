@@ -36,3 +36,6 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+
+# Personal SamRAM progress backups
+*.samram.json

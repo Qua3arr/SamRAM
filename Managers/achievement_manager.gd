@@ -97,3 +97,8 @@ func set_notifications(enabled: bool) -> void:
 	StatisticsManager.achievement_notifications = enabled
 	StatisticsManager.save_progress()
 	notifications_changed.emit(enabled)
+
+
+func refresh_after_progress_change() -> void:
+	_elapsed = 0.0
+	_check_unlocks(false)

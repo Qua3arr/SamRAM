@@ -169,3 +169,11 @@ func _on_settings_changed() -> void:
 func _on_ram_changed(stolen_mb: int) -> void:
 	if stolen_mb == 0:
 		bonus_thefts_left = 0
+
+
+func reset_transient_progress() -> void:
+	current_event = Event.NONE
+	_last_event = Event.NONE
+	bonus_thefts_left = 0
+	completed_events = int(StatisticsManager.values["events"])
+	_schedule(FIRST_DELAY_MIN, FIRST_DELAY_MAX)

@@ -179,3 +179,22 @@ func _process(delta: float) -> void:
 
 func _exit_tree() -> void:
 	_blocks.clear()
+
+
+# A successful progress replacement never restores real allocations.
+func restore_virtual_progress() -> void:
+	_blocks.clear()
+	var was_real: bool = real_mode
+	real_mode = false
+	last_stop_reason = ""
+	_check_elapsed = 0.0
+	_session_elapsed = 0.0
+	set_process(false)
+	stolen_ram = int(StatisticsManager.values["virtual_current_mb"])
+	greed = int(StatisticsManager.values["greed"])
+	total_stolen_ram = int(StatisticsManager.values["virtual_total_mb"]) + int(StatisticsManager.values["real_total_mb"])
+	confiscations = int(StatisticsManager.values["confiscations"])
+	if was_real:
+		real_mode_stopped.emit("Real mode stopped: progress replaced.")
+	ram_changed.emit(stolen_ram)
+	greed_changed.emit(greed)

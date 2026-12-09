@@ -63,3 +63,7 @@ func status() -> String:
 	if DatacenterManager.count() == 0:
 		return LocaleManager.text("Build the first server to start research")
 	return LocaleManager.text("Next 1%%: %d MB / every %.0f s (with sufficient RAM)") % [research_cost(), interval()]
+
+func reset_transient_progress() -> void:
+	_elapsed = 0.0
+	_penalty_seconds = 0.0

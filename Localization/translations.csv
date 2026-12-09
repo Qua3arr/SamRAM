@@ -1,87 +1,97 @@
-"keys","en","ru"
-" Other settings saved."," Other settings saved."," Остальные настройки сохранены."
-"%.1f px","%.1f px","%.1f пикс."
-"%.2f / %.0f GB","%.2f / %.0f GB","%.2f / %.0f ГБ"
-"%.2f GB","%.2f GB","%.2f ГБ"
-"%d / %d MB","%d / %d MB","%d / %d МБ"
-"%d / %d unlocked","%d / %d unlocked","Открыто: %d / %d"
-"%d MB","%d MB","%d МБ"
-"%d achievements unlocked!","%d achievements unlocked!","Новых достижений: %d!"
-"%dh %02dm %02ds","%dh %02dm %02ds","%d ч %02d мин %02d с"
-"%s RAM: %d / %d MB","%s RAM: %d / %d MB","%s ОЗУ: %d / %d МБ"
-"%s: %s    %.2f / %.2f s    %d FPS","%s: %s    %.2f / %.2f s    %d FPS","%s: %s    %.2f / %.2f с    %d FPS"
-"0 / 12 unlocked","0 / 12 unlocked","Открыто: 0 / 12"
-"0 / 22 unlocked","0 / 22 unlocked","Открыто: 0 / 22"
-"128 MB","128 MB","128 МБ"
-"32 MB","32 MB","32 МБ"
-"64 MB","64 MB","64 МБ"
-"A breakthrough! We are so back.","A breakthrough! We are so back.","Прорыв! Мы снова в деле."
-"A new benchmark record! Definitely not cherry-picked.","A new benchmark record! Definitely not cherry-picked.","Новый рекорд в бенчмарке! Честно-честно, не подбирали тесты."
-"ACHIEVEMENT UNLOCKED","ACHIEVEMENT UNLOCKED","ДОСТИЖЕНИЕ ОТКРЫТО"
-"AGI %.1f%% — %s","AGI %.1f%% — %s","AGI %.1f%% — %s"
-"AGI & infrastructure","AGI & infrastructure","AGI и инфраструктура"
-"AGI Achieved?","AGI Achieved?","AGI достигнут?"
-"AGI Soon","AGI Soon","AGI уже скоро"
-"AGI achieved! Now we need AGI 2.","AGI achieved! Now we need AGI 2.","AGI готов! Теперь нужен AGI 2."
-"AGI complete (fictional)","AGI complete (fictional)","AGI готов (в игре)"
-"AGI is almost here. Just one more upgrade!","AGI is almost here. Just one more upgrade!","AGI почти готов. Ещё одно улучшение!"
-"AGI requires more resources!","AGI requires more resources!","Для AGI нужно больше ресурсов!"
-"Achievements","Achievements","Достижения"
-"Achievements (%d/%d)","Achievements (%d/%d)","Достижения (%d/%d)"
-"Active","Active","Активный"
-"Activity","Activity","Активность"
-"After the configured mouse idle interval, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated.","After the configured mouse idle interval, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated.","После периода бездействия мыши Сэм может переместить курсор до 60 пикселей. Только Windows; Сэм должен иметь фокус. Движение мыши или нажатие кнопки прекращает проделку. Щелчки не создаются."
-"Allow desktop RAM notes","Allow desktop RAM notes","Разрешить записки об ОЗУ"
-"Allow folder visits (session only)","Allow folder visits (session only)","Разрешить посещение папки (на сеанс)"
-"Allow movement across monitors","Allow movement across monitors","Разрешить переход между мониторами"
-"Almost got you!","Almost got you!","Почти поймал!"
-"Always Online","Always Online","Всегда онлайн"
-"Always on top","Always on top","Поверх всех окон"
-"Angry","Angry","Злость"
-"Animation preview","Animation preview","Предпросмотр анимаций"
-"Appearance","Appearance","Внешний вид"
-"Apply","Apply","Применить"
-"Approx. %d px","Approx. %d px","Около %d пикс."
-"Approx. 180 px","Approx. 180 px","Около 180 пикс."
-"Audio","Audio","Звук"
-"Automatic construction and research","Automatic construction and research","Автостроительство и исследования"
-"Automatic research paused","Automatic research paused","Автоисследования приостановлены"
-"Automatic speech","Automatic speech","Автоматические реплики"
-"Autonomous distance","Autonomous distance","Пройденное расстояние"
-"Autosave every 15 seconds and on exit.","Autosave every 15 seconds and on exit.","Автосохранение каждые 15 секунд и при выходе."
-"Available in exported Windows builds.","Available in exported Windows builds.","Доступно в экспортированной версии для Windows."
-"Back","Back","Назад"
-"Behavior","Behavior","Поведение"
-"Bring a server to Tier 3.","Bring a server to Tier 3.","Улучшить сервер до уровня 3."
-"Build four virtual servers.","Build four virtual servers.","Построить четыре виртуальных сервера."
-"Build server (256 MB)","Build server (256 MB)","Построить сервер (256 МБ)"
-"Build the first server to start research","Build the first server to start research","Постройте первый сервер для начала исследований"
-"Build your first virtual server.","Build your first virtual server.","Построить первый виртуальный сервер."
-"Buy more memory!","Buy more memory!","Купи ещё памяти!"
-"Calm","Calm","Спокойный"
-"Cancel","Cancel","Отмена"
-"Chaos","Chaos","Хаос"
-"Character size","Character size","Размер персонажа"
-"Character sounds","Character sounds","Звуки персонажа"
-"Chase and dodge cursor","Chase and dodge cursor","Преследовать курсор и убегать от него"
-"ChaseCursor","ChaseCursor","Погоня за курсором"
-"Check your desktop!","Check your desktop!","Загляни на рабочий стол!"
-"Chest","Chest","Грудь"
-"Close","Close","Закрыть"
-"Close SamRAM","Close SamRAM","Закрыть SamRAM"
-"Collect milestones as Sam explores your desktop.","Collect milestones as Sam explores your desktop.","Открывайте достижения, пока Сэм исследует рабочий стол."
+keys,en,ru
+ Other settings saved., Other settings saved., Остальные настройки сохранены.
+%.1f px,%.1f px,%.1f пикс.
+%.2f / %.0f GB,%.2f / %.0f GB,%.2f / %.0f ГБ
+%.2f GB,%.2f GB,%.2f ГБ
+%d / %d MB,%d / %d MB,%d / %d МБ
+%d / %d unlocked,%d / %d unlocked,Открыто: %d / %d
+%d MB,%d MB,%d МБ
+%d achievements unlocked!,%d achievements unlocked!,Новых достижений: %d!
+%dh %02dm %02ds,%dh %02dm %02ds,%d ч %02d мин %02d с
+%s RAM: %d / %d MB,%s RAM: %d / %d MB,%s ОЗУ: %d / %d МБ
+%s: %s    %.2f / %.2f s    %d FPS,%s: %s    %.2f / %.2f s    %d FPS,%s: %s    %.2f / %.2f с    %d FPS
+0 / 12 unlocked,0 / 12 unlocked,Открыто: 0 / 12
+0 / 22 unlocked,0 / 22 unlocked,Открыто: 0 / 22
+128 MB,128 MB,128 МБ
+32 MB,32 MB,32 МБ
+64 MB,64 MB,64 МБ
+A breakthrough! We are so back.,A breakthrough! We are so back.,Прорыв! Мы снова в деле.
+A new benchmark record! Definitely not cherry-picked.,A new benchmark record! Definitely not cherry-picked.,"Новый рекорд в бенчмарке! Честно-честно, не подбирали тесты."
+"A playful desktop pet with virtual RAM, servers, fictional AGI and achievements.","A playful desktop pet with virtual RAM, servers, fictional AGI and achievements.","Шуточный питомец для рабочего стола с виртуальной ОЗУ, серверами, вымышленным AGI и достижениями."
+ACHIEVEMENT UNLOCKED,ACHIEVEMENT UNLOCKED,ДОСТИЖЕНИЕ ОТКРЫТО
+AGI %.1f%% — %s,AGI %.1f%% — %s,AGI %.1f%% — %s
+AGI & infrastructure,AGI & infrastructure,AGI и инфраструктура
+AGI Achieved?,AGI Achieved?,AGI достигнут?
+AGI Soon,AGI Soon,AGI уже скоро
+AGI achieved! Now we need AGI 2.,AGI achieved! Now we need AGI 2.,AGI готов! Теперь нужен AGI 2.
+AGI complete (fictional),AGI complete (fictional),AGI готов (в игре)
+AGI is almost here. Just one more upgrade!,AGI is almost here. Just one more upgrade!,AGI почти готов. Ещё одно улучшение!
+AGI requires more resources!,AGI requires more resources!,Для AGI нужно больше ресурсов!
+About,About,О программе
+About SamRAM,About SamRAM,О программе SamRAM
+Achievements,Achievements,Достижения
+Achievements (%d/%d),Achievements (%d/%d),Достижения (%d/%d)
+Active,Active,Активный
+Activity,Activity,Активность
+"After the configured mouse idle interval, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated.","After the configured mouse idle interval, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated.",После периода бездействия мыши Сэм может переместить курсор до 60 пикселей. Только Windows; Сэм должен иметь фокус. Движение мыши или нажатие кнопки прекращает проделку. Щелчки не создаются.
+Allow desktop RAM notes,Allow desktop RAM notes,Разрешить записки об ОЗУ
+Allow folder visits (session only),Allow folder visits (session only),Разрешить посещение папки (на сеанс)
+Allow movement across monitors,Allow movement across monitors,Разрешить переход между мониторами
+Almost got you!,Almost got you!,Почти поймал!
+Always Online,Always Online,Всегда онлайн
+Always on top,Always on top,Поверх всех окон
+Angry,Angry,Злость
+Animation preview,Animation preview,Предпросмотр анимаций
+Appearance,Appearance,Внешний вид
+Apply,Apply,Применить
+Approx. %d px,Approx. %d px,Около %d пикс.
+Approx. 180 px,Approx. 180 px,Около 180 пикс.
+Audio,Audio,Звук
+Author,Author,Автор
+Author: %s,Author: %s,Автор: %s
+Automatic construction and research,Automatic construction and research,Автостроительство и исследования
+Automatic research paused,Automatic research paused,Автоисследования приостановлены
+Automatic speech,Automatic speech,Автоматические реплики
+Autonomous distance,Autonomous distance,Пройденное расстояние
+Autosave every 15 seconds and on exit.,Autosave every 15 seconds and on exit.,Автосохранение каждые 15 секунд и при выходе.
+Available in exported Windows builds.,Available in exported Windows builds.,Доступно в экспортированной версии для Windows.
+Back,Back,Назад
+"Backup: %d MB virtual RAM, %d servers, %.1f%% AGI.","Backup: %d MB virtual RAM, %d servers, %.1f%% AGI.","В копии: %d МБ виртуальной ОЗУ, серверов: %d, AGI: %.1f%%."
+"Backups contain statistics, virtual RAM, servers, AGI and achievements. App settings and existing desktop notes are not included.","Backups contain statistics, virtual RAM, servers, AGI and achievements. App settings and existing desktop notes are not included.","В копию входят статистика, виртуальная ОЗУ, серверы, AGI и достижения. Настройки приложения и существующие записки на рабочем столе не включаются."
+Behavior,Behavior,Поведение
+Bring a server to Tier 3.,Bring a server to Tier 3.,Улучшить сервер до уровня 3.
+Build four virtual servers.,Build four virtual servers.,Построить четыре виртуальных сервера.
+Build server (256 MB),Build server (256 MB),Построить сервер (256 МБ)
+Build the first server to start research,Build the first server to start research,Постройте первый сервер для начала исследований
+Build your first virtual server.,Build your first virtual server.,Построить первый виртуальный сервер.
+Buy more memory!,Buy more memory!,Купи ещё памяти!
+Calm,Calm,Спокойный
+Cancel,Cancel,Отмена
+Chaos,Chaos,Хаос
+Character size,Character size,Размер персонажа
+Character sounds,Character sounds,Звуки персонажа
+Chase and dodge cursor,Chase and dodge cursor,Преследовать курсор и убегать от него
+ChaseCursor,ChaseCursor,Погоня за курсором
+Check your desktop!,Check your desktop!,Загляни на рабочий стол!
+Chest,Chest,Грудь
+Choose a filename ending in .samram.json.,Choose a filename ending in .samram.json.,Выберите имя файла с расширением .samram.json.
+Close,Close,Закрыть
+Close SamRAM,Close SamRAM,Закрыть SamRAM
+Collect milestones as Sam explores your desktop.,Collect milestones as Sam explores your desktop.,"Открывайте достижения, пока Сэм исследует рабочий стол."
 "Come here, little cursor!","Come here, little cursor!","Иди сюда, курсорчик!"
-"Complete 25 random events.","Complete 25 random events.","Завершить 25 случайных событий."
-"Complete five virtual model releases.","Complete five virtual model releases.","Выпустить пять виртуальных моделей."
-"Completed random events","Completed random events","Завершено случайных событий"
-"Confiscate RAM","Confiscate RAM","Забрать ОЗУ"
-"Confiscate RAM 10 times.","Confiscate RAM 10 times.","Забрать ОЗУ 10 раз."
-"Create your first desktop note.","Create your first desktop note.","Создать первую записку на рабочем столе."
-"Current virtual RAM","Current virtual RAM","Текущая виртуальная ОЗУ"
-"Cursor","Cursor","Курсор"
-"Cursor pranks","Cursor pranks","Проделки с курсором"
-"Customize Sam’s behavior and desktop permissions.","Customize Sam’s behavior and desktop permissions.","Настройте поведение Сэма и разрешения рабочего стола."
-"Dear Human","Dear Human","Дорогой человек"
+Complete 25 random events.,Complete 25 random events.,Завершить 25 случайных событий.
+Complete five virtual model releases.,Complete five virtual model releases.,Выпустить пять виртуальных моделей.
+Completed random events,Completed random events,Завершено случайных событий
+Confiscate RAM,Confiscate RAM,Забрать ОЗУ
+Confiscate RAM 10 times.,Confiscate RAM 10 times.,Забрать ОЗУ 10 раз.
+Could not export progress. Check the destination and permissions.,Could not export progress. Check the destination and permissions.,Не удалось экспортировать прогресс. Проверьте папку назначения и права доступа.
+Could not save replacement progress. Current progress has not changed.,Could not save replacement progress. Current progress has not changed.,Не удалось сохранить новый прогресс. Текущий прогресс не изменён.
+Create your first desktop note.,Create your first desktop note.,Создать первую записку на рабочем столе.
+Current virtual RAM,Current virtual RAM,Текущая виртуальная ОЗУ
+Cursor,Cursor,Курсор
+Cursor pranks,Cursor pranks,Проделки с курсором
+Customize Sam’s behavior and desktop permissions.,Customize Sam’s behavior and desktop permissions.,Настройте поведение Сэма и разрешения рабочего стола.
+Dear Human,Dear Human,Дорогой человек
 "Dear computer owner,
 
 I have reached my RAM limit.
@@ -107,256 +117,284 @@ Sam
 
 Сэм
 "
-"Delicious!","Delicious!","Вкуснятина!"
-"Desktop","Desktop","Рабочий стол"
-"Desktop activity","Desktop activity","Активность на рабочем столе"
-"Desktop folder name","Desktop folder name","Имя папки на рабочем столе"
-"Desktop interactions","Desktop interactions","Действия на рабочем столе"
-"Desktop pranks","Desktop pranks","Проделки на рабочем столе"
-"Drag motion (Dragged)","Drag motion (Dragged)","Движение при захвате"
-"Dragged","Dragged","Захват"
-"Drama Queen","Drama Queen","Король драмы"
-"EatRAM","EatRAM","Поедание ОЗУ"
-"Enable autonomous movement","Enable autonomous movement","Разрешить самостоятельное движение"
-"Enable random events","Enable random events","Случайные события"
-"Enable sounds","Enable sounds","Включить звуки"
-"Enable speech bubbles","Enable speech bubbles","Показывать реплики"
-"Enable throw physics","Enable throw physics","Включить физику бросков"
-"Enter the exact name of an existing folder on your desktop.","Enter the exact name of an existing folder on your desktop.","Введите точное имя существующей папки на рабочем столе."
-"Everyone wants AI! We need more compute.","Everyone wants AI! We need more compute.","Всем нужен ИИ! Нужно больше мощностей."
-"Exit SamRAM","Exit SamRAM","Выйти из SamRAM"
-"Explorer","Explorer","Исследователь"
-"Export SamRAM as a Windows EXE to enable startup. The Godot editor will never be registered.","Export SamRAM as a Windows EXE to enable startup. The Godot editor will never be registered.","Для автозапуска экспортируйте SamRAM в EXE для Windows. Редактор Godot не добавляется в автозапуск."
-"FPS limit","FPS limit","Ограничение FPS"
-"Face left","Face left","Лицом влево"
-"Failed to save settings!","Failed to save settings!","Не удалось сохранить настройки!"
-"FindFolder","FindFolder","Поиск папки"
-"Finished","Finished","Завершено"
-"First Byte","First Byte","Первый байт"
-"Folder visits","Folder visits","Посещение папок"
-"Folders opened","Folders opened","Открыто папок"
-"FootL","FootL","Левая стопа"
-"FootR","FootR","Правая стопа"
-"Footsteps","Footsteps","Шаги"
-"ForeL","ForeL","Левое предплечье"
-"ForeR","ForeR","Правое предплечье"
-"Frequent Flyer","Frequent Flyer","Налетался"
-"GB","GB","ГБ"
-"GIVE IT BACK!","GIVE IT BACK!","ВЕРНИ ОБРАТНО!"
-"General","General","Основные"
-"Give It Back!","Give It Back!","Верни обратно!"
+Delicious!,Delicious!,Вкуснятина!
+Desktop,Desktop,Рабочий стол
+Desktop activity,Desktop activity,Активность на рабочем столе
+Desktop folder name,Desktop folder name,Имя папки на рабочем столе
+Desktop interactions,Desktop interactions,Действия на рабочем столе
+Desktop pranks,Desktop pranks,Проделки на рабочем столе
+Drag motion (Dragged),Drag motion (Dragged),Движение при захвате
+Dragged,Dragged,Захват
+Drama Queen,Drama Queen,Король драмы
+EatRAM,EatRAM,Поедание ОЗУ
+Enable autonomous movement,Enable autonomous movement,Разрешить самостоятельное движение
+Enable random events,Enable random events,Случайные события
+Enable sounds,Enable sounds,Включить звуки
+Enable speech bubbles,Enable speech bubbles,Показывать реплики
+Enable throw physics,Enable throw physics,Включить физику бросков
+Engine: Godot %s (MIT),Engine: Godot %s (MIT),Движок: Godot %s (MIT)
+Enter the exact name of an existing folder on your desktop.,Enter the exact name of an existing folder on your desktop.,Введите точное имя существующей папки на рабочем столе.
+Everyone wants AI! We need more compute.,Everyone wants AI! We need more compute.,Всем нужен ИИ! Нужно больше мощностей.
+Exit SamRAM,Exit SamRAM,Выйти из SamRAM
+Explorer,Explorer,Исследователь
+Export SamRAM as a Windows EXE to enable startup. The Godot editor will never be registered.,Export SamRAM as a Windows EXE to enable startup. The Godot editor will never be registered.,Для автозапуска экспортируйте SamRAM в EXE для Windows. Редактор Godot не добавляется в автозапуск.
+Export progress,Export progress,Экспорт прогресса
+FPS limit,FPS limit,Ограничение FPS
+Face left,Face left,Лицом влево
+Failed to save settings!,Failed to save settings!,Не удалось сохранить настройки!
+FindFolder,FindFolder,Поиск папки
+Finished,Finished,Завершено
+First Byte,First Byte,Первый байт
+Folder visits,Folder visits,Посещение папок
+Folders opened,Folders opened,Открыто папок
+FootL,FootL,Левая стопа
+FootR,FootR,Правая стопа
+Footsteps,Footsteps,Шаги
+ForeL,ForeL,Левое предплечье
+ForeR,ForeR,Правое предплечье
+Frequent Flyer,Frequent Flyer,Налетался
+GB,GB,ГБ
+GIVE IT BACK!,GIVE IT BACK!,ВЕРНИ ОБРАТНО!
+General,General,Основные
+GitHub repository,GitHub repository,Репозиторий GitHub
+Give It Back!,Give It Back!,Верни обратно!
+Godot license and credits,Godot license and credits,Лицензия и авторы Godot
 "Grab head, hand or foot","Grab head, hand or foot","Возьмите за голову, руку или ногу"
-"GrabCursor","GrabCursor","Захват курсора"
-"Greed","Greed","Жадность"
-"Greed: %d%%","Greed: %d%%","Жадность: %d%%"
-"Greed: 0%","Greed: 0%","Жадность: 0%"
-"Halfway There","Halfway There","Половина пути"
-"HandL","HandL","Левая кисть"
-"HandR","HandR","Правая кисть"
-"Have you considered buying more RAM?","Have you considered buying more RAM?","Не думал докупить оперативки?"
-"Head","Head","Голова"
+GrabCursor,GrabCursor,Захват курсора
+Greed,Greed,Жадность
+Greed: %d%%,Greed: %d%%,Жадность: %d%%
+Greed: 0%,Greed: 0%,Жадность: 0%
+Halfway There,Halfway There,Половина пути
+HandL,HandL,Левая кисть
+HandR,HandR,Правая кисть
+Have you considered buying more RAM?,Have you considered buying more RAM?,Не думал докупить оперативки?
+Head,Head,Голова
 "Hello, Compute!","Hello, Compute!","Привет, вычисления!"
-"Hidden","Hidden","Скрыт"
-"Hide Sam","Hide Sam","Скрыть Сэма"
-"Hide taskbar icon","Hide taskbar icon","Скрыть значок на панели задач"
-"Hips","Hips","Таз"
-"How dare you!","How dare you!","Как ты смеешь!"
-"Hyperscaler","Hyperscaler","Гиперскейлер"
-"I NEED MORE RAM.txt","I NEED MORE RAM.txt","МНЕ НУЖНО БОЛЬШЕ ОЗУ.txt"
-"I could really use another GPU. Or twelve.","I could really use another GPU. Or twelve.","Мне бы ещё одну видеокарту. Или двенадцать."
-"I have a small AI project...","I have a small AI project...","У меня тут небольшой ИИ-проект..."
-"I need more RAM.","I need more RAM.","Мне нужно больше оперативки."
-"I'll remember this.","I'll remember this.","Я это запомню."
-"Idle","Idle","Ожидание"
-"Infrastructure: %s | Research: %s","Infrastructure: %s | Research: %s","Инфраструктура: %s · Исследования: %s"
-"Infrastructure: 0 MB | Research: 0 MB","Infrastructure: 0 MB | Research: 0 MB","Инфраструктура: 0 МБ · Исследования: 0 МБ"
-"Installing virtual hardware...","Installing virtual hardware...","Устанавливаю виртуальное железо..."
-"Interface language","Interface language","Язык интерфейса"
-"Investigation complete!","Investigation complete!","Расследование завершено!"
-"It's all for AGI!","It's all for AGI!","Всё ради AGI!"
-"Just a little more RAM...","Just a little more RAM...","Ещё чуть-чуть оперативки..."
-"Keep access through the system tray.","Keep access through the system tray.","Управление через системный трей останется доступным."
-"Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled.","Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled.","Значок в трее и щелчки мышью сохраняются. Сэм не будет получать фокус клавиатуры. Перемещение реального курсора требует фокуса и будет отключено."
-"Landed","Landed","Приземление"
-"Language","Language","Язык"
-"Language changes when you press Apply.","Language changes when you press Apply.","Язык изменится после нажатия «Применить»."
-"Lifetime real demo RAM","Lifetime real demo RAM","Всего реальной ОЗУ (демо)"
-"Lifetime virtual RAM","Lifetime virtual RAM","Всего виртуальной ОЗУ"
-"MB","MB","МБ"
-"Master volume","Master volume","Общая громкость"
-"Maximum Compute","Maximum Compute","Максимум мощности"
-"Maybe there's more RAM in here!","Maybe there's more RAM in here!","Вдруг тут ещё оперативка!"
-"Memory","Memory","Память"
-"Memory totals","Memory totals","Сводка памяти"
+Hidden,Hidden,Скрыт
+Hide Sam,Hide Sam,Скрыть Сэма
+Hide taskbar icon,Hide taskbar icon,Скрыть значок на панели задач
+Hips,Hips,Таз
+How dare you!,How dare you!,Как ты смеешь!
+Hyperscaler,Hyperscaler,Гиперскейлер
+I NEED MORE RAM.txt,I NEED MORE RAM.txt,МНЕ НУЖНО БОЛЬШЕ ОЗУ.txt
+I could really use another GPU. Or twelve.,I could really use another GPU. Or twelve.,Мне бы ещё одну видеокарту. Или двенадцать.
+I have a small AI project...,I have a small AI project...,У меня тут небольшой ИИ-проект...
+I need more RAM.,I need more RAM.,Мне нужно больше оперативки.
+I'll remember this.,I'll remember this.,Я это запомню.
+Idle,Idle,Ожидание
+Import progress,Import progress,Импорт прогресса
+Infrastructure: %s | Research: %s,Infrastructure: %s | Research: %s,Инфраструктура: %s · Исследования: %s
+Infrastructure: 0 MB | Research: 0 MB,Infrastructure: 0 MB | Research: 0 MB,Инфраструктура: 0 МБ · Исследования: 0 МБ
+Installing virtual hardware...,Installing virtual hardware...,Устанавливаю виртуальное железо...
+Interface language,Interface language,Язык интерфейса
+Invalid or unsupported SamRAM backup. Current progress has not changed.,Invalid or unsupported SamRAM backup. Current progress has not changed.,Некорректная или неподдерживаемая копия SamRAM. Текущий прогресс не изменён.
+Investigation complete!,Investigation complete!,Расследование завершено!
+It's all for AGI!,It's all for AGI!,Всё ради AGI!
+Just a little more RAM...,Just a little more RAM...,Ещё чуть-чуть оперативки...
+Keep access through the system tray.,Keep access through the system tray.,Управление через системный трей останется доступным.
+Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled.,Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled.,Значок в трее и щелчки мышью сохраняются. Сэм не будет получать фокус клавиатуры. Перемещение реального курсора требует фокуса и будет отключено.
+Landed,Landed,Приземление
+Language,Language,Язык
+Language changes when you press Apply.,Language changes when you press Apply.,Язык изменится после нажатия «Применить».
+Lifetime real demo RAM,Lifetime real demo RAM,Всего реальной ОЗУ (демо)
+Lifetime virtual RAM,Lifetime virtual RAM,Всего виртуальной ОЗУ
+MB,MB,МБ
+Master volume,Master volume,Общая громкость
+Maximum Compute,Maximum Compute,Максимум мощности
+Maybe there's more RAM in here!,Maybe there's more RAM in here!,Вдруг тут ещё оперативка!
+Memory,Memory,Память
+Memory totals,Memory totals,Сводка памяти
 "Mode sets the overall pace. Individual rates below multiply it. 0% disables spontaneous actions in that category. Permissions, real RAM limits and research costs are unchanged.","Mode sets the overall pace. Individual rates below multiply it. 0% disables spontaneous actions in that category. Permissions, real RAM limits and research costs are unchanged.","Режим задаёт общий темп. Регуляторы ниже изменяют частоту отдельных действий. 0% отключает автоматические действия этой категории. Разрешения, лимиты реальной ОЗУ и стоимость исследований не меняются."
-"Monitors","Monitors","Мониторы"
-"More Power","More Power","Больше мощности"
-"More computing power!","More computing power!","Больше вычислительных мощностей!"
-"Move real cursor (session only)","Move real cursor (session only)","Перемещать реальный курсор (на сеанс)"
-"Movement speed","Movement speed","Скорость движения"
-"My Cursor Now","My Cursor Now","Теперь мой курсор"
-"My cursor now!","My cursor now!","Теперь курсор мой!"
-"New model released. It is definitely better!","New model released. It is definitely better!","Вышла новая модель. Точно лучше прежней!"
-"Next 1%%: %d MB / every %.0f s (with sufficient RAM)","Next 1%%: %d MB / every %.0f s (with sufficient RAM)","Следующий 1%%: %d МБ каждые %.0f с (при наличии ОЗУ)"
-"Nice view from here.","Nice view from here.","Отсюда отличный вид."
-"Nom nom nom.","Nom nom nom.","Ням-ням-ням."
-"Normal","Normal","Обычный"
-"Notes created","Notes created","Создано записок"
-"Notifications","Notifications","Уведомления"
-"Off = virtual RAM. Real mode adds a small amount of memory to SamRAM. It stops after 5 minutes or on low free memory. Switching modes clears stolen RAM.","Off = virtual RAM. Real mode adds a small amount of memory to SamRAM. It stops after 5 minutes or on low free memory. Switching modes clears stolen RAM.","В выключенном режиме ОЗУ виртуальная. Реальный режим выделяет небольшой объём памяти SamRAM и прекращается через 5 минут или при нехватке свободной памяти. Смена режима обнуляет украденную ОЗУ."
-"On Windows, a second SamRAM instance cannot start or overwrite your progress. The lock is automatically released when the first instance exits.","On Windows, a second SamRAM instance cannot start or overwrite your progress. The lock is automatically released when the first instance exits.","В Windows второй экземпляр SamRAM не может запуститься и перезаписать прогресс. Блокировка снимается при выходе из первого экземпляра."
-"Open 5 approved desktop folders.","Open 5 approved desktop folders.","Открыть разрешённую папку 5 раз."
-"Open new notes automatically","Open new notes automatically","Автоматически открывать новые записки"
-"OpenFolder","OpenFolder","Открытие папки"
-"Our virtual servers are overheating!","Our virtual servers are overheating!","Наши виртуальные серверы перегреваются!"
-"Pause","Pause","Пауза"
-"Paused","Paused","На паузе"
-"Peak real demo RAM","Peak real demo RAM","Пик реальной ОЗУ (демо)"
-"Peak virtual RAM","Peak virtual RAM","Пик виртуальной ОЗУ"
-"Performance","Performance","Производительность"
-"Play","Play","Слушать"
-"Play sample with current draft volume","Play sample with current draft volume","Прослушать с текущей громкостью"
+Monitors,Monitors,Мониторы
+More Power,More Power,Больше мощности
+More computing power!,More computing power!,Больше вычислительных мощностей!
+Move real cursor (session only),Move real cursor (session only),Перемещать реальный курсор (на сеанс)
+Movement speed,Movement speed,Скорость движения
+My Cursor Now,My Cursor Now,Теперь мой курсор
+My cursor now!,My cursor now!,Теперь курсор мой!
+New model released. It is definitely better!,New model released. It is definitely better!,Вышла новая модель. Точно лучше прежней!
+Next 1%%: %d MB / every %.0f s (with sufficient RAM),Next 1%%: %d MB / every %.0f s (with sufficient RAM),Следующий 1%%: %d МБ каждые %.0f с (при наличии ОЗУ)
+Nice view from here.,Nice view from here.,Отсюда отличный вид.
+Nom nom nom.,Nom nom nom.,Ням-ням-ням.
+Normal,Normal,Обычный
+Not specified,Not specified,Не указано
+Notes created,Notes created,Создано записок
+Notifications,Notifications,Уведомления
+OK,OK,ОК
+Off = virtual RAM. Real mode adds a small amount of memory to SamRAM. It stops after 5 minutes or on low free memory. Switching modes clears stolen RAM.,Off = virtual RAM. Real mode adds a small amount of memory to SamRAM. It stops after 5 minutes or on low free memory. Switching modes clears stolen RAM.,В выключенном режиме ОЗУ виртуальная. Реальный режим выделяет небольшой объём памяти SamRAM и прекращается через 5 минут или при нехватке свободной памяти. Смена режима обнуляет украденную ОЗУ.
+"On Windows, a second SamRAM instance cannot start or overwrite your progress. The lock is automatically released when the first instance exits.","On Windows, a second SamRAM instance cannot start or overwrite your progress. The lock is automatically released when the first instance exits.",В Windows второй экземпляр SamRAM не может запуститься и перезаписать прогресс. Блокировка снимается при выходе из первого экземпляра.
+Open 5 approved desktop folders.,Open 5 approved desktop folders.,Открыть разрешённую папку 5 раз.
+Open new notes automatically,Open new notes automatically,Автоматически открывать новые записки
+OpenFolder,OpenFolder,Открытие папки
+Our virtual servers are overheating!,Our virtual servers are overheating!,Наши виртуальные серверы перегреваются!
+Pause,Pause,Пауза
+Paused,Paused,На паузе
+Peak real demo RAM,Peak real demo RAM,Пик реальной ОЗУ (демо)
+Peak virtual RAM,Peak virtual RAM,Пик виртуальной ОЗУ
+Performance,Performance,Производительность
+Permanently clear game progress after confirmation.,Permanently clear game progress after confirmation.,Удалить игровой прогресс после подтверждения.
+Play,Play,Слушать
+Play sample with current draft volume,Play sample with current draft volume,Прослушать с текущей громкостью
 "Play samples before applying. Character sounds are cartoon effects, not recorded speech.","Play samples before applying. Character sounds are cartoon effects, not recorded speech.","Прослушайте примеры до применения. Звуки персонажа — мультяшные эффекты, а не запись речи."
-"Playing","Playing","Воспроизведение"
-"Playing: Idle","Playing: Idle","Воспроизведение: ожидание"
-"Previous progress could not be read.","Previous progress could not be read.","Не удалось прочитать предыдущий прогресс."
-"Progress is saved automatically.","Progress is saved automatically.","Прогресс сохраняется автоматически."
-"RAM confiscations","RAM confiscations","Возвраты ОЗУ"
-"RAMpocalypse","RAMpocalypse","ОЗУпокалипсис"
-"Rack City","Rack City","Город серверов"
-"Random events","Random events","Случайные события"
-"RandomEvent","RandomEvent","Событие"
-"Reach 100% fictional AGI progress.","Reach 100% fictional AGI progress.","Достичь 100% игрового прогресса AGI."
-"Reach 100% greed.","Reach 100% greed.","Достичь 100% жадности."
-"Reach 25% fictional AGI progress.","Reach 25% fictional AGI progress.","Достичь 25% игрового прогресса AGI."
-"Reach 4 GB of virtual RAM at once.","Reach 4 GB of virtual RAM at once.","Накопить 4 ГБ виртуальной ОЗУ одновременно."
-"Reach 50% fictional AGI progress.","Reach 50% fictional AGI progress.","Достичь 50% игрового прогресса AGI."
-"Reach total compute level 12.","Reach total compute level 12.","Достичь суммарного уровня серверов 12."
-"Real","Real","Реальная"
-"Real RAM demo (session only)","Real RAM demo (session only)","Демо реальной ОЗУ (на сеанс)"
-"Real allocation limit","Real allocation limit","Лимит выделения памяти"
-"Real mode stopped: 5-minute demo ended.","Real mode stopped: 5-minute demo ended.","Реальный режим остановлен: 5-минутное демо завершено."
-"Real mode stopped: allocation failed.","Real mode stopped: allocation failed.","Реальный режим остановлен: не удалось выделить память."
-"Real mode stopped: low free memory.","Real mode stopped: low free memory.","Реальный режим остановлен: мало свободной памяти."
-"Real mode unavailable: not enough free memory or memory info unavailable.","Real mode unavailable: not enough free memory or memory info unavailable.","Реальный режим недоступен: мало свободной памяти или нет сведений о ней."
+Playing,Playing,Воспроизведение
+Playing: Idle,Playing: Idle,Воспроизведение: ожидание
+Previous progress could not be read.,Previous progress could not be read.,Не удалось прочитать предыдущий прогресс.
+Progress and backups,Progress and backups,Прогресс и резервные копии
+Progress error,Progress error,Ошибка работы с прогрессом
+Progress exported successfully.,Progress exported successfully.,Прогресс успешно экспортирован.
+Progress imported successfully.,Progress imported successfully.,Прогресс успешно импортирован.
+Progress is saved automatically.,Progress is saved automatically.,Прогресс сохраняется автоматически.
+Progress reset successfully.,Progress reset successfully.,Прогресс успешно сброшен.
+Project license,Project license,Лицензия проекта
+Project license: %s,Project license: %s,Лицензия проекта: %s
+RAM confiscations,RAM confiscations,Возвраты ОЗУ
+RAMpocalypse,RAMpocalypse,ОЗУпокалипсис
+Rack City,Rack City,Город серверов
+Random events,Random events,Случайные события
+RandomEvent,RandomEvent,Событие
+Reach 100% fictional AGI progress.,Reach 100% fictional AGI progress.,Достичь 100% игрового прогресса AGI.
+Reach 100% greed.,Reach 100% greed.,Достичь 100% жадности.
+Reach 25% fictional AGI progress.,Reach 25% fictional AGI progress.,Достичь 25% игрового прогресса AGI.
+Reach 4 GB of virtual RAM at once.,Reach 4 GB of virtual RAM at once.,Накопить 4 ГБ виртуальной ОЗУ одновременно.
+Reach 50% fictional AGI progress.,Reach 50% fictional AGI progress.,Достичь 50% игрового прогресса AGI.
+Reach total compute level 12.,Reach total compute level 12.,Достичь суммарного уровня серверов 12.
+Real,Real,Реальная
+Real RAM demo (session only),Real RAM demo (session only),Демо реальной ОЗУ (на сеанс)
+Real allocation limit,Real allocation limit,Лимит выделения памяти
+Real mode stopped: 5-minute demo ended.,Real mode stopped: 5-minute demo ended.,Реальный режим остановлен: 5-минутное демо завершено.
+Real mode stopped: allocation failed.,Real mode stopped: allocation failed.,Реальный режим остановлен: не удалось выделить память.
+Real mode stopped: low free memory.,Real mode stopped: low free memory.,Реальный режим остановлен: мало свободной памяти.
+Real mode stopped: progress replaced.,Real mode stopped: progress replaced.,Реальный режим остановлен: прогресс заменён.
+Real mode unavailable: not enough free memory or memory info unavailable.,Real mode unavailable: not enough free memory or memory info unavailable.,Реальный режим недоступен: мало свободной памяти или нет сведений о ней.
 "Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again.","Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again.","При применении этот EXE добавляется в автозапуск вашей учётной записи Windows. Его можно отключить в настройках автозагрузки Windows. Если перенесёте EXE, выключите и снова включите эту настройку."
-"Relaxed","Relaxed","Расслабленный"
-"Repeat","Repeat","Зациклить"
-"Replay","Replay","Повторить"
+Relaxed,Relaxed,Расслабленный
+Repeat,Repeat,Зациклить
+Replace progress,Replace progress,Заменить прогресс
+Replace progress from a validated backup file.,Replace progress from a validated backup file.,Заменить прогресс данными из проверенной резервной копии.
+Replace your current progress with this backup? Settings and existing notes will be kept. Export current progress first if you need it.,Replace your current progress with this backup? Settings and existing notes will be kept. Export current progress first if you need it.,Заменить текущий прогресс данными из этой копии? Настройки и существующие записки сохранятся. При необходимости сначала экспортируйте текущий прогресс.
+Replay,Replay,Повторить
+Repository link has not been configured.,Repository link has not been configured.,Ссылка на репозиторий не настроена.
 "Requires Windows, a native pet window and a working system tray.","Requires Windows, a native pet window and a working system tray.","Требуются Windows, отдельное окно Сэма и работающий системный трей."
-"Research Intern","Research Intern","Стажёр-исследователь"
-"Research delayed: %d s","Research delayed: %d s","Задержка исследований: %d с"
-"Reset character size to 100%.","Reset character size to 100%.","Вернуть размер персонажа к 100%."
-"Restore defaults","Restore defaults","По умолчанию"
-"Resume","Resume","Продолжить"
-"Return to the context menu without applying unsaved changes.","Return to the context menu without applying unsaved changes.","Вернуться в меню без применения изменений."
-"Return to the context menu.","Return to the context menu.","Вернуться в контекстное меню."
-"Root","Root","Корень"
-"Run SamRAM for 1 hour in total.","Run SamRAM for 1 hour in total.","Запустить SamRAM суммарно на 1 час."
-"Run in a separate native window to see and drag the desktop racks.","Run in a separate native window to see and drag the desktop racks.","Запустите приложение в отдельном окне, чтобы видеть и перетаскивать стойки."
-"RunAway","RunAway","Побег"
-"SERVER %02d","SERVER %02d","СЕРВЕР %02d"
-"SERVER 01","SERVER 01","СЕРВЕР 01"
-"Sam is working on a project. Close Statistics to resume.","Sam is working on a project. Close Statistics to resume.","Сэм работает над проектом. Закройте статистику для продолжения."
-"SamRAM - %s","SamRAM - %s","SamRAM — %s"
-"SamRAM - Active","SamRAM - Active","SamRAM — Активен"
-"SamRAM - Animation Preview","SamRAM - Animation Preview","SamRAM — предпросмотр анимаций"
-"SamRAM - Hidden","SamRAM - Hidden","SamRAM — Скрыт"
-"SamRAM - Paused","SamRAM - Paused","SamRAM — На паузе"
-"SamRAM Achievements","SamRAM Achievements","Достижения SamRAM"
-"SamRAM Settings","SamRAM Settings","Настройки SamRAM"
-"SamRAM Statistics","SamRAM Statistics","Статистика SamRAM"
-"SamRAM is already running, or its instance lock could not be opened. Check the system tray and close the existing instance before trying again.","SamRAM is already running, or its instance lock could not be opened. Check the system tray and close the existing instance before trying again.","SamRAM уже запущен или не удалось открыть блокировку экземпляра. Проверьте системный трей и закройте запущенный экземпляр перед повторной попыткой."
-"SamRAM server","SamRAM server","Сервер SamRAM"
-"Save error: %d","Save error: %d","Ошибка сохранения: %d"
-"Send to bed","Send to bed","Уложить спать"
-"Server %02d / T%d","Server %02d / T%d","Сервер %02d / ур. %d"
-"Servers: %d / %d | Compute level: %d","Servers: %d / %d | Compute level: %d","Серверы: %d / %d · Вычисл. уровень: %d"
-"Servers: 0 / 4 | Compute level: 0","Servers: 0 / 4 | Compute level: 0","Серверы: 0 / 4 · Вычисл. уровень: 0"
-"Session history","Session history","История сеансов"
-"Sessions","Sessions","Сеансы"
-"Settings","Settings","Настройки"
-"ShinL","ShinL","Левая голень"
-"ShinR","ShinR","Правая голень"
-"Ship It","Ship It","В продакшен!"
-"Show Sam","Show Sam","Показать Сэма"
-"Show achievement notifications","Show achievement notifications","Показывать уведомления о достижениях"
-"Show servers on desktop","Show servers on desktop","Показывать серверы на рабочем столе"
-"Single instance","Single instance","Один экземпляр"
-"Sit on an active window for the first time.","Sit on an active window for the first time.","Впервые сесть на активное окно."
-"Sleep","Sleep","Сон"
-"Someone unplugged the virtual datacenter.","Someone unplugged the virtual datacenter.","Кто-то выдернул вилку виртуального дата-центра."
-"Sound effects","Sound effects","Звуковые эффекты"
-"Sound settings","Sound settings","Настройки звука"
-"Start SamRAM with Windows","Start SamRAM with Windows","Запускать SamRAM вместе с Windows"
-"Startup","Startup","Автозапуск"
-"Statistics","Statistics","Статистика"
-"Steal 100 GB of virtual RAM in total.","Steal 100 GB of virtual RAM in total.","Украсть суммарно 100 ГБ виртуальной ОЗУ."
-"Steal RAM for the first time.","Steal RAM for the first time.","Впервые украсть ОЗУ."
-"Stolen RAM: 0 / 4096 MB","Stolen RAM: 0 / 4096 MB","Украдено ОЗУ: 0 / 4096 МБ"
-"Stop real RAM demo","Stop real RAM demo","Остановить демо реальной ОЗУ"
-"Successful cursor grabs","Successful cursor grabs","Успешные захваты курсора"
-"Successful thefts","Successful thefts","Успешные кражи"
-"Successfully move the cursor 10 times.","Successfully move the cursor 10 times.","Успешно переместить курсор 10 раз."
-"System","System","Система"
-"TIER %d","TIER %d","УРОВЕНЬ %d"
-"TIER 1","TIER 1","УРОВЕНЬ 1"
-"Talk","Talk","Говорить"
-"Talk to Sam","Talk to Sam","Поговорить с Сэмом"
-"Taskbar and tray","Taskbar and tray","Панель задач и трей"
-"Thanks for your contribution.","Thanks for your contribution.","Спасибо за вклад в развитие ИИ."
-"That was MY RAM!","That was MY RAM!","Это была МОЯ оперативка!"
-"The paperwork is slowing down AGI.","The paperwork is slowing down AGI.","Бумажная волокита тормозит AGI."
-"ThighL","ThighL","Левое бедро"
-"ThighR","ThighR","Правое бедро"
-"This computer is too small.","This computer is too small.","Этот компьютер слишком маленький."
-"Throw Sam 50 times.","Throw Sam 50 times.","Бросить Сэма 50 раз."
-"Thrown","Thrown","Бросок"
-"Throws","Throws","Броски"
-"Time to build more compute!","Time to build more compute!","Пора наращивать мощности!"
-"Time to upgrade my infrastructure.","Time to upgrade my infrastructure.","Пора улучшить инфраструктуру."
-"Time to write a letter...","Time to write a letter...","Пора написать письмо..."
-"Total runtime","Total runtime","Общее время работы"
+Research Intern,Research Intern,Стажёр-исследователь
+Research delayed: %d s,Research delayed: %d s,Задержка исследований: %d с
+"Reset all statistics, virtual RAM, servers, AGI and achievements? This cannot be undone without a backup. Settings and existing notes will be kept.","Reset all statistics, virtual RAM, servers, AGI and achievements? This cannot be undone without a backup. Settings and existing notes will be kept.","Сбросить всю статистику, виртуальную ОЗУ, серверы, AGI и достижения? Без резервной копии отменить сброс нельзя. Настройки и существующие записки сохранятся."
+Reset character size to 100%.,Reset character size to 100%.,Вернуть размер персонажа к 100%.
+Reset progress,Reset progress,Сбросить прогресс
+Restore defaults,Restore defaults,По умолчанию
+Resume,Resume,Продолжить
+Return to the context menu without applying unsaved changes.,Return to the context menu without applying unsaved changes.,Вернуться в меню без применения изменений.
+Return to the context menu.,Return to the context menu.,Вернуться в контекстное меню.
+Root,Root,Корень
+Run SamRAM for 1 hour in total.,Run SamRAM for 1 hour in total.,Запустить SamRAM суммарно на 1 час.
+Run in a separate native window to see and drag the desktop racks.,Run in a separate native window to see and drag the desktop racks.,"Запустите приложение в отдельном окне, чтобы видеть и перетаскивать стойки."
+RunAway,RunAway,Побег
+SERVER %02d,SERVER %02d,СЕРВЕР %02d
+SERVER 01,SERVER 01,СЕРВЕР 01
+Sam is working on a project. Close Statistics to resume.,Sam is working on a project. Close Statistics to resume.,Сэм работает над проектом. Закройте статистику для продолжения.
+SamRAM - %s,SamRAM - %s,SamRAM — %s
+SamRAM - Active,SamRAM - Active,SamRAM — Активен
+SamRAM - Animation Preview,SamRAM - Animation Preview,SamRAM — предпросмотр анимаций
+SamRAM - Hidden,SamRAM - Hidden,SamRAM — Скрыт
+SamRAM - Paused,SamRAM - Paused,SamRAM — На паузе
+SamRAM Achievements,SamRAM Achievements,Достижения SamRAM
+SamRAM Settings,SamRAM Settings,Настройки SamRAM
+SamRAM Statistics,SamRAM Statistics,Статистика SamRAM
+SamRAM backup,SamRAM backup,Резервная копия SamRAM
+"SamRAM is already running, or its instance lock could not be opened. Check the system tray and close the existing instance before trying again.","SamRAM is already running, or its instance lock could not be opened. Check the system tray and close the existing instance before trying again.",SamRAM уже запущен или не удалось открыть блокировку экземпляра. Проверьте системный трей и закройте запущенный экземпляр перед повторной попыткой.
+SamRAM server,SamRAM server,Сервер SamRAM
+Save a portable JSON backup.,Save a portable JSON backup.,Сохранить переносимую резервную копию JSON.
+Save error: %d,Save error: %d,Ошибка сохранения: %d
+Send to bed,Send to bed,Уложить спать
+Server %02d / T%d,Server %02d / T%d,Сервер %02d / ур. %d
+Servers: %d / %d | Compute level: %d,Servers: %d / %d | Compute level: %d,Серверы: %d / %d · Вычисл. уровень: %d
+Servers: 0 / 4 | Compute level: 0,Servers: 0 / 4 | Compute level: 0,Серверы: 0 / 4 · Вычисл. уровень: 0
+Session history,Session history,История сеансов
+Sessions,Sessions,Сеансы
+Settings,Settings,Настройки
+ShinL,ShinL,Левая голень
+ShinR,ShinR,Правая голень
+Ship It,Ship It,В продакшен!
+Show Sam,Show Sam,Показать Сэма
+Show achievement notifications,Show achievement notifications,Показывать уведомления о достижениях
+Show servers on desktop,Show servers on desktop,Показывать серверы на рабочем столе
+Single instance,Single instance,Один экземпляр
+Sit on an active window for the first time.,Sit on an active window for the first time.,Впервые сесть на активное окно.
+Sleep,Sleep,Сон
+Someone unplugged the virtual datacenter.,Someone unplugged the virtual datacenter.,Кто-то выдернул вилку виртуального дата-центра.
+Sound effects,Sound effects,Звуковые эффекты
+Sound settings,Sound settings,Настройки звука
+Start SamRAM with Windows,Start SamRAM with Windows,Запускать SamRAM вместе с Windows
+Startup,Startup,Автозапуск
+Statistics,Statistics,Статистика
+Steal 100 GB of virtual RAM in total.,Steal 100 GB of virtual RAM in total.,Украсть суммарно 100 ГБ виртуальной ОЗУ.
+Steal RAM for the first time.,Steal RAM for the first time.,Впервые украсть ОЗУ.
+Stolen RAM: 0 / 4096 MB,Stolen RAM: 0 / 4096 MB,Украдено ОЗУ: 0 / 4096 МБ
+Stop real RAM demo,Stop real RAM demo,Остановить демо реальной ОЗУ
+Successful cursor grabs,Successful cursor grabs,Успешные захваты курсора
+Successful thefts,Successful thefts,Успешные кражи
+Successfully move the cursor 10 times.,Successfully move the cursor 10 times.,Успешно переместить курсор 10 раз.
+System,System,Система
+TIER %d,TIER %d,УРОВЕНЬ %d
+TIER 1,TIER 1,УРОВЕНЬ 1
+Talk,Talk,Говорить
+Talk to Sam,Talk to Sam,Поговорить с Сэмом
+Taskbar and tray,Taskbar and tray,Панель задач и трей
+Thanks for your contribution.,Thanks for your contribution.,Спасибо за вклад в развитие ИИ.
+That was MY RAM!,That was MY RAM!,Это была МОЯ оперативка!
+The paperwork is slowing down AGI.,The paperwork is slowing down AGI.,Бумажная волокита тормозит AGI.
+ThighL,ThighL,Левое бедро
+ThighR,ThighR,Правое бедро
+This computer is too small.,This computer is too small.,Этот компьютер слишком маленький.
+Throw Sam 50 times.,Throw Sam 50 times.,Бросить Сэма 50 раз.
+Thrown,Thrown,Бросок
+Throws,Throws,Броски
+Time to build more compute!,Time to build more compute!,Пора наращивать мощности!
+Time to upgrade my infrastructure.,Time to upgrade my infrastructure.,Пора улучшить инфраструктуру.
+Time to write a letter...,Time to write a letter...,Пора написать письмо...
+Total runtime,Total runtime,Общее время работы
 "Trust me, I need it.","Trust me, I need it.","Поверь, мне нужнее."
-"Unavailable in real RAM demo","Unavailable in real RAM demo","Недоступно в демо реальной ОЗУ"
-"Unavailable in real RAM demo. No real memory is spent.","Unavailable in real RAM demo. No real memory is spent.","Недоступно в демо реальной ОЗУ. Реальная память не расходуется."
-"Unlimited Greed","Unlimited Greed","Безграничная жадность"
-"Unlocked","Unlocked","Открыто"
-"Upgrade","Upgrade","Улучшить"
-"Upgrade (%d MB)","Upgrade (%d MB)","Улучшить (%d МБ)"
-"Upgrade a virtual server.","Upgrade a virtual server.","Улучшить виртуальный сервер."
-"UpperL","UpperL","Левое плечо"
-"UpperR","UpperR","Правое плечо"
-"Virtual","Virtual","Виртуальная"
-"Virtual RAM theft","Virtual RAM theft","Кража виртуальной ОЗУ"
-"Virtual resources only. Drag racks to move them.","Virtual resources only. Drag racks to move them.","Только виртуальные ресурсы. Перетаскивайте стойки мышью."
-"Virtual resources only. Drag the racks to move them.","Virtual resources only. Drag the racks to move them.","Только виртуальные ресурсы. Перетаскивайте стойки мышью."
-"Wake","Wake","Разбудить"
-"Walk","Walk","Ходьба"
-"Walk 100,000 pixels autonomously.","Walk 100,000 pixels autonomously.","Самостоятельно пройти 100 000 пикселей."
-"Walk and sit on active windows","Walk and sit on active windows","Ходить и сидеть на активных окнах"
-"WalkToFolder","WalkToFolder","Подход к папке"
-"We found a better fan. Research can resume!","We found a better fan. Research can resume!","Нашли вентилятор получше. Продолжаем исследования!"
-"We need more RAM!","We need more RAM!","Нам нужно больше оперативки!"
-"We raised more money. Time to eat RAM!","We raised more money. Time to eat RAM!","Мы привлекли инвестиции. Пора есть оперативку!"
-"What's in that folder?","What's in that folder?","Что в этой папке?"
-"When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional.","When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional.","При достижении лимита ОЗУ Сэм может оставить одну текстовую записку на рабочем столе за сеанс. Существующие записки не заменяются. Автоматическое открытие необязательно."
+Unavailable in real RAM demo,Unavailable in real RAM demo,Недоступно в демо реальной ОЗУ
+Unavailable in real RAM demo. No real memory is spent.,Unavailable in real RAM demo. No real memory is spent.,Недоступно в демо реальной ОЗУ. Реальная память не расходуется.
+Unlimited Greed,Unlimited Greed,Безграничная жадность
+Unlocked,Unlocked,Открыто
+Unofficial parody project. Not affiliated with or endorsed by OpenAI or Sam Altman. AGI and server activity are fictional.,Unofficial parody project. Not affiliated with or endorsed by OpenAI or Sam Altman. AGI and server activity are fictional.,Неофициальный пародийный проект. Не связан с OpenAI или Сэмом Альтманом и не одобрен ими. AGI и работа серверов вымышлены.
+Upgrade,Upgrade,Улучшить
+Upgrade (%d MB),Upgrade (%d MB),Улучшить (%d МБ)
+Upgrade a virtual server.,Upgrade a virtual server.,Улучшить виртуальный сервер.
+UpperL,UpperL,Левое плечо
+UpperR,UpperR,Правое плечо
+Version %s (development),Version %s (development),Версия %s (в разработке)
+Version 0.9.0,Version 0.9.0,Версия 0.9.0
+Virtual,Virtual,Виртуальная
+Virtual RAM theft,Virtual RAM theft,Кража виртуальной ОЗУ
+Virtual resources only. Drag racks to move them.,Virtual resources only. Drag racks to move them.,Только виртуальные ресурсы. Перетаскивайте стойки мышью.
+Virtual resources only. Drag the racks to move them.,Virtual resources only. Drag the racks to move them.,Только виртуальные ресурсы. Перетаскивайте стойки мышью.
+Wake,Wake,Разбудить
+Walk,Walk,Ходьба
+"Walk 100,000 pixels autonomously.","Walk 100,000 pixels autonomously.",Самостоятельно пройти 100 000 пикселей.
+Walk and sit on active windows,Walk and sit on active windows,Ходить и сидеть на активных окнах
+WalkToFolder,WalkToFolder,Подход к папке
+We found a better fan. Research can resume!,We found a better fan. Research can resume!,Нашли вентилятор получше. Продолжаем исследования!
+We need more RAM!,We need more RAM!,Нам нужно больше оперативки!
+We raised more money. Time to eat RAM!,We raised more money. Time to eat RAM!,Мы привлекли инвестиции. Пора есть оперативку!
+What's in that folder?,What's in that folder?,Что в этой папке?
+"When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional.","When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional.",При достижении лимита ОЗУ Сэм может оставить одну текстовую записку на рабочем столе за сеанс. Существующие записки не заменяются. Автоматическое открытие необязательно.
 "When off, autonomous movement and throws stay on Sam's current monitor. Drag Sam manually to relocate him. When on, he may cross connected usable screen areas. Racks can still be placed on any display. Native window mode required.","When off, autonomous movement and throws stay on Sam's current monitor. Drag Sam manually to relocate him. When on, he may cross connected usable screen areas. Racks can still be placed on any display. Native window mode required.","Если выключено, движение и броски ограничены текущим монитором Сэма. Перетащите его вручную на другой экран. Если включено, он может переходить между смежными рабочими областями. Серверы можно разместить на любом экране. Требуется отдельное окно приложения."
-"Where is your GPU?","Where is your GPU?","Где твоя видеокарта?"
-"Window Seat","Window Seat","Место у окна"
-"Window interaction","Window interaction","Взаимодействие с окнами"
-"WindowSit","WindowSit","Сидение на окне"
+Where is your GPU?,Where is your GPU?,Где твоя видеокарта?
+Window Seat,Window Seat,Место у окна
+Window interaction,Window interaction,Взаимодействие с окнами
+WindowSit,WindowSit,Сидение на окне
 "Windows only. Reads the foreground window bounds, never its contents. Requires movement and Always on top. Skips maximized windows and stops if you switch windows.","Windows only. Reads the foreground window bounds, never its contents. Requires movement and Always on top. Skips maximized windows and stops if you switch windows.","Только Windows. Считываются границы активного окна, но не его содержимое. Требуются движение и режим «Поверх всех окон». Развёрнутые окна пропускаются, при переключении окна действие прекращается."
-"Windows only. Sam may walk to this folder's desktop icon and open it once per session. No files are modified. A folder must be a direct child of your desktop.","Windows only. Sam may walk to this folder's desktop icon and open it once per session. No files are modified. A folder must be a direct child of your desktop.","Только Windows. Сэм может подойти к значку этой папки и открыть её один раз за сеанс. Файлы не изменяются. Папка должна находиться непосредственно на рабочем столе."
-"Windows startup registration failed (error %d). Other settings saved. Try again.","Windows startup registration failed (error %d). Other settings saved. Try again.","Не удалось настроить автозапуск Windows (ошибка %d). Остальные настройки сохранены. Повторите попытку."
-"Windows startup registration is unavailable.","Windows startup registration is unavailable.","Автозапуск Windows недоступен."
-"World Traveler","World Traveler","Путешественник"
-"WriteNote","WriteNote","Записка"
-"You can't catch me!","You can't catch me!","Не поймаешь!"
-"You're slowing down AGI!","You're slowing down AGI!","Ты тормозишь AGI!"
-"Your browser uses too much memory.","Your browser uses too much memory.","Твой браузер ест слишком много памяти."
-"Your lifetime activity and RAM collection.","Your lifetime activity and RAM collection.","Вся активность и собранная оперативная память."
-"e.g. SamRAM Test","e.g. SamRAM Test","Например, SamRAM Test"
-"px","px","пикс."
-"px/s","px/s","пикс/с"
-"s","s","с"
+Windows only. Sam may walk to this folder's desktop icon and open it once per session. No files are modified. A folder must be a direct child of your desktop.,Windows only. Sam may walk to this folder's desktop icon and open it once per session. No files are modified. A folder must be a direct child of your desktop.,Только Windows. Сэм может подойти к значку этой папки и открыть её один раз за сеанс. Файлы не изменяются. Папка должна находиться непосредственно на рабочем столе.
+Windows startup registration failed (error %d). Other settings saved. Try again.,Windows startup registration failed (error %d). Other settings saved. Try again.,Не удалось настроить автозапуск Windows (ошибка %d). Остальные настройки сохранены. Повторите попытку.
+Windows startup registration is unavailable.,Windows startup registration is unavailable.,Автозапуск Windows недоступен.
+World Traveler,World Traveler,Путешественник
+WriteNote,WriteNote,Записка
+You can't catch me!,You can't catch me!,Не поймаешь!
+You're slowing down AGI!,You're slowing down AGI!,Ты тормозишь AGI!
+Your browser uses too much memory.,Your browser uses too much memory.,Твой браузер ест слишком много памяти.
+Your lifetime activity and RAM collection.,Your lifetime activity and RAM collection.,Вся активность и собранная оперативная память.
+e.g. SamRAM Test,e.g. SamRAM Test,"Например, SamRAM Test"
+px,px,пикс.
+px/s,px/s,пикс/с
+s,s,с

@@ -13,11 +13,11 @@
 oversampling_override = 1.0
 title = "SamRAM Settings"
 position = Vector2i(0, 36)
-size = Vector2i(630, 550)
+size = Vector2i(650, 580)
 visible = false
 transient = true
 force_native = true
-min_size = Vector2i(510, 450)
+min_size = Vector2i(550, 450)
 max_size = Vector2i(700, 650)
 theme = ExtResource("ui_theme")
 script = ExtResource("1_nktkv")
@@ -83,6 +83,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 current_tab = 0
+
 
 [node name="General" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1408342158]
 layout_mode = 2

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://Assets/Icons/tray.svg" id="ui_tray"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/samram_app.png" id="ui_tray"]
 
 [ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
@@ -15,7 +15,7 @@ script = ExtResource("1_script")
 
 [node name="TrayMenu" type="PopupMenu" parent="."]
 force_native = true
-item_count = 12
+item_count = 13
 item_0/text = "SamRAM"
 item_0/id = 100
 item_0/separator = true
@@ -39,8 +39,10 @@ item_9/text = "Stop real RAM demo"
 item_9/id = 9
 item_10/id = 105
 item_10/separator = true
-item_11/text = "Exit SamRAM"
-item_11/id = 8
+item_11/text = "About"
+item_11/id = 12
+item_12/text = "Exit SamRAM"
+item_12/id = 8
 theme = ExtResource("ui_theme")
 
 [connection signal="id_pressed" from="TrayMenu" to="." method="_on_tray_menu_id_pressed"]

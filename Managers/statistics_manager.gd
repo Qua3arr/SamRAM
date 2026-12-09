@@ -1,5 +1,7 @@
 extends Node
 
+signal progress_replaced
+
 # Lifetime counters, plus purely virtual gameplay progress.
 const SAVE_PATH: String = "user://progress.cfg"
 const TEMP_PATH: String = "user://progress.tmp"
@@ -116,20 +118,30 @@ func load_progress() -> void:
 	values["real_peak_mb"] = clampi(int(values["real_peak_mb"]), 0, 128)
 
 
+func progress_snapshot() -> Dictionary:
+	_update_runtime()
+	return {"values": values.duplicate(true), "servers": server_records.duplicate(true), "unlocks": achievement_unlocks.duplicate(true)}
+
+
 func save_progress() -> Error:
 	if not SystemManager.instance_allowed:
 		return ERR_BUSY
 	_update_runtime()
+	return _write_progress(values, server_records, achievement_unlocks)
+
+
+func _write_progress(data: Dictionary, servers: Array[Dictionary], unlocks: Dictionary) -> Error:
 	var cfg := ConfigFile.new()
 	cfg.set_value("Meta", "version", 3)
-	cfg.set_value("Infrastructure", "servers", server_records)
+	cfg.set_value("Infrastructure", "servers", servers)
 	cfg.set_value("Infrastructure", "auto", auto_infrastructure)
 	cfg.set_value("Infrastructure", "visible", show_servers)
 	for key in DEFAULTS:
-		cfg.set_value("Progress", key, values[key])
-	cfg.set_value("Achievements", "unlocked", achievement_unlocks)
+		cfg.set_value("Progress", key, data[key])
+	cfg.set_value("Achievements", "unlocked", unlocks)
 	cfg.set_value("Achievements", "notifications", achievement_notifications)
-	# Write to a temporary file before replacing the old save.
+	# Replace only after a complete write. Never clear the current progress
+	# or alter runtime state if writing the replacement failed.
 	var error: Error = cfg.save(TEMP_PATH)
 	if error == OK:
 		error = DirAccess.rename_absolute(TEMP_PATH, SAVE_PATH)
@@ -137,6 +149,23 @@ func save_progress() -> Error:
 	if error != OK:
 		push_warning("[Statistics] Cannot save progress: " + str(error))
 	return error
+
+
+# Called with data validated by ProgressTransfer, or our own defaults.
+func replace_progress(data: Dictionary, servers: Array[Dictionary], unlocks: Dictionary) -> Error:
+	if not SystemManager.instance_allowed:
+		return ERR_BUSY
+	var error: Error = _write_progress(data, servers, unlocks)
+	if error != OK:
+		return error
+	values = data.duplicate(true)
+	server_records.assign(servers.duplicate(true))
+	achievement_unlocks = unlocks.duplicate(true)
+	load_warning = ""
+	_last_tick_ms = Time.get_ticks_msec()
+	_save_elapsed = 0.0
+	progress_replaced.emit()
+	return OK
 
 
 func increment(key: String) -> void:

@@ -52,6 +52,7 @@ var _last_activity_mode: int = 2
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
 @onready var achievements_window: SamAchievementsWindow = $AchievementsWindow
+@onready var about_window: SamAboutWindow = $AboutWindow
 @onready var achievement_toast: SamAchievementToast = $AchievementToast
 @onready var cursor_controller: SamCursorController = $CursorController
 @onready var desktop_controller: SamDesktopController = $DesktopController
@@ -81,6 +82,7 @@ func _ready() -> void:
 	current_position = Vector2(window.position)
 	target = current_position
 	
+	StatisticsManager.progress_replaced.connect(_on_progress_replaced)
 	AchievementManager.achievements_unlocked.connect(_on_achievements_unlocked)
 	AchievementManager.notifications_changed.connect(achievement_toast.set_notifications)
 	SettingsManager.settings_changed.connect(apply_settings)
@@ -291,7 +293,7 @@ func _input(event: InputEvent) -> void:
 	if sam_hidden or window_minimized or _menu_navigation_pending or not event is InputEventMouseButton:
 		return
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible:
 		return
 
 	match event.button_index:
@@ -472,6 +474,8 @@ func get_character_rect() -> Rect2:
 
 
 func _on_context_menu_action_requested(action: int) -> void:
+	if statistics_window.has_active_dialog() and action != SamContextMenu.Action.EXIT:
+		return
 	_sync_window_minimized()
 	match action:
 		SamContextMenu.Action.SLEEP:
@@ -529,6 +533,9 @@ func _on_context_menu_action_requested(action: int) -> void:
 
 		SamContextMenu.Action.ACHIEVEMENTS:
 			_open_utility_window.call_deferred(achievements_window)
+
+		SamContextMenu.Action.ABOUT:
+			_open_utility_window.call_deferred(about_window)
 		
 	_on_context_menu_visibility_changed()
 	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
@@ -564,7 +571,7 @@ func stop_movement() -> void:
 func _on_settings_window_visibility_changed() -> void:
 	action_timer.paused = _behavior_blocked()
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible:
 		window_controller.cancel()
 		desktop_controller.cancel()
 		cursor_controller.cancel()
@@ -658,7 +665,7 @@ func _apply_taskbar_preference() -> void:
 
 
 func _behavior_blocked() -> bool:
-	return _menu_navigation_pending or window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible
+	return _menu_navigation_pending or window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible
 
 
 func _sync_window_minimized() -> bool:
@@ -734,15 +741,21 @@ func _open_utility_window(window: Window) -> void:
 		settings_window.grab_focus()
 		return
 	if statistics_window.visible:
+		if statistics_window.has_active_dialog():
+			return
 		statistics_window.hide()
 	if achievements_window.visible:
 		achievements_window.hide()
+	if about_window.visible:
+		about_window.hide()
 	if window == settings_window:
 		settings_window.open_settings()
 	elif window == statistics_window:
 		statistics_window.open_statistics()
 	elif window == achievements_window:
 		achievements_window.open_achievements()
+	elif window == about_window:
+		about_window.open_about()
 
 
 func _open_context_menu() -> void:
@@ -760,7 +773,7 @@ func _on_utility_back_requested() -> void:
 	_menu_navigation_pending = true
 	# Keep behavior paused across the dialog-to-popup transition.
 	action_timer.paused = true
-	for utility: Window in [settings_window, statistics_window, achievements_window]:
+	for utility: Window in [settings_window, statistics_window, achievements_window, about_window]:
 		if utility.visible:
 			utility.hide()
 	# A minimized parent cannot reliably own a native popup. Back is an explicit
@@ -770,7 +783,23 @@ func _on_utility_back_requested() -> void:
 		_sync_window_minimized()
 	# Wait for the closed native dialog to release focus before showing the menu.
 	await get_tree().process_frame
-	if not settings_window.visible and not statistics_window.visible and not achievements_window.visible and not window_minimized:
+	if not settings_window.visible and not statistics_window.visible and not achievements_window.visible and not about_window.visible and not window_minimized:
 		_open_context_menu()
 	_menu_navigation_pending = false
 	_on_context_menu_visibility_changed()
+
+
+func _on_progress_replaced() -> void:
+	# Stop actions from the old timeline before syncing restored balances.
+	stop_movement()
+	sam.state_machine.set_state(SamStateMachine.State.IDLE)
+	sam.speech_bubble._on_speech_timer_timeout()
+	achievement_toast.set_notifications(false)
+	RamManager.restore_virtual_progress()
+	EventManager.reset_transient_progress()
+	AgiManager.reset_transient_progress()
+	DatacenterManager.rebuild_after_progress_change()
+	AchievementManager.refresh_after_progress_change()
+	statistics_window.refresh()
+	achievements_window.refresh()
+	action_timer.paused = _behavior_blocked()

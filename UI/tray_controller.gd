@@ -55,6 +55,6 @@ func _dispatch_action(id: int) -> void:
 func _refresh_locale() -> void:
 	if not available:
 		return
-	for entry in [[SamContextMenu.Action.SETTINGS, "Settings"], [SamContextMenu.Action.STATISTICS, "Statistics"], [SamContextMenu.Action.ACHIEVEMENTS, "Achievements"], [SamContextMenu.Action.RELEASE_RAM, "Confiscate RAM"], [SamContextMenu.Action.STOP_REAL, "Stop real RAM demo"], [SamContextMenu.Action.EXIT, "Exit SamRAM"]]:
+	for entry in [[SamContextMenu.Action.SETTINGS, "Settings"], [SamContextMenu.Action.STATISTICS, "Statistics"], [SamContextMenu.Action.ACHIEVEMENTS, "Achievements"], [SamContextMenu.Action.RELEASE_RAM, "Confiscate RAM"], [SamContextMenu.Action.STOP_REAL, "Stop real RAM demo"], [SamContextMenu.Action.ABOUT, "About"], [SamContextMenu.Action.EXIT, "Exit SamRAM"]]:
 		_set_text(int(entry[0]), LocaleManager.text(str(entry[1])))
 	refresh(_last_hidden, _last_paused)

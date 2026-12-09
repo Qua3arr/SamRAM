@@ -258,3 +258,33 @@ func _sync_racks() -> void:
 
 func refresh_display() -> void:
 	_sync_racks()
+
+
+# Prepare imported positions before committing the replacement save.
+func repair_imported_positions(records: Array[Dictionary]) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var placed: Array[Rect2i] = []
+	for record in records:
+		var safe: Vector2i = _safe_position(record["position"])
+		var candidate: Variant = _find_free_position(safe, placed)
+		if candidate != null:
+			safe = Vector2i(candidate)
+		record["position"] = safe
+		placed.append(Rect2i(safe, RACK_SIZE))
+
+
+func rebuild_after_progress_change() -> void:
+	cancel_project()
+	_cooldown = 6.0
+	# Old rack IDs may be reused in an imported save. Dispose of the old
+	# windows (and their drag callbacks) before instantiating the new ones.
+	for rack in _racks.values():
+		if is_instance_valid(rack):
+			rack.hide()
+			rack.set_process(false)
+			if rack.get_parent() != null:
+				rack.get_parent().remove_child(rack)
+			rack.queue_free()
+	_racks.clear()
+	_sync_racks()

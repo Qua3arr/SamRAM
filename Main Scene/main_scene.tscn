@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsciy4tkt3vsg"]
 
 [ext_resource type="Texture2D" path="res://Assets/Icons/exit.svg" id="ui_exit"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/info.svg" id="ui_info"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/hide.svg" id="ui_hide"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/pause.svg" id="ui_pause"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/settings.svg" id="ui_settings"]
@@ -30,6 +31,8 @@
 
 [ext_resource type="PackedScene" path="res://UI/tray_controller.tscn" id="10_tray"]
 
+[ext_resource type="PackedScene" path="res://UI/about_window.tscn" id="11_about"]
+
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
 
@@ -38,7 +41,7 @@ position = Vector2(128, 128)
 
 [node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
 force_native = true
-item_count = 17
+item_count = 18
 item_0/text = "SamRAM"
 item_0/id = 100
 item_0/separator = true
@@ -87,9 +90,12 @@ item_15/text = "Hide Sam"
 item_15/id = 11
 item_15/icon = ExtResource("ui_hide")
 item_15/disabled = true
-item_16/text = "Close SamRAM"
-item_16/id = 8
-item_16/icon = ExtResource("ui_exit")
+item_16/text = "About"
+item_16/id = 12
+item_16/icon = ExtResource("ui_info")
+item_17/text = "Close SamRAM"
+item_17/id = 8
+item_17/icon = ExtResource("ui_exit")
 script = ExtResource("3_rpaqd")
 theme = ExtResource("ui_theme")
 prefer_native_menu = false
@@ -99,6 +105,8 @@ prefer_native_menu = false
 [node name="StatisticsWindow" parent="." instance=ExtResource("7_stats")]
 
 [node name="AchievementsWindow" parent="." instance=ExtResource("8_achievements")]
+
+[node name="AboutWindow" parent="." instance=ExtResource("11_about")]
 
 [node name="AchievementToast" parent="." instance=ExtResource("9_toast")]
 
@@ -125,3 +133,6 @@ script = ExtResource("window_controller")
 [connection signal="back_requested" from="SettingsWindow" to="." method="_on_utility_back_requested"]
 [connection signal="back_requested" from="StatisticsWindow" to="." method="_on_utility_back_requested"]
 [connection signal="back_requested" from="AchievementsWindow" to="." method="_on_utility_back_requested"]
+
+[connection signal="visibility_changed" from="AboutWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="back_requested" from="AboutWindow" to="." method="_on_utility_back_requested"]

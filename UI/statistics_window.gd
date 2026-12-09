@@ -3,7 +3,19 @@ class_name SamStatisticsWindow
 
 signal back_requested
 
+const ProgressTransfer = preload("res://Managers/progress_transfer.gd")
+var _pending_backup: Dictionary = {}
+var _pending_operation: String = ""
+var _status_message: String = ""
+var _status_error: bool = false
+var _dialog_transition: bool = false
+
 var _server_signature: String = ""
+
+
+func _ready() -> void:
+	LocaleManager.language_changed.connect(_refresh_locale)
+	_refresh_locale()
 
 
 func open_statistics() -> void:
@@ -58,11 +70,13 @@ func _on_refresh_timer_timeout() -> void:
 
 
 func _on_close_requested() -> void:
-	hide()
+	if not has_active_dialog():
+		hide()
 
 
 func _on_back_pressed() -> void:
-	back_requested.emit()
+	if not has_active_dialog():
+		back_requested.emit()
 
 
 func _refresh_infrastructure() -> void:
@@ -130,3 +144,140 @@ func _on_build_server_pressed() -> void:
 func _on_upgrade_server_pressed() -> void:
 	DatacenterManager.upgrade(_selected_server())
 	refresh()
+
+
+func has_active_dialog() -> bool:
+	return _dialog_transition or %ExportDialog.visible or %ImportDialog.visible or %ChangeConfirmation.visible or %ResultDialog.visible
+
+
+func _refresh_locale() -> void:
+	title = LocaleManager.text("SamRAM Statistics")
+	%ExportDialog.title = LocaleManager.text("Export progress")
+	%ImportDialog.title = LocaleManager.text("Import progress")
+	var filters := PackedStringArray(["*.samram.json ; " + LocaleManager.text("SamRAM backup")])
+	%ExportDialog.filters = filters
+	%ImportDialog.filters = filters
+	%ExportDialog.ok_button_text = LocaleManager.text("Export progress")
+	%ImportDialog.ok_button_text = LocaleManager.text("Import progress")
+	%ExportDialog.get_cancel_button().text = LocaleManager.text("Cancel")
+	%ImportDialog.get_cancel_button().text = LocaleManager.text("Cancel")
+	%ChangeConfirmation.get_cancel_button().text = LocaleManager.text("Cancel")
+	%ResultDialog.ok_button_text = LocaleManager.text("OK")
+	_update_status()
+	if visible:
+		refresh()
+
+
+func _on_export_pressed() -> void:
+	if has_active_dialog():
+		return
+	%ExportDialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+	%ExportDialog.current_file = "SamRAM-" + Time.get_date_string_from_system() + ".samram.json"
+	%ExportDialog.popup_centered_clamped(Vector2i(680, 480), 0.9)
+
+
+func _on_import_pressed() -> void:
+	if has_active_dialog():
+		return
+	%ImportDialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+	%ImportDialog.current_file = ""
+	%ImportDialog.popup_centered_clamped(Vector2i(680, 480), 0.9)
+
+
+func _on_export_file_selected(path: String) -> void:
+	if not visible:
+		return
+	var error: Error = ProgressTransfer.write_backup(path)
+	if error == OK:
+		_report("Progress exported successfully.", false)
+	elif error == ERR_INVALID_PARAMETER:
+		_report("Choose a filename ending in .samram.json.", true)
+	else:
+		_report("Could not export progress. Check the destination and permissions.", true)
+
+
+func _on_import_file_selected(path: String) -> void:
+	if not visible:
+		return
+	_pending_backup = ProgressTransfer.read_backup(path)
+	if _pending_backup.is_empty():
+		_report("Invalid or unsupported SamRAM backup. Current progress has not changed.", true)
+		return
+	_pending_operation = "import"
+	_show_confirmation.call_deferred()
+	_dialog_transition = true
+
+
+func _on_reset_pressed() -> void:
+	if has_active_dialog():
+		return
+	_pending_operation = "reset"
+	_pending_backup.clear()
+	_show_confirmation()
+
+
+func _show_confirmation() -> void:
+	_dialog_transition = false
+	var is_import: bool = _pending_operation == "import"
+	%ChangeConfirmation.title = LocaleManager.text("Import progress" if is_import else "Reset progress")
+	%ChangeConfirmation.ok_button_text = LocaleManager.text("Replace progress" if is_import else "Reset progress")
+	if is_import:
+		var values: Dictionary = _pending_backup["values"]
+		var servers: Array = _pending_backup["servers"]
+		var summary: String = LocaleManager.text("Backup: %d MB virtual RAM, %d servers, %.1f%% AGI.") % [int(values["virtual_current_mb"]), servers.size(), float(values["agi_progress"])]
+		%ChangeConfirmation.dialog_text = summary + "\n\n" + LocaleManager.text("Replace your current progress with this backup? Settings and existing notes will be kept. Export current progress first if you need it.")
+	else:
+		%ChangeConfirmation.dialog_text = LocaleManager.text("Reset all statistics, virtual RAM, servers, AGI and achievements? This cannot be undone without a backup. Settings and existing notes will be kept.")
+	%ChangeConfirmation.popup_centered(Vector2i(490, 250))
+
+
+func _on_change_confirmed() -> void:
+	if _pending_operation.is_empty():
+		return
+	var is_import: bool = _pending_operation == "import"
+	var values: Dictionary = StatisticsManager.DEFAULTS.duplicate()
+	var servers: Array[Dictionary] = []
+	var unlocks: Dictionary = {}
+	if is_import:
+		if _pending_backup.is_empty():
+			_on_change_canceled()
+			return
+		values = _pending_backup["values"]
+		servers = _pending_backup["servers"]
+		unlocks = _pending_backup["unlocks"]
+		DatacenterManager.repair_imported_positions(servers)
+	_on_change_canceled()
+	var error: Error = StatisticsManager.replace_progress(values, servers, unlocks)
+	if error == OK:
+		_report("Progress imported successfully." if is_import else "Progress reset successfully.", false)
+	else:
+		_report("Could not save replacement progress. Current progress has not changed.", true)
+	refresh()
+
+
+func _on_change_canceled() -> void:
+	_pending_backup = {}
+	_pending_operation = ""
+	_dialog_transition = false
+
+
+func _report(message: String, failed: bool) -> void:
+	_status_message = message
+	_status_error = failed
+	_update_status()
+	# FileDialog/ConfirmationDialog may still be closing during the signal.
+	_dialog_transition = true
+	_show_result.call_deferred()
+
+
+func _show_result() -> void:
+	_dialog_transition = false
+	%ResultDialog.title = LocaleManager.text("Progress error" if _status_error else "Progress and backups")
+	%ResultDialog.dialog_text = LocaleManager.text(_status_message)
+	%ResultDialog.popup_centered(Vector2i(460, 165))
+
+
+func _update_status() -> void:
+	%OperationStatus.visible = not _status_message.is_empty()
+	%OperationStatus.text = LocaleManager.text(_status_message)
+	%OperationStatus.add_theme_color_override("font_color", Color(1.0, 0.62, 0.57) if _status_error else Color(0.45, 0.90, 0.82))

@@ -11,19 +11,23 @@ config_version=5
 [application]
 
 config/name="SamRAM"
+config/version="0.9.0"
 run/main_scene="uid://bsciy4tkt3vsg"
 config/features=PackedStringArray("4.7", "Mobile")
 run/max_fps=30
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 0)
+boot_splash/show_image=false
+boot_splash/use_filter=false
+config/icon="res://Assets/Icons/samram_app.png"
+config/windows_native_icon="res://Assets/Icons/samram_app.ico"
 
 [autoload]
 
 LocaleManager="*res://Managers/locale_manager.gd"
-
 SystemManager="*res://Managers/system_manager.gd"
 StatisticsManager="*res://Managers/statistics_manager.gd"
-RamManager="*uid://daxvk1t7kpt52"
-SettingsManager="*uid://4wf6foxvux6n"
+RamManager="*res://Managers/ram_manager.gd"
+SettingsManager="*res://Managers/settings_manager.gd"
 ScreenManager="*res://Managers/screen_manager.gd"
 DesktopManager="*res://Managers/desktop_manager.gd"
 DatacenterManager="*res://Managers/datacenter_manager.gd"
@@ -44,7 +48,6 @@ window/per_pixel_transparency/allowed=true
 [internationalization]
 
 locale/translations=PackedStringArray("res://Localization/translations.en.translation", "res://Localization/translations.ru.translation")
-locale/fallback="en"
 
 [physics]
 
@@ -55,3 +58,9 @@ locale/fallback="en"
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 environment/defaults/default_clear_color=Color(0.3019608, 0.3019608, 0.3019608, 0)
+
+[samram]
+
+about/author="Qua3arr"
+about/repository="https://github.com/Qua3arr/SamRAM"
+about/license="MIT"

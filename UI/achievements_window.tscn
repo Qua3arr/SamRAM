@@ -19,7 +19,7 @@
 
 [node name="AchievementsWindow" type="Window"]
 title = "SamRAM Achievements"
-size = Vector2i(560, 560)
+size = Vector2i(590, 580)
 min_size = Vector2i(500, 420)
 max_size = Vector2i(700, 700)
 visible = false
@@ -95,7 +95,7 @@ theme_type_variation = &"SectionTitle"
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 12)
-max_value = 12.0
+max_value = 22.0
 show_percentage = false
 
 [node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Content"]
@@ -144,6 +144,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "First Byte"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_byte/Body/Header"]
@@ -188,6 +189,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "RAMpocalypse"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/rampocalypse/Body/Header"]
@@ -232,6 +234,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Unlimited Greed"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/greed/Body/Header"]
@@ -276,6 +279,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Frequent Flyer"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/frequent_flyer/Body/Header"]
@@ -320,6 +324,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "My Cursor Now"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/cursor/Body/Header"]
@@ -364,6 +369,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Dear Human"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/note/Body/Header"]
@@ -408,6 +414,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Explorer"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/explorer/Body/Header"]
@@ -452,6 +459,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "AGI Soon"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi/Body/Header"]
@@ -496,6 +504,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Give It Back!"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/confiscation/Body/Header"]
@@ -540,6 +549,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "World Traveler"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/walk/Body/Header"]
@@ -584,6 +594,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Drama Queen"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/events/Body/Header"]
@@ -628,6 +639,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Always Online"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/runtime/Body/Header"]
@@ -672,6 +684,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Hello, Compute!"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server/Body/Header"]
@@ -716,6 +729,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Rack City"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack/Body/Header"]
@@ -760,6 +774,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "More Power"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade/Body/Header"]
@@ -804,6 +819,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Maximum Compute"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three/Body/Header"]
@@ -848,6 +864,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Hyperscaler"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max/Body/Header"]
@@ -892,6 +909,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Research Intern"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25/Body/Header"]
@@ -936,6 +954,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Halfway There"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50/Body/Header"]
@@ -980,6 +999,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "AGI Achieved?"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100/Body/Header"]
@@ -1024,6 +1044,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Window Seat"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first/Body/Header"]
@@ -1068,6 +1089,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitle"
+autowrap_mode = 3
 text = "Ship It"
 
 [node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release/Body/Header"]

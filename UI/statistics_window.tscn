@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://Assets/Icons/memory.svg" id="ui_memory"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/stats.svg" id="ui_stats"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/up.svg" id="ui_up"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/reset.svg" id="ui_reset"]
 
 [ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 
@@ -26,8 +27,8 @@ corner_radius_bottom_right = 6
 
 [node name="StatisticsWindow" type="Window"]
 title = "SamRAM Statistics"
-size = Vector2i(550, 550)
-min_size = Vector2i(480, 420)
+size = Vector2i(590, 580)
+min_size = Vector2i(510, 420)
 max_size = Vector2i(700, 700)
 visible = false
 wrap_controls = false
@@ -140,6 +141,8 @@ mouse_filter = 2
 [node name="CaptionText" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/VirtualCurrentCard/Data/Caption"]
 layout_mode = 2
 theme_type_variation = &"MetricLabel"
+size_flags_horizontal = 3
+autowrap_mode = 3
 text = "Current virtual RAM"
 
 [node name="VirtualCurrent" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/VirtualCurrentCard/Data"]
@@ -174,6 +177,8 @@ mouse_filter = 2
 [node name="CaptionText" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/GreedCard/Data/Caption"]
 layout_mode = 2
 theme_type_variation = &"MetricLabel"
+size_flags_horizontal = 3
+autowrap_mode = 3
 text = "Greed"
 
 [node name="Greed" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Metrics/GreedCard/Data"]
@@ -240,6 +245,7 @@ button_pressed = true
 [node name="BuildServer" type="Button" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
 text = "Build server (256 MB)"
 
 [node name="UpgradeRow" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
@@ -254,6 +260,7 @@ size_flags_horizontal = 3
 [node name="UpgradeServer" type="Button" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/UpgradeRow"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
 text = "Upgrade"
 
 [node name="InfrastructureHint" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
@@ -482,6 +489,52 @@ unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
+[node name="ProgressTools" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Progress and backups"
+
+[node name="Hint" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data"]
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"MutedLabel"
+text = "Backups contain statistics, virtual RAM, servers, AGI and achievements. App settings and existing desktop notes are not included."
+
+[node name="Export" type="Button" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+text = "Export progress"
+tooltip_text = "Save a portable JSON backup."
+
+[node name="Import" type="Button" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+text = "Import progress"
+tooltip_text = "Replace progress from a validated backup file."
+
+[node name="Reset" type="Button" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+theme_override_colors/font_color = Color(1, 0.62, 0.57, 1)
+text = "Reset progress"
+icon = ExtResource("ui_reset")
+tooltip_text = "Permanently clear game progress after confirmation."
+
+[node name="OperationStatus" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"MutedLabel"
+visible = false
+
 [node name="Separator" type="HSeparator" parent="Panel/Margin/Content"]
 layout_mode = 2
 
@@ -504,6 +557,56 @@ icon = ExtResource("ui_close")
 autostart = true
 wait_time = 1.0
 
+[node name="ExportDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Export progress"
+size = Vector2i(680, 480)
+visible = false
+transient = true
+exclusive = true
+force_native = true
+use_native_dialog = false
+mode_overrides_title = false
+theme = ExtResource("ui_theme")
+access = 2
+file_mode = 4
+filters = PackedStringArray("*.samram.json ; SamRAM backup")
+
+[node name="ImportDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Import progress"
+size = Vector2i(680, 480)
+visible = false
+transient = true
+exclusive = true
+force_native = true
+use_native_dialog = false
+mode_overrides_title = false
+theme = ExtResource("ui_theme")
+access = 2
+file_mode = 0
+filters = PackedStringArray("*.samram.json ; SamRAM backup")
+
+[node name="ChangeConfirmation" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+size = Vector2i(460, 220)
+visible = false
+transient = true
+exclusive = true
+force_native = true
+theme = ExtResource("ui_theme")
+dialog_autowrap = true
+
+[node name="ResultDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+size = Vector2i(460, 160)
+visible = false
+transient = true
+exclusive = true
+force_native = true
+theme = ExtResource("ui_theme")
+dialog_autowrap = true
+
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="pressed" from="Panel/Margin/Content/CloseButton" to="." method="_on_close_requested"]
 [connection signal="timeout" from="RefreshTimer" to="." method="_on_refresh_timer_timeout"]
@@ -515,3 +618,11 @@ wait_time = 1.0
 [connection signal="pressed" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/BuildServer" to="." method="_on_build_server_pressed"]
 [connection signal="item_selected" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/UpgradeRow/ServerChoice" to="." method="_on_server_selected"]
 [connection signal="pressed" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/UpgradeRow/UpgradeServer" to="." method="_on_upgrade_server_pressed"]
+
+[connection signal="pressed" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data/Export" to="." method="_on_export_pressed"]
+[connection signal="pressed" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data/Import" to="." method="_on_import_pressed"]
+[connection signal="pressed" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/ProgressTools/Data/Reset" to="." method="_on_reset_pressed"]
+[connection signal="file_selected" from="ExportDialog" to="." method="_on_export_file_selected"]
+[connection signal="file_selected" from="ImportDialog" to="." method="_on_import_file_selected"]
+[connection signal="confirmed" from="ChangeConfirmation" to="." method="_on_change_confirmed"]
+[connection signal="canceled" from="ChangeConfirmation" to="." method="_on_change_canceled"]
