@@ -19,7 +19,12 @@ func _ready() -> void:
 
 
 func get_body_bounds_in_window() -> Rect2:
-	# Scale the stable collision silhouette along with the entire Sam node.
+	# Rotated poses use sampled skinned outlines; upright locomotion keeps
+	# the stable body bounds so walking never jitters against the floor.
+	if is_instance_valid(rig) and rig.has_rotated_bounds():
+		var posed: Rect2 = rig.get_pose_bounds()
+		if posed.has_area():
+			return posed
 	return Rect2(position + body_bounds.position * scale, body_bounds.size * scale)
 
 
@@ -129,6 +134,13 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 func start_drag() -> void:
 	rig.begin_drag(rig.get_local_mouse_position())
 	state_machine.set_state(SamStateMachine.State.DRAGGED)
+
+func get_grab_anchor_in_window() -> Vector2:
+	return rig.get_grab_anchor_in_window()
+
+func cancel_grab() -> void:
+	if is_instance_valid(rig):
+		rig.cancel_grab()
 
 func finish_drag() -> void:
 	state_machine.set_state(SamStateMachine.State.IDLE)

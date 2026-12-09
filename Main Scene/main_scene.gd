@@ -22,7 +22,6 @@ var is_moving: bool = false
 @onready var sam: Sam = $Sam
 
 var is_dragging: bool = false
-var drag_offset: Vector2i = Vector2i.ZERO
 
 var is_throwing: bool = false
 
@@ -40,8 +39,13 @@ var behavior_paused: bool = false
 var sam_hidden: bool = false
 var window_minimized: bool = false
 var _menu_navigation_pending: bool = false
-const BASE_PET_WINDOW_SIZE: int = 256
-var _applied_character_size: int = 100
+const BASE_PET_WINDOW_SIZE: int = 288
+var _applied_character_size: int = 0
+var _sleep_support_active: bool = false
+var _sleep_floor_y: float = 0.0
+var _sleep_center_x: float = 0.0
+var _last_input_rect: Rect2i = Rect2i()
+var _rotated_input: bool = false
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
@@ -67,6 +71,7 @@ func _ready() -> void:
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 
 	sam.position = get_viewport_rect().size / 2.0
+	sam.rig.pose_updated.connect(_on_pose_updated)
 	
 	setup_mouse_passthrough()
 
@@ -90,6 +95,10 @@ func _process(delta: float) -> void:
 		sam.set_visual_paused(window_minimized or _behavior_blocked())
 		return
 	sam.set_visual_paused(_behavior_blocked())
+	if not _behavior_blocked() and not is_dragging and not is_throwing and sam.rig.current_pose == &"Sleep" and not _sleep_support_active:
+		_sleep_support_active = true
+		_sleep_floor_y = float(get_window().position.y) + sam.get_body_bounds_in_window().end.y
+		_sleep_center_x = float(get_window().position.x) + sam.position.x
 	var before: Vector2i = get_window().position
 	var manual_before: bool = is_dragging or is_throwing
 	_update_behavior(delta)
@@ -103,7 +112,7 @@ func _process(delta: float) -> void:
 
 func _update_behavior(delta: float) -> void:
 	var blocked: bool = _behavior_blocked()
-	var allowed: bool = not blocked and not is_dragging and not is_throwing
+	var allowed: bool = not blocked and not is_dragging and not is_throwing and not _sleep_support_active
 	if desktop_controller.update(delta, allowed):
 		cursor_controller.update(delta, false)
 		is_moving = false
@@ -143,6 +152,7 @@ func _update_behavior(delta: float) -> void:
 
 
 func _on_sam_walk_requested() -> void:
+	_sleep_support_active = false
 	var window = get_window()
 	var screen = DisplayServer.screen_get_usable_rect(window.current_screen)
 
@@ -158,21 +168,67 @@ func _on_sam_walk_requested() -> void:
 
 
 func setup_mouse_passthrough() -> void:
+	var window: Window = get_window()
 	if sam_hidden:
-		get_window().mouse_passthrough_polygon = PackedVector2Array()
-		get_window().mouse_passthrough = true
+		window.mouse_passthrough_polygon = PackedVector2Array()
+		window.mouse_passthrough = true
+		_last_input_rect = Rect2i()
 		return
 	var center: Vector2 = sam.position
 	var half_size: Vector2 = sam.get_input_half_size()
+	var rect := Rect2(center - half_size, half_size * 2.0)
+	_rotated_input = sam.rig.has_rotated_bounds()
+	if _rotated_input:
+		# During suspension and lying down, follow the rotated silhouette instead
+		# of clipping it to the old upright rectangle. Include emotion symbols.
+		rect = sam.get_body_bounds_in_window().grow(26.0 * sam.get_character_scale())
+		# Include active effect sprites, notably upright Zzz above a lying head.
+		for effect in [sam.rig.fx_zzz, sam.rig.fx_sweat, sam.rig.fx_angry]:
+			if effect.visible:
+				var effect_rect: Rect2 = effect.global_transform * effect.get_rect()
+				rect = rect.merge(effect_rect)
+	rect = rect.intersection(Rect2(Vector2.ZERO, Vector2(window.size)))
+	var next_rect := Rect2i(Vector2i(rect.position.floor()), Vector2i(rect.end.ceil() - rect.position.floor()))
+	if window.mouse_passthrough:
+		window.mouse_passthrough = false
+	if next_rect == _last_input_rect:
+		return
+	_last_input_rect = next_rect
+	var a: Vector2 = Vector2(next_rect.position)
+	var b: Vector2 = Vector2(next_rect.end)
+	window.mouse_passthrough_polygon = PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)])
 
-	get_window().mouse_passthrough = false
-
-	get_window().mouse_passthrough_polygon = PackedVector2Array([
-		center + Vector2(-half_size.x, -half_size.y),
-		center + Vector2(half_size.x, -half_size.y),
-		center + Vector2(half_size.x, half_size.y),
-		center + Vector2(-half_size.x, half_size.y)
-	])
+func _on_pose_updated() -> void:
+	if sam_hidden or window_minimized or _behavior_blocked():
+		return
+	var window: Window = get_window()
+	if is_dragging:
+		var mouse: Vector2 = Vector2(DisplayServer.mouse_get_position())
+		window.position = Vector2i((mouse - sam.get_grab_anchor_in_window()).round())
+		current_position = Vector2(window.position)
+	elif _sleep_support_active and not is_throwing:
+		# Keep the same support line while lying down or rising; don't pin a
+		# standing rectangle to the screen floor after the pose has rotated.
+		var bounds: Rect2 = sam.get_body_bounds_in_window()
+		var desired := Vector2(_sleep_center_x - sam.position.x, _sleep_floor_y - bounds.end.y)
+		var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+		window.position = Vector2i(sam.clamp_window_position(desired, screen).round())
+		current_position = Vector2(window.position)
+		target = current_position
+		if not sam.rig.is_sleep_transition() and not sam.rig.has_rotated_bounds():
+			_sleep_support_active = false
+	elif is_throwing and (sam.rig.has_rotated_bounds() or _rotated_input):
+		# Recheck after the current pose, since throw integration ran before
+		# the rig animation this frame. Keep the physics accumulator in sync.
+		current_position = sam.clamp_window_position(current_position, flight_screen)
+		window.position = Vector2i(current_position.round())
+	elif not is_throwing and not is_moving and (sam.rig.has_rotated_bounds() or _rotated_input):
+		# Release with throw disabled: keep the recovering pose on-screen.
+		var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+		window.position = Vector2i(sam.clamp_window_position(Vector2(window.position), screen).round())
+		current_position = Vector2(window.position)
+	if sam.rig.has_rotated_bounds() or _rotated_input:
+		setup_mouse_passthrough()
 
 
 func _input(event: InputEvent) -> void:
@@ -201,6 +257,7 @@ func _input(event: InputEvent) -> void:
 func start_drag() -> void:
 	if is_dragging:
 		return
+	_sleep_support_active = false
 	desktop_controller.cancel()
 	cursor_controller.cancel()
 	is_dragging = true
@@ -212,7 +269,6 @@ func start_drag() -> void:
 	
 	last_mouse_position = Vector2(DisplayServer.mouse_get_position())
 	
-	drag_offset = (DisplayServer.mouse_get_position() - get_window().position)
 	
 	sam.start_drag()
 
@@ -248,7 +304,8 @@ func update_drag(delta: float) -> void:
 	var mouse_velocity = (mouse_position - last_mouse_position) / maxf(delta, 0.001)
 	drag_velocity = drag_velocity.lerp(mouse_velocity,1.0 - exp(-20.0 * delta))
 	last_mouse_position = mouse_position
-	get_window().position = (Vector2i(mouse_position) - drag_offset)
+	# The rig evaluates the spring and limb angles after this callback.
+	# _on_pose_updated moves the native window to the NEW bone anchor.
 	current_position = Vector2(get_window().position)
 	
 func update_throw(delta: float) -> void:
@@ -305,7 +362,10 @@ func finish_throw() -> void:
 	drag_velocity = Vector2.ZERO
 
 	target = current_position
-
+	if sam.rig.has_rotated_bounds():
+		_sleep_support_active = true
+		_sleep_floor_y = float(get_window().position.y) + sam.get_body_bounds_in_window().end.y
+		_sleep_center_x = float(get_window().position.x) + sam.position.x
 	sam.finish_throw()
 
 func get_character_rect() -> Rect2:
@@ -385,6 +445,7 @@ func _on_context_menu_visibility_changed() -> void:
 
 
 func stop_movement() -> void:
+	sam.cancel_grab()
 	desktop_controller.cancel()
 	cursor_controller.cancel()
 	is_moving = false
@@ -418,6 +479,7 @@ func _apply_character_size() -> void:
 	var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
 	var old_bounds: Rect2 = sam.get_body_bounds_in_window()
 	var feet: Vector2 = Vector2(window.position) + Vector2(old_bounds.get_center().x, old_bounds.end.y)
+	_sleep_support_active = false
 	var was_moving: bool = is_moving or is_dragging or is_throwing
 	stop_movement()
 	if was_moving:
@@ -427,6 +489,7 @@ func _apply_character_size() -> void:
 	window.size = Vector2i(side, side)
 	sam.position = Vector2(window.size) * 0.5
 	sam.set_character_size_percent(percent)
+	sam.rig._update_pose_bounds()
 	var new_bounds: Rect2 = sam.get_body_bounds_in_window()
 	var desired: Vector2 = feet - Vector2(new_bounds.get_center().x, new_bounds.end.y)
 	window.position = Vector2i(sam.clamp_window_position(desired, screen).round())
@@ -520,6 +583,7 @@ func _set_sam_hidden(hidden: bool) -> void:
 		sam.hide()
 		window.mouse_passthrough_polygon = PackedVector2Array()
 		window.mouse_passthrough = true
+		_last_input_rect = Rect2i()
 		window.always_on_top = false
 		if RamManager.real_mode:
 			RamManager.configure_mode(false, RamManager.real_limit_mb)

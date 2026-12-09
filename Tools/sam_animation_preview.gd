@@ -13,11 +13,13 @@ var original_loops: Dictionary = {}
 var preview_paused: bool = false
 var preview_finished: bool = false
 var updating_timeline: bool = false
+var _holding_part: bool = false
 const RATES: Array[float] = [0.25, 0.5, 1.0, 1.5]
 
 func _ready() -> void:
 	# The project's default cap is 30 FPS. Preview at 60 without changing settings.
 	Engine.max_fps = 60
+	rig.set_preview_mode(true)
 	var window := get_window()
 	window.borderless = false
 	window.always_on_top = false
@@ -50,6 +52,8 @@ func _selected_name() -> StringName:
 func _replay() -> void:
 	if options.selected < 0:
 		return
+	_holding_part = false
+	rig.end_preview_grab()
 	preview_finished = false
 	preview_paused = false
 	pause_button.text = "Pause"
@@ -72,6 +76,14 @@ func _process(_delta: float) -> void:
 	timeline.set_value_no_signal(pos)
 	var state: String = "Finished" if preview_finished else ("Paused" if preview_paused else "Playing")
 	status.text = "%s: %s    %.2f / %.2f s    %d FPS" % [state, _selected_name(), pos, duration, Engine.get_frames_per_second()]
+	if _selected_name() == &"Dragged":
+		status.text += "   |   " + (rig.get_grab_label() if _holding_part else "Grab head, hand or foot")
+	if _holding_part:
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			_holding_part = false
+			rig.end_preview_grab()
+		else:
+			rig.update_preview_grab(get_global_mouse_position())
 
 func _on_animation_selected(_index: int) -> void:
 	_replay()
@@ -127,3 +139,22 @@ func _on_talk_toggled(pressed: bool) -> void:
 
 func _on_drag_motion_toggled(pressed: bool) -> void:
 	rig.set_preview_drag(pressed)
+
+# Direct grabbing in the isolated preview; no native desktop movement.
+func _input(event: InputEvent) -> void:
+	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if not event.pressed:
+		if _holding_part:
+			_holding_part = false
+			rig.end_preview_grab()
+		return
+	if options.selected < 0 or _selected_name() != &"Dragged" or preview_paused:
+		return
+	var point: Vector2 = rig.get_local_mouse_position()
+	# The upper controls cannot start a grab.
+	if get_global_mouse_position().y < 240.0 or not Rect2(-25.0, -62.0, 50.0, 125.0).has_point(point):
+		return
+	rig.begin_preview_grab(point)
+	_holding_part = true
+	get_viewport().set_input_as_handled()
