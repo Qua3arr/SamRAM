@@ -125,6 +125,12 @@ func react_to_state(new_state: int) -> void:
 		SamStateMachine.State.GRAB_CURSOR:
 			say("My cursor now!")
 
+		SamStateMachine.State.INFRA_WALK:
+			say("Time to upgrade my infrastructure." if DatacenterManager.is_upgrade_project() else "Time to build more compute!")
+
+		SamStateMachine.State.BUILD_SERVER:
+			say("Installing virtual hardware...")
+
 		SamStateMachine.State.WALK_TO_FOLDER:
 			say("What's in that folder?")
 

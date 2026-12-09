@@ -21,9 +21,18 @@ const DEFAULTS: Dictionary = {
 	"cursor_grabs": 0,
 	"folders": 0,
 	"events": 0,
+	"agi_progress": 0.0,
+	"agi_milestone_announced": 0,
+	"servers_built": 0,
+	"server_upgrades": 0,
+	"infrastructure_spent_mb": 0,
+	"research_spent_mb": 0,
 }
 
 var values: Dictionary = DEFAULTS.duplicate()
+var server_records: Array[Dictionary] = []
+var auto_infrastructure: bool = true
+var show_servers: bool = true
 var achievement_unlocks: Dictionary = {}
 var achievement_notifications: bool = true
 var last_save_error: Error = OK
@@ -45,6 +54,9 @@ func _ready() -> void:
 
 func load_progress() -> void:
 	values = DEFAULTS.duplicate()
+	server_records.clear()
+	auto_infrastructure = true
+	show_servers = true
 	achievement_unlocks = {}
 	achievement_notifications = true
 	var cfg := ConfigFile.new()
@@ -70,6 +82,30 @@ func load_progress() -> void:
 	var saved_notifications: Variant = cfg.get_value("Achievements", "notifications", true)
 	if saved_notifications is bool:
 		achievement_notifications = saved_notifications
+	values["agi_progress"] = clampf(float(values["agi_progress"]), 0.0, 100.0)
+	var saved_servers: Variant = cfg.get_value("Infrastructure", "servers", [])
+	if saved_servers is Array:
+		var ids: Array[int] = []
+		for record in saved_servers:
+			if server_records.size() >= 4:
+				break
+			if not record is Dictionary:
+				continue
+			var id: Variant = record.get("id", 0)
+			var level: Variant = record.get("level", 0)
+			var point: Variant = record.get("position", null)
+			if not id is int or int(id) < 1 or int(id) > 4 or int(id) in ids:
+				continue
+			if not level is int or int(level) < 1 or int(level) > 3 or not point is Vector2i:
+				continue
+			ids.append(int(id))
+			server_records.append({"id": int(id), "level": int(level), "position": point})
+	var saved_auto: Variant = cfg.get_value("Infrastructure", "auto", true)
+	var saved_visible: Variant = cfg.get_value("Infrastructure", "visible", true)
+	if saved_auto is bool:
+		auto_infrastructure = saved_auto
+	if saved_visible is bool:
+		show_servers = saved_visible
 	values["greed"] = clampi(int(values["greed"]), 0, 100)
 	values["virtual_current_mb"] = clampi(int(values["virtual_current_mb"]), 0, 4096)
 	values["virtual_peak_mb"] = clampi(maxi(int(values["virtual_peak_mb"]), int(values["virtual_current_mb"])), 0, 4096)
@@ -81,7 +117,10 @@ func save_progress() -> Error:
 		return ERR_BUSY
 	_update_runtime()
 	var cfg := ConfigFile.new()
-	cfg.set_value("Meta", "version", 2)
+	cfg.set_value("Meta", "version", 3)
+	cfg.set_value("Infrastructure", "servers", server_records)
+	cfg.set_value("Infrastructure", "auto", auto_infrastructure)
+	cfg.set_value("Infrastructure", "visible", show_servers)
 	for key in DEFAULTS:
 		cfg.set_value("Progress", key, values[key])
 	cfg.set_value("Achievements", "unlocked", achievement_unlocks)

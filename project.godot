@@ -23,6 +23,8 @@ StatisticsManager="*res://Managers/statistics_manager.gd"
 RamManager="*uid://daxvk1t7kpt52"
 SettingsManager="*uid://4wf6foxvux6n"
 DesktopManager="*res://Managers/desktop_manager.gd"
+DatacenterManager="*res://Managers/datacenter_manager.gd"
+AgiManager="*res://Managers/agi_manager.gd"
 EventManager="*res://Managers/event_manager.gd"
 AchievementManager="*res://Managers/achievement_manager.gd"
 

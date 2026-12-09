@@ -56,7 +56,10 @@ func play_animation(animation_name: StringName) -> void:
 	rig.play_pose(animation_name)
 
 func finish_walk() -> void:
-	state_machine.set_state(SamStateMachine.State.IDLE)
+	if state_machine.current_state == SamStateMachine.State.INFRA_WALK and not DatacenterManager.pending.is_empty() and not RamManager.real_mode and bool(SettingsManager.values["movement_enabled"]) and StatisticsManager.auto_infrastructure:
+		state_machine.set_state(SamStateMachine.State.BUILD_SERVER)
+	else:
+		state_machine.set_state(SamStateMachine.State.IDLE)
 
 func set_flight_velocity(value: Vector2) -> void:
 	rig.set_flight_velocity(value)
@@ -82,7 +85,7 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 		SamStateMachine.State.IDLE:
 			play_animation("Idle")
 
-		SamStateMachine.State.WALK:
+		SamStateMachine.State.WALK, SamStateMachine.State.INFRA_WALK:
 			play_animation("Walk")
 			walk_requested.emit()
 
@@ -125,7 +128,7 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 		SamStateMachine.State.WALK_TO_FOLDER:
 			play_animation("WalkToFolder")
 
-		SamStateMachine.State.OPEN_FOLDER:
+		SamStateMachine.State.OPEN_FOLDER, SamStateMachine.State.BUILD_SERVER:
 			play_animation("OpenFolder")
 
 	speech_bubble.react_to_state(new_state)

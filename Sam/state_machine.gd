@@ -19,7 +19,9 @@ enum State {
 	GRAB_CURSOR,
 	FIND_FOLDER,
 	WALK_TO_FOLDER,
-	OPEN_FOLDER
+	OPEN_FOLDER,
+	INFRA_WALK,
+	BUILD_SERVER
 }
 
 var current_state: State = State.IDLE
@@ -29,6 +31,8 @@ var current_state: State = State.IDLE
 func set_state(new_state: State) -> void:
 	if current_state == State.RANDOM_EVENT and new_state != State.RANDOM_EVENT:
 		EventManager.cancel_event()
+	if current_state in [State.INFRA_WALK, State.BUILD_SERVER] and new_state not in [State.INFRA_WALK, State.BUILD_SERVER]:
+		DatacenterManager.cancel_project()
 	action_timer.stop()
 	current_state = new_state
 
@@ -36,8 +40,11 @@ func set_state(new_state: State) -> void:
 		State.IDLE:
 			action_timer.start(randf_range(2.0, 5.0))
 
-		State.WALK:
+		State.WALK, State.INFRA_WALK:
 			pass
+
+		State.BUILD_SERVER:
+			action_timer.start(2.0)
 
 		State.SLEEP:
 			action_timer.start(randf_range(5.0, 10.0))
@@ -66,6 +73,9 @@ func set_state(new_state: State) -> void:
 	state_changed.emit(current_state)
 
 func choose_action() -> void:
+	if randf() < 0.6 and DatacenterManager.begin_project():
+		set_state(State.INFRA_WALK)
+		return
 	if not RamManager.can_steal() and DesktopManager.can_write_note():
 		set_state(State.WRITE_NOTE)
 		return
@@ -106,6 +116,9 @@ func _on_action_timer_timeout() -> void:
 			set_state(State.IDLE)
 		State.WRITE_NOTE:
 			DesktopManager.write_ram_note()
+			set_state(State.IDLE)
+		State.BUILD_SERVER:
+			DatacenterManager.complete_project()
 			set_state(State.IDLE)
 		State.RANDOM_EVENT:
 			EventManager.complete_event()

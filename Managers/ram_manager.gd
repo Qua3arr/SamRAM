@@ -125,6 +125,16 @@ func steal_ram() -> int:
 	return amount
 
 
+# Purely simulated balance, never touches the real allocation blocks or theft totals.
+func spend_virtual_ram(amount: int) -> bool:
+	if not SystemManager.instance_allowed or real_mode or amount <= 0 or stolen_ram < amount:
+		return false
+	stolen_ram -= amount
+	StatisticsManager.values["virtual_current_mb"] = stolen_ram
+	ram_changed.emit(stolen_ram)
+	return true
+
+
 func confiscate_ram() -> void:
 	if stolen_ram == 0:
 		return

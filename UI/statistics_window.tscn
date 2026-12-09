@@ -10,6 +10,20 @@
 
 [ext_resource type="Script" path="res://UI/statistics_window.gd" id="1_stats"]
 
+[sub_resource type="StyleBoxFlat" id="AGIBackground"]
+bg_color = Color(0.10, 0.16, 0.22, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="AGIFill"]
+bg_color = Color(0.15, 0.46, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
 [node name="StatisticsWindow" type="Window"]
 title = "SamRAM Statistics"
 size = Vector2i(550, 550)
@@ -168,6 +182,86 @@ theme_type_variation = &"MetricValue"
 text = "0"
 unique_name_in_owner = true
 autowrap_mode = 3
+
+[node name="Infrastructure" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "AGI & infrastructure"
+
+[node name="AGIProgress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+theme_override_styles/background = SubResource("AGIBackground")
+theme_override_styles/fill = SubResource("AGIFill")
+step = 0.1
+show_percentage = true
+
+[node name="AGIStatus" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Build the first server to start research"
+
+[node name="RackSummary" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = "Servers: 0 / 4 | Compute level: 0"
+
+[node name="SpentSummary" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Infrastructure: 0 MB | Research: 0 MB"
+
+[node name="AutoInfrastructure" type="CheckButton" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Automatic construction and research"
+button_pressed = true
+
+[node name="ShowServers" type="CheckButton" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show servers on desktop"
+button_pressed = true
+
+[node name="BuildServer" type="Button" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Build server (256 MB)"
+
+[node name="UpgradeRow" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ServerChoice" type="OptionButton" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/UpgradeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeServer" type="Button" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/UpgradeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Upgrade"
+
+[node name="InfrastructureHint" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Virtual resources only. Drag the racks to move them."
 
 [node name="Memory" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
 layout_mode = 2
@@ -415,3 +509,9 @@ wait_time = 1.0
 [connection signal="timeout" from="RefreshTimer" to="." method="_on_refresh_timer_timeout"]
 
 [connection signal="pressed" from="Panel/Margin/Content/Header/BackButton" to="." method="_on_back_pressed"]
+
+[connection signal="toggled" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/AutoInfrastructure" to="." method="_on_auto_infrastructure_toggled"]
+[connection signal="toggled" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/ShowServers" to="." method="_on_show_servers_toggled"]
+[connection signal="pressed" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/BuildServer" to="." method="_on_build_server_pressed"]
+[connection signal="item_selected" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/UpgradeRow/ServerChoice" to="." method="_on_server_selected"]
+[connection signal="pressed" from="Panel/Margin/Content/Scroll/ScrollPadding/Body/Infrastructure/Data/UpgradeRow/UpgradeServer" to="." method="_on_upgrade_server_pressed"]

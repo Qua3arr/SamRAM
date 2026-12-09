@@ -1,7 +1,7 @@
 extends Node
 
 # Events are gameplay-only and never increase real memory allocations.
-enum Event { NONE, FUNDING, GPU_SHORTAGE, AGI_NEARLY_READY }
+enum Event { NONE, FUNDING, GPU_SHORTAGE, AGI_NEARLY_READY, MODEL_RELEASE, SERVER_FAILURE, BREAKTHROUGH, REGULATION, HYPE_WAVE }
 
 const FIRST_DELAY_MIN: int = 12
 const FIRST_DELAY_MAX: int = 20
@@ -14,7 +14,6 @@ var current_event: Event = Event.NONE
 var completed_events: int = 0
 var bonus_thefts_left: int = 0
 var _next_event_ms: int = 0
-var _agi_announced: bool = false
 var _last_event: Event = Event.NONE
 
 
@@ -39,12 +38,19 @@ func try_start_event() -> bool:
 	if Time.get_ticks_msec() < _next_event_ms:
 		return false
 
-	if not _agi_announced and RamManager.stolen_ram >= RamManager.MAX_RAM_MB * 0.75:
+	if int(StatisticsManager.values["agi_milestone_announced"]) == 0 and AgiManager.progress() >= 95.0:
 		current_event = Event.AGI_NEARLY_READY
 	else:
 		var candidates: Array[Event] = [Event.GPU_SHORTAGE]
 		if RamManager.can_steal() and bonus_thefts_left == 0:
 			candidates.append(Event.FUNDING)
+		candidates.append(Event.REGULATION)
+		candidates.append(Event.HYPE_WAVE)
+		if DatacenterManager.count() > 0 and StatisticsManager.auto_infrastructure and AgiManager.progress() < 100.0:
+			candidates.append(Event.MODEL_RELEASE)
+			candidates.append(Event.SERVER_FAILURE)
+			if AgiManager.progress() >= 5.0:
+				candidates.append(Event.BREAKTHROUGH)
 		if candidates.size() > 1:
 			candidates.erase(_last_event)
 		current_event = candidates[randi_range(0, candidates.size() - 1)]
@@ -60,7 +66,17 @@ func get_message() -> String:
 		Event.GPU_SHORTAGE:
 			return "I could really use another GPU. Or twelve."
 		Event.AGI_NEARLY_READY:
-			return "AGI: 99% complete. Just one more upgrade!"
+			return "AGI is almost here. Just one more upgrade!"
+		Event.MODEL_RELEASE:
+			return "New model released. It is definitely better!"
+		Event.SERVER_FAILURE:
+			return "Our virtual servers are overheating!"
+		Event.BREAKTHROUGH:
+			return "A breakthrough! We are so back."
+		Event.REGULATION:
+			return "The paperwork is slowing down AGI."
+		Event.HYPE_WAVE:
+			return "Everyone wants AI! We need more compute."
 	return ""
 
 
@@ -73,15 +89,28 @@ func complete_event() -> void:
 
 	match current_event:
 		Event.FUNDING:
-			bonus_thefts_left = FUNDING_THEFTS
+			bonus_thefts_left = maxi(bonus_thefts_left, FUNDING_THEFTS)
 		Event.AGI_NEARLY_READY:
-			_agi_announced = true
+			StatisticsManager.values["agi_milestone_announced"] = 1
+		Event.GPU_SHORTAGE:
+			AgiManager.delay_research(15.0)
+		Event.MODEL_RELEASE:
+			AgiManager.bonus(0.5)
+		Event.SERVER_FAILURE:
+			AgiManager.delay_research(25.0)
+		Event.BREAKTHROUGH:
+			AgiManager.bonus(1.5)
+		Event.REGULATION:
+			AgiManager.delay_research(12.0)
+		Event.HYPE_WAVE:
+			bonus_thefts_left = maxi(bonus_thefts_left, 3)
 
 	completed_events += 1
 	StatisticsManager.increment("events")
 	_last_event = current_event
 	print("SamRAM event: ", Event.keys()[current_event])
 	current_event = Event.NONE
+	StatisticsManager.save_progress()
 
 
 func cancel_event() -> void:

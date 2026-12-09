@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/server_rack.gd" id="script"]
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="rack"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.082, 0.125, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.27, 0.39, 0.48, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="bay"]
+content_margin_left = 7.0
+content_margin_right = 7.0
+bg_color = Color(0.15, 0.22, 0.29, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[node name="ServerRack" type="Window"]
+title = "SamRAM server"
+initial_position = 0
+transient = false
+size = Vector2i(116, 112)
+min_size = Vector2i(116, 112)
+visible = false
+borderless = true
+unresizable = true
+unfocusable = true
+force_native = true
+transparent = true
+transparent_bg = true
+script = ExtResource("script")
+theme = ExtResource("theme")
+
+[node name="Rack" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 6
+theme_override_styles/panel = SubResource("rack")
+
+[node name="Content" type="VBoxContainer" parent="Rack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="RackTitle" type="Label" parent="Rack/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "SERVER 01"
+horizontal_alignment = 1
+
+[node name="Bay1" type="PanelContainer" parent="Rack/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("bay")
+
+[node name="Light1" type="ColorRect" parent="Rack/Content/Bay1"]
+custom_minimum_size = Vector2(7, 5)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.88, 0.68, 1)
+
+[node name="Bay2" type="PanelContainer" parent="Rack/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("bay")
+
+[node name="Light2" type="ColorRect" parent="Rack/Content/Bay2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 5)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.88, 0.68, 1)
+
+[node name="Bay3" type="PanelContainer" parent="Rack/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("bay")
+
+[node name="Light3" type="ColorRect" parent="Rack/Content/Bay3"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 5)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.88, 0.68, 1)
+
+[node name="Tier" type="Label" parent="Rack/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.32, 0.82, 0.73, 1)
+text = "TIER 1"
+horizontal_alignment = 1
+
+[connection signal="gui_input" from="Rack" to="." method="_on_drag_input"]
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]

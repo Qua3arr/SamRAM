@@ -82,6 +82,7 @@ func _ready() -> void:
 	AchievementManager.notifications_changed.connect(achievement_toast.set_notifications)
 	SettingsManager.settings_changed.connect(apply_settings)
 	apply_settings()
+	DatacenterManager.attach(self)
 	var hide_index: int = context_menu.get_item_index(SamContextMenu.Action.TOGGLE_VISIBILITY)
 	if hide_index >= 0:
 		context_menu.set_item_disabled(hide_index, not tray_controller.available)
@@ -92,9 +93,18 @@ func _process(delta: float) -> void:
 	# Check the actual native window mode, not focus or Node2D visibility.
 	# Minimized Windows windows can report off-screen positions.
 	if _sync_window_minimized() or window_minimized:
+		DatacenterManager.set_display(false, false)
 		sam.set_visual_paused(window_minimized or _behavior_blocked())
 		return
-	sam.set_visual_paused(_behavior_blocked())
+	var blocked: bool = _behavior_blocked()
+	DatacenterManager.set_display(not sam_hidden and not RamManager.real_mode, bool(SettingsManager.values["always_on_top"]))
+	sam.set_visual_paused(blocked)
+	if not blocked:
+		DatacenterManager.tick(delta)
+		AgiManager.tick(delta)
+		if sam.state_machine.current_state in [SamStateMachine.State.INFRA_WALK, SamStateMachine.State.BUILD_SERVER] and (RamManager.real_mode or not StatisticsManager.auto_infrastructure or DatacenterManager.pending.is_empty() or not bool(SettingsManager.values["movement_enabled"])):
+			stop_movement()
+			sam.state_machine.set_state(SamStateMachine.State.IDLE)
 	if not _behavior_blocked() and not is_dragging and not is_throwing and sam.rig.current_pose == &"Sleep" and not _sleep_support_active:
 		_sleep_support_active = true
 		_sleep_floor_y = float(get_window().position.y) + sam.get_body_bounds_in_window().end.y
@@ -148,6 +158,8 @@ func _update_behavior(delta: float) -> void:
 
 	if current_position.distance_to(target) < 1.0:
 		is_moving = false
+		if sam.state_machine.current_state == SamStateMachine.State.INFRA_WALK:
+			sam.set_direction(DatacenterManager.project_center().x - (current_position.x + sam.position.x))
 		sam.finish_walk()
 
 
@@ -160,7 +172,14 @@ func _on_sam_walk_requested() -> void:
 	var direction = Vector2.RIGHT.rotated(randf_range(0.0, TAU))
 	var distance = randf_range(min_walk_distance,max_walk_distance)
 
-	target = sam.clamp_window_position(current_position + direction * distance, screen)
+	if sam.state_machine.current_state == SamStateMachine.State.INFRA_WALK:
+		var rack_center: Vector2 = DatacenterManager.project_center()
+		# Walk beside the rack, keeping feet on its support line.
+		var bounds: Rect2 = sam.get_body_bounds_in_window()
+		var beside := Vector2(rack_center.x - float(DatacenterManager.RACK_SIZE.x) * 0.5 - bounds.size.x * 0.5 - 8.0, rack_center.y + float(DatacenterManager.RACK_SIZE.y) * 0.5)
+		target = sam.clamp_window_position(beside - Vector2(bounds.get_center().x, bounds.end.y), screen)
+	else:
+		target = sam.clamp_window_position(current_position + direction * distance, screen)
 
 	sam.set_direction(target.x - current_position.x)
 
@@ -445,6 +464,8 @@ func _on_context_menu_visibility_changed() -> void:
 
 
 func stop_movement() -> void:
+	if sam.state_machine.current_state in [SamStateMachine.State.INFRA_WALK, SamStateMachine.State.BUILD_SERVER]:
+		sam.state_machine.set_state(SamStateMachine.State.IDLE)
 	sam.cancel_grab()
 	desktop_controller.cancel()
 	cursor_controller.cancel()
