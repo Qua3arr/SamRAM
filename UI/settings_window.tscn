@@ -242,6 +242,128 @@ suffix = "px/s"
 [node name="Separator1" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1504398154]
 layout_mode = 2
 
+[node name="ActivityDivider" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+
+[node name="ActivityTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Activity"
+
+[node name="ActivityMode" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 2
+item_count = 5
+popup/item_0/text = "Calm"
+popup/item_0/id = 0
+popup/item_1/text = "Relaxed"
+popup/item_1/id = 1
+popup/item_2/text = "Normal"
+popup/item_2/id = 2
+popup/item_3/text = "Active"
+popup/item_3/id = 3
+popup/item_4/text = "Chaos"
+popup/item_4/id = 4
+
+[node name="ActivityHint" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Mode sets the overall pace. Individual rates below multiply it. 0% disables spontaneous actions in that category. Permissions, real RAM limits and research costs are unchanged."
+autowrap_mode = 3
+
+[node name="ActivitySpeechLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+text = "Automatic speech"
+
+[node name="ActivitySpeechRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActivitySpeech" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivitySpeechRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 200.0
+step = 10.0
+value = 100.0
+
+[node name="ActivitySpeechValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivitySpeechRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "100%"
+
+[node name="ActivityRamLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+text = "Virtual RAM theft"
+
+[node name="ActivityRamRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActivityRam" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityRamRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 200.0
+step = 10.0
+value = 100.0
+
+[node name="ActivityRamValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityRamRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "100%"
+
+[node name="ActivityEventsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+text = "Random events"
+
+[node name="ActivityEventsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActivityEvents" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityEventsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 200.0
+step = 10.0
+value = 100.0
+
+[node name="ActivityEventsValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityEventsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "100%"
+
+[node name="ActivityDesktopLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+text = "Desktop interactions"
+
+[node name="ActivityDesktopRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActivityDesktop" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityDesktopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 200.0
+step = 10.0
+value = 100.0
+
+[node name="ActivityDesktopValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityDesktopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "100%"
+
 [node name="PerformanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1078299668]
 layout_mode = 2
 theme_type_variation = &"SectionTitle"
@@ -532,6 +654,25 @@ theme_type_variation = &"MutedLabel"
 text = "On Windows, a second SamRAM instance cannot start or overwrite your progress. The lock is automatically released when the first instance exits."
 autowrap_mode = 3
 
+[node name="MonitorDivider" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+layout_mode = 2
+
+[node name="MonitorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Monitors"
+
+[node name="MultiMonitorCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Allow movement across monitors"
+
+[node name="MonitorHint" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "When off, autonomous movement and throws stay on Sam's current monitor. Drag Sam manually to relocate him. When on, he may cross connected usable screen areas. Racks can still be placed on any display. Native window mode required."
+autowrap_mode = 3
+
 [node name="Audio" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]
 visible = false
 layout_mode = 2
@@ -798,3 +939,8 @@ icon = ExtResource("ui_check")
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup/Controls/AudioEffectsSample" to="." method="_on_audio_sample_pressed" binds= ["effects"]]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls/AudioNotificationsSlider" to="." method="_on_audio_volume_changed" binds= ["notifications"]]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls/AudioNotificationsSample" to="." method="_on_audio_sample_pressed" binds= ["notifications"]]
+
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivitySpeechRow/ActivitySpeech" to="." method="_on_activity_value_changed" binds= ["speech"]]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityRamRow/ActivityRam" to="." method="_on_activity_value_changed" binds= ["ram"]]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityEventsRow/ActivityEvents" to="." method="_on_activity_value_changed" binds= ["events"]]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityDesktopRow/ActivityDesktop" to="." method="_on_activity_value_changed" binds= ["desktop"]]

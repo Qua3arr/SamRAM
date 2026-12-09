@@ -34,7 +34,7 @@ func attach(host: Node) -> void:
 	_sync_racks()
 
 func tick(delta: float) -> void:
-	_cooldown = maxf(0.0, _cooldown - delta)
+	_cooldown = maxf(0.0, _cooldown - delta * SettingsManager.activity_rate("desktop"))
 
 func count() -> int:
 	return StatisticsManager.server_records.size()
@@ -82,6 +82,10 @@ func _clamp_position(point: Vector2i, screen: Rect2i) -> Vector2i:
 	return Vector2i(clampi(point.x, screen.position.x, maxi(screen.position.x, screen.end.x - RACK_SIZE.x)), clampi(point.y, screen.position.y, maxi(screen.position.y, screen.end.y - RACK_SIZE.y)))
 
 func _screen() -> Rect2i:
+	if is_instance_valid(_host) and _host.has_node("Sam"):
+		var pet: Node = _host.get_node("Sam")
+		var bounds: Rect2 = pet.call("get_body_bounds_in_window")
+		return ScreenManager.current_area(get_tree().root, bounds)
 	return DisplayServer.screen_get_usable_rect(get_tree().root.current_screen)
 
 func _safe_position(point: Vector2i) -> Vector2i:

@@ -3,6 +3,18 @@ class_name SamSettingsWindow
 
 signal back_requested
 
+const ACTIVITY_CATEGORIES = ["speech", "ram", "events", "desktop"]
+@onready var activity_mode: OptionButton = %ActivityMode
+@onready var multi_monitor: CheckButton = %MultiMonitorCheck
+@onready var activity_sliders: Dictionary = {
+	"speech": %ActivitySpeech, "ram": %ActivityRam,
+	"events": %ActivityEvents, "desktop": %ActivityDesktop
+}
+@onready var activity_labels: Dictionary = {
+	"speech": %ActivitySpeechValue, "ram": %ActivityRamValue,
+	"events": %ActivityEventsValue, "desktop": %ActivityDesktopValue
+}
+
 @onready var movement_check: CheckButton = %MovementCheck
 @onready var speech_check: CheckButton = %SpeechCheck
 @onready var throw_check: CheckButton = %ThrowCheck
@@ -76,6 +88,11 @@ func open_settings() -> void:
 
 
 func update_fields(data: Dictionary) -> void:
+	activity_mode.select(int(data["activity_mode"]))
+	multi_monitor.set_pressed_no_signal(bool(data["multi_monitor"]))
+	for category in ACTIVITY_CATEGORIES:
+		activity_sliders[category].set_value_no_signal(float(data["activity_" + category]))
+		_on_activity_value_changed(activity_sliders[category].value, category)
 	audio_enabled.set_pressed_no_signal(bool(data["audio_enabled"]))
 	for category in AUDIO_CATEGORIES:
 		audio_sliders[category].set_value_no_signal(float(data["audio_" + category]))
@@ -124,6 +141,8 @@ func apply() -> void:
 		return
 	var new_values = {
 		"movement_enabled": movement_check.button_pressed,
+		"activity_mode": activity_mode.selected,
+		"multi_monitor": multi_monitor.button_pressed,
 		"speech_enabled": speech_check.button_pressed,
 		"throw_enabled": throw_check.button_pressed,
 		"always_on_top": top_check.button_pressed,
@@ -140,6 +159,8 @@ func apply() -> void:
 		"desktop_folder_name": folder_name
 	}
 
+	for category in ACTIVITY_CATEGORIES:
+		new_values["activity_" + category] = roundi(activity_sliders[category].value)
 	new_values.merge(_audio_draft(), true)
 	var error = SettingsManager.save_settings(new_values)
 
@@ -259,3 +280,7 @@ func _on_audio_sample_pressed(category: String) -> void:
 func _on_audio_window_visibility_changed() -> void:
 	if not visible:
 		AudioManager.stop_preview()
+
+
+func _on_activity_value_changed(value: float, category: String) -> void:
+	activity_labels[category].text = "%d%%" % roundi(value)

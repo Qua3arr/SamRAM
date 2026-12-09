@@ -46,6 +46,8 @@ var _sleep_floor_y: float = 0.0
 var _sleep_center_x: float = 0.0
 var _last_input_rect: Rect2i = Rect2i()
 var _rotated_input: bool = false
+var _last_multi_monitor: bool = false
+var _last_activity_mode: int = 2
 
 @onready var settings_window: SamSettingsWindow = $SettingsWindow
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
@@ -168,7 +170,16 @@ func _update_behavior(delta: float) -> void:
 	if not is_moving:
 		return
 
-	current_position = current_position.move_toward(target, speed * delta)
+	var old_position: Vector2 = current_position
+	var bounds: Rect2 = sam.get_body_bounds_in_window()
+	var area: Rect2i = ScreenManager.current_area(get_window(), bounds)
+	if ScreenManager.enabled():
+		current_position = ScreenManager.walk_step(current_position, target, speed * delta, bounds, area)
+		sam.set_direction(current_position.x - old_position.x)
+		if current_position.distance_to(old_position) < 0.0001 and current_position.distance_to(target) >= 1.0:
+			target = current_position
+	else:
+		current_position = current_position.move_toward(target, speed * delta)
 
 	get_window().position = Vector2i(current_position.round())
 
@@ -182,7 +193,7 @@ func _update_behavior(delta: float) -> void:
 func _on_sam_walk_requested() -> void:
 	_sleep_support_active = false
 	var window = get_window()
-	var screen = DisplayServer.screen_get_usable_rect(window.current_screen)
+	var screen = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
 
 	current_position = Vector2(window.position)
 	var direction = Vector2.RIGHT.rotated(randf_range(0.0, TAU))
@@ -195,7 +206,17 @@ func _on_sam_walk_requested() -> void:
 		var beside := Vector2(rack_center.x - float(DatacenterManager.RACK_SIZE.x) * 0.5 - bounds.size.x * 0.5 - 8.0, rack_center.y + float(DatacenterManager.RACK_SIZE.y) * 0.5)
 		target = sam.clamp_window_position(beside - Vector2(bounds.get_center().x, bounds.end.y), screen)
 	else:
-		target = sam.clamp_window_position(current_position + direction * distance, screen)
+		var desired: Vector2 = current_position + direction * distance
+		# Occasionally choose a distant reachable monitor rather than waiting for a random step across a seam.
+		if ScreenManager.enabled() and randf() < 0.18:
+			var other: Array[Rect2] = []
+			for area in ScreenManager.areas():
+				if Rect2i(area) != screen:
+					other.append(area)
+			if not other.is_empty():
+				var area: Rect2 = other.pick_random()
+				desired = area.get_center() - sam.get_body_bounds_in_window().get_center()
+		target = ScreenManager.destination(current_position, desired, sam.get_body_bounds_in_window(), screen)
 
 	sam.set_direction(target.x - current_position.x)
 
@@ -246,7 +267,7 @@ func _on_pose_updated() -> void:
 		# standing rectangle to the screen floor after the pose has rotated.
 		var bounds: Rect2 = sam.get_body_bounds_in_window()
 		var desired := Vector2(_sleep_center_x - sam.position.x, _sleep_floor_y - bounds.end.y)
-		var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+		var screen: Rect2i = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
 		window.position = Vector2i(sam.clamp_window_position(desired, screen).round())
 		current_position = Vector2(window.position)
 		target = current_position
@@ -255,11 +276,11 @@ func _on_pose_updated() -> void:
 	elif is_throwing and (sam.rig.has_rotated_bounds() or _rotated_input):
 		# Recheck after the current pose, since throw integration ran before
 		# the rig animation this frame. Keep the physics accumulator in sync.
-		current_position = sam.clamp_window_position(current_position, flight_screen)
+		current_position = ScreenManager.clamp_position(current_position, sam.get_body_bounds_in_window(), flight_screen)
 		window.position = Vector2i(current_position.round())
 	elif not is_throwing and not is_moving and (sam.rig.has_rotated_bounds() or _rotated_input):
 		# Release with throw disabled: keep the recovering pose on-screen.
-		var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+		var screen: Rect2i = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
 		window.position = Vector2i(sam.clamp_window_position(Vector2(window.position), screen).round())
 		current_position = Vector2(window.position)
 	if sam.rig.has_rotated_bounds() or _rotated_input:
@@ -325,7 +346,7 @@ func finish_drag() -> void:
 	current_position = Vector2(get_window().position)
 	velocity = drag_velocity * throw_multiplier
 	velocity = velocity.limit_length(max_throw_speed)
-	flight_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
+	flight_screen = ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window())
 
 	sam.start_throw()
 	sam.set_flight_velocity(velocity)
@@ -349,6 +370,9 @@ func update_throw(delta: float) -> void:
 
 	velocity.y += gravity * delta
 	sam.set_flight_velocity(velocity)
+	if ScreenManager.enabled():
+		_update_multi_throw(delta)
+		return
 	current_position += velocity * delta
 
 	var character_rect = get_character_rect()
@@ -391,6 +415,28 @@ func update_throw(delta: float) -> void:
 		if absf(velocity.x) < 20.0 and velocity.y == 0.0:
 			finish_throw()
 
+func _update_multi_throw(delta: float) -> void:
+	var bounds: Rect2 = get_character_rect()
+	current_position = ScreenManager.clamp_position(current_position, bounds, flight_screen)
+	var old: Vector2 = current_position
+	current_position = ScreenManager.axis_step(old, velocity.x * delta, 0, bounds, flight_screen)
+	if absf(current_position.x - old.x - velocity.x * delta) > 0.01:
+		velocity.x *= -wall_bounce
+	old = current_position
+	current_position = ScreenManager.axis_step(old, velocity.y * delta, 1, bounds, flight_screen)
+	if absf(current_position.y - old.y - velocity.y * delta) > 0.01:
+		if velocity.y > 0.0:
+			AudioManager.impact(velocity.y)
+			velocity.y = -velocity.y * bounce if velocity.y > min_bounce_speed else 0.0
+		elif velocity.y < 0.0:
+			velocity.y *= -bounce
+	var supported: bool = ScreenManager.axis_step(current_position, 0.5, 1, bounds, flight_screen).y <= current_position.y + 0.01
+	if supported and is_zero_approx(velocity.y):
+		velocity.x = move_toward(velocity.x, 0.0, ground_friction * delta)
+	get_window().position = Vector2i(current_position.round())
+	if supported and is_zero_approx(velocity.y) and absf(velocity.x) < 20.0:
+		finish_throw()
+
 # Autonomous dismount uses the existing throw integration, but is not a user throw.
 func start_window_drop() -> void:
 	if not bool(SettingsManager.values["throw_enabled"]):
@@ -401,7 +447,7 @@ func start_window_drop() -> void:
 	is_dragging = false
 	is_throwing = true
 	current_position = Vector2(get_window().position)
-	flight_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
+	flight_screen = ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window())
 	velocity = Vector2(70.0 * sam.rig.facing, -95.0)
 	sam.start_throw()
 	sam.set_flight_velocity(velocity)
@@ -533,7 +579,7 @@ func _apply_character_size() -> void:
 	# saved size when restored instead of moving a minimized window.
 	if window_minimized or window.mode == Window.MODE_MINIMIZED:
 		return
-	var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+	var screen: Rect2i = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
 	var old_bounds: Rect2 = sam.get_body_bounds_in_window()
 	var feet: Vector2 = Vector2(window.position) + Vector2(old_bounds.get_center().x, old_bounds.end.y)
 	_sleep_support_active = false
@@ -562,6 +608,22 @@ func apply_settings() -> void:
 	var data = SettingsManager.values
 	speed = float(data["movement_speed"])
 	_apply_character_size()
+	if _last_multi_monitor != bool(data["multi_monitor"]):
+		_sleep_support_active = false
+		_last_multi_monitor = bool(data["multi_monitor"])
+		stop_movement()
+		sam.state_machine.set_state(SamStateMachine.State.IDLE)
+		if not window_minimized:
+			var bounds: Rect2 = sam.get_body_bounds_in_window()
+			var area: Rect2i = ScreenManager.current_area(get_window(), bounds)
+			get_window().position = Vector2i(ScreenManager.clamp_position(Vector2(get_window().position), bounds, area).round())
+			current_position = Vector2(get_window().position)
+			target = current_position
+
+	if _last_activity_mode != int(data["activity_mode"]):
+		_last_activity_mode = int(data["activity_mode"])
+		if sam.state_machine.current_state == SamStateMachine.State.IDLE:
+			sam.state_machine.set_state(SamStateMachine.State.IDLE)
 
 	Engine.max_fps = int(data["max_fps"])
 	_apply_taskbar_preference()
@@ -569,7 +631,7 @@ func apply_settings() -> void:
 	get_window().always_on_top = not sam_hidden and bool(data["always_on_top"])
 	sam.speech_bubble.always_on_top = bool(data["always_on_top"])
 
-	if not data["speech_enabled"]:
+	if not data["speech_enabled"] or SettingsManager.activity_rate("speech") <= 0.0:
 		sam.speech_bubble._on_speech_timer_timeout()
 
 	if not data["movement_enabled"] and is_moving:

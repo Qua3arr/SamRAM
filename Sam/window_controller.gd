@@ -64,20 +64,20 @@ func is_active() -> bool:
 
 func update(delta: float, allowed: bool) -> bool:
 	var enabled: bool = OS.get_name() == "Windows" and not Engine.is_embedded_in_editor() and DisplayServer.get_name() != "headless" and bool(SettingsManager.values["window_interactions_enabled"]) and bool(SettingsManager.values["movement_enabled"]) and bool(SettingsManager.values["always_on_top"])
-	if not allowed or not enabled or DisplayServer.mouse_get_button_state() != 0:
+	if not allowed or not enabled or SettingsManager.activity_rate("desktop") <= 0.0 or DisplayServer.mouse_get_button_state() != 0:
 		if _pid > 0 or is_active():
 			cancel()
 		return false
 	if not is_active():
 		if _pid > 0:
 			_cleanup()
-		_cooldown = maxf(0.0, _cooldown - delta)
+		_cooldown = maxf(0.0, _cooldown - delta * SettingsManager.activity_rate("desktop"))
 		if _cooldown <= 0.0 and sam.state_machine.current_state == State.IDLE and not sam.rig.has_rotated_bounds():
 			_cooldown = randf_range(24.0, 40.0)
 			return _start()
 		return false
 	_elapsed += delta
-	if _pid <= 0 or not OS.is_process_running(_pid) or _elapsed > 30.0 or DisplayServer.screen_get_usable_rect(get_window().current_screen) != _screen:
+	if _pid <= 0 or not OS.is_process_running(_pid) or _elapsed > 30.0 or ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window()) != _screen:
 		cancel()
 		return true
 	_poll -= delta
@@ -123,7 +123,7 @@ func update(delta: float, allowed: bool) -> bool:
 				_sit_time = 0.0
 				_sit_offset = _destination - float(_rect.position.x)
 				sam.state_machine.set_state(State.WINDOW_SIT)
-				sam.speech_bubble.say("Nice view from here.")
+				sam.speech_bubble.say_auto("Nice view from here.")
 				if not _counted:
 					_counted = true
 					StatisticsManager.increment("window_visits")
@@ -175,7 +175,7 @@ func _start() -> bool:
 	if _pid <= 0:
 		_cleanup()
 		return false
-	_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
+	_screen = ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window())
 	_rect = Rect2i()
 	_elapsed = 0.0
 	_last_good = 0.0

@@ -15,6 +15,7 @@ var completed_events: int = 0
 var bonus_thefts_left: int = 0
 var _next_event_ms: int = 0
 var _last_event: Event = Event.NONE
+var _scheduled_rate: float = 1.0
 
 
 func _ready() -> void:
@@ -25,11 +26,12 @@ func _ready() -> void:
 
 
 func _schedule(min_seconds: int, max_seconds: int) -> void:
-	_next_event_ms = Time.get_ticks_msec() + randi_range(min_seconds, max_seconds) * 1000
+	_scheduled_rate = SettingsManager.activity_rate("events")
+	_next_event_ms = Time.get_ticks_msec() + roundi(float(randi_range(min_seconds, max_seconds) * 1000) / maxf(0.1, _scheduled_rate))
 
 
 func _enabled() -> bool:
-	return bool(SettingsManager.values["random_events_enabled"])
+	return bool(SettingsManager.values["random_events_enabled"]) and SettingsManager.activity_rate("events") > 0.0
 
 
 func try_start_event() -> bool:
@@ -156,6 +158,8 @@ func on_successful_theft() -> void:
 
 
 func _on_settings_changed() -> void:
+	if not is_equal_approx(_scheduled_rate, SettingsManager.activity_rate("events")):
+		_schedule(FIRST_DELAY_MIN, FIRST_DELAY_MAX)
 	if not _enabled():
 		cancel_event()
 		bonus_thefts_left = 0

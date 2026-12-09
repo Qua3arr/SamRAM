@@ -85,7 +85,7 @@ func update_position() -> void:
 	var sam: Sam = get_parent() as Sam
 
 	var center: Vector2i = (main_window.position + Vector2i(sam.position))
-	var screen = DisplayServer.screen_get_usable_rect(main_window.current_screen)
+	var screen = ScreenManager.current_area(main_window, sam.get_body_bounds_in_window())
 	var half_height: int = ceili(sam.get_input_half_size().y)
 	var new_position = center - Vector2i(size.x / 2.0, half_height + size.y + 8)
 
@@ -101,9 +101,16 @@ func update_position() -> void:
 
 
 func react_to_state(new_state: int) -> void:
+	var rate: float = SettingsManager.activity_rate("speech")
+	# Always clear the bubble for these states, independent of the rate.
+	if new_state in [SamStateMachine.State.SLEEP, SamStateMachine.State.DRAGGED, SamStateMachine.State.THROWN]:
+		_on_speech_timer_timeout()
+		return
+	if new_state != SamStateMachine.State.WALK and (rate <= 0.0 or (rate < 1.0 and randf() >= rate)):
+		return
 	match new_state:
 		SamStateMachine.State.WALK:
-			if not visible and randf() < walk_speech_chance:
+			if not visible and randf() < minf(1.0, walk_speech_chance * rate):
 				say_random()
 
 		SamStateMachine.State.EAT_RAM:
@@ -143,6 +150,12 @@ func react_to_state(new_state: int) -> void:
 
 		SamStateMachine.State.SLEEP, SamStateMachine.State.DRAGGED, SamStateMachine.State.THROWN:
 			_on_speech_timer_timeout()
+
+
+func say_auto(message: String) -> void:
+	var rate: float = SettingsManager.activity_rate("speech")
+	if rate >= 1.0 or (rate > 0.0 and randf() < rate):
+		say(message)
 
 
 func say_random() -> void:

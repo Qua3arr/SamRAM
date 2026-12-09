@@ -58,8 +58,9 @@ func update(delta: float, allowed: bool) -> bool:
 	var buttons_down: bool = DisplayServer.mouse_get_button_state() != 0
 	var state = sam.state_machine.current_state
 	var active: bool = is_active()
+	var activity: float = SettingsManager.activity_rate("desktop")
 
-	if not allowed or not SettingsManager.values["cursor_interactions_enabled"] or not SettingsManager.values["movement_enabled"]:
+	if not allowed or activity <= 0.0 or not SettingsManager.values["cursor_interactions_enabled"] or not SettingsManager.values["movement_enabled"]:
 		if active:
 			cancel()
 		idle_time = 0.0
@@ -96,15 +97,15 @@ func update(delta: float, allowed: bool) -> bool:
 	if cooldown > 0.0:
 		return false
 
-	next_check -= delta
+	next_check -= delta * activity
 	if next_check > 0.0:
 		return false
 	next_check = 1.0
 
 	var center: Vector2 = get_center()
 	var distance: float = center.distance_to(Vector2(mouse))
-	var screen: Rect2i = DisplayServer.screen_get_usable_rect(get_window().current_screen)
-	if not screen.has_point(mouse):
+	var screen: Rect2i = ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window())
+	if not screen.has_point(mouse) and not ScreenManager.enabled():
 		return false
 
 	if idle_time >= idle_before_grab and grab_cooldown <= 0.0 and can_attempt_grab():
@@ -131,14 +132,18 @@ func get_center() -> Vector2:
 
 func clamp_window(point: Vector2) -> Vector2:
 	var window: Window = get_window()
-	var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
-	return sam.clamp_window_position(point, screen)
+	var screen: Rect2i = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
+	return ScreenManager.destination(Vector2(window.position), point, sam.get_body_bounds_in_window(), screen)
 
 
 func move_window(destination: Vector2, speed: float, delta: float) -> bool:
 	destination = clamp_window(destination)
-	sam.set_direction(destination.x - position_float.x)
-	position_float = position_float.move_toward(destination, speed * delta)
+	var old: Vector2 = position_float
+	if ScreenManager.enabled():
+		position_float = ScreenManager.walk_step(position_float, destination, speed * delta, sam.get_body_bounds_in_window(), ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window()))
+	else:
+		position_float = position_float.move_toward(destination, speed * delta)
+	sam.set_direction((position_float - old).x if ScreenManager.enabled() else destination.x - old.x)
 	get_window().position = Vector2i(position_float.round())
 	return position_float.distance_to(destination) < 1.0
 
@@ -148,9 +153,11 @@ func begin_chase(for_grab: bool) -> void:
 	elapsed = 0.0
 	position_float = Vector2(get_window().position)
 	chase_timeout = 6.0
+	if ScreenManager.enabled():
+		chase_timeout = maxf(6.0, minf(18.0, get_center().distance_to(Vector2(last_mouse)) / maxf(chase_speed, 1.0) * 2.0 + 3.0))
 	if for_grab:
 		grab_cooldown = GRAB_COOLDOWN
-		chase_timeout = maxf(6.0, get_center().distance_to(Vector2(last_mouse)) / maxf(chase_speed, 1.0) + 3.0)
+		chase_timeout = maxf(chase_timeout, get_center().distance_to(Vector2(last_mouse)) / maxf(chase_speed, 1.0) + 3.0)
 		print("[Cursor] Approaching idle cursor")
 	sam.state_machine.set_state(State.CHASE_CURSOR)
 
@@ -162,8 +169,8 @@ func update_chase(delta: float, mouse: Vector2i) -> void:
 	if elapsed > chase_timeout:
 		cancel(wants_grab)
 		return
-	var screen: Rect2i = DisplayServer.screen_get_usable_rect(get_window().current_screen)
-	if not screen.has_point(mouse):
+	var screen: Rect2i = ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window())
+	if not screen.has_point(mouse) and not ScreenManager.enabled():
 		cancel()
 		return
 	var offset: Vector2 = get_center() - Vector2(mouse)
@@ -187,7 +194,7 @@ func update_chase(delta: float, mouse: Vector2i) -> void:
 				begin_grab(mouse)
 			else:
 				cancel()
-				sam.speech_bubble.say("Almost got you!")
+				sam.speech_bubble.say_auto("Almost got you!")
 				print("[Cursor] Reached cursor; real move skipped (no focus)")
 		else:
 			cancel(wants_grab)
@@ -214,13 +221,13 @@ func begin_grab(mouse: Vector2i) -> void:
 		cancel()
 		return
 	var window: Window = get_window()
-	var screen: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+	var screen: Rect2i = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
 	if not screen.has_point(mouse):
 		cancel()
 		return
 	var start: Vector2 = Vector2(window.position)
-	var left: float = minf(GRAB_DISTANCE, minf(float(mouse.x - screen.position.x), start.x - clamp_window(start + Vector2(-GRAB_DISTANCE, 0)).x))
-	var right: float = minf(GRAB_DISTANCE, minf(float(screen.end.x - 1 - mouse.x), clamp_window(start + Vector2(GRAB_DISTANCE, 0)).x - start.x))
+	var left: float = minf(GRAB_DISTANCE, minf(float(mouse.x - screen.position.x), start.x - sam.clamp_window_position(start + Vector2(-GRAB_DISTANCE, 0), screen).x))
+	var right: float = minf(GRAB_DISTANCE, minf(float(screen.end.x - 1 - mouse.x), sam.clamp_window_position(start + Vector2(GRAB_DISTANCE, 0), screen).x - start.x))
 	var displacement: float = right if right >= left else -left
 	if absf(displacement) < 12.0:
 		cancel()

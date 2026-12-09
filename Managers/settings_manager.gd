@@ -5,6 +5,12 @@ const SAVE_PATH = "user://settings.cfg"
 
 const DEFAULTS = {
 	"movement_enabled": true,
+	"activity_mode": 2,
+	"activity_speech": 100,
+	"activity_ram": 100,
+	"activity_events": 100,
+	"activity_desktop": 100,
+	"multi_monitor": false,
 	"audio_enabled": true,
 	"audio_master": 65,
 	"audio_voice": 45,
@@ -78,6 +84,11 @@ func save_settings(new_values: Dictionary) -> Error:
 
 
 func validate_settings(data: Dictionary) -> void:
+	data["activity_mode"] = clampi(int(data["activity_mode"]), 0, 4)
+	data["multi_monitor"] = bool(data["multi_monitor"])
+	for category in ["speech", "ram", "events", "desktop"]:
+		var activity_key: String = "activity_" + category
+		data[activity_key] = clampi(int(data[activity_key]), 0, 200)
 	data["audio_enabled"] = bool(data["audio_enabled"])
 	for category in ["master", "voice", "steps", "effects", "notifications"]:
 		var key: String = "audio_" + category
@@ -97,3 +108,12 @@ func validate_settings(data: Dictionary) -> void:
 func get_defaults() -> Dictionary:
 	return DEFAULTS.duplicate()
 	
+
+
+const ACTIVITY_RATES = [0.45, 0.75, 1.0, 1.35, 1.8]
+
+func activity_rate(category: String = "") -> float:
+	var rate: float = float(ACTIVITY_RATES[int(values["activity_mode"])])
+	if not category.is_empty():
+		rate *= float(values.get("activity_" + category, 100)) / 100.0
+	return rate

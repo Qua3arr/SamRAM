@@ -166,4 +166,4 @@ func finish_throw() -> void:
 
 
 func _on_note_written(_path: String) -> void:
-	speech_bubble.say("Check your desktop!")
+	speech_bubble.say_auto("Check your desktop!")

@@ -41,7 +41,7 @@ func set_state(new_state: State) -> void:
 
 	match current_state:
 		State.IDLE:
-			action_timer.start(randf_range(2.0, 5.0))
+			action_timer.start(randf_range(2.0, 5.0) / (1.0 if RamManager.real_mode else SettingsManager.activity_rate()))
 
 		State.WALK, State.INFRA_WALK:
 			pass
@@ -76,14 +76,14 @@ func set_state(new_state: State) -> void:
 	state_changed.emit(current_state)
 
 func choose_action() -> void:
-	if randf() < 0.6 and DatacenterManager.begin_project():
+	if randf() < minf(0.9, 0.6 * SettingsManager.activity_rate("desktop")) and DatacenterManager.begin_project():
 		set_state(State.INFRA_WALK)
 		return
 	if EventManager.try_start_event():
 		set_state(State.RANDOM_EVENT)
 		return
 
-	if not RamManager.can_steal() and DesktopManager.can_write_note():
+	if not RamManager.can_steal() and SettingsManager.activity_rate("desktop") > 0.0 and DesktopManager.can_write_note():
 		set_state(State.WRITE_NOTE)
 		return
 
@@ -94,7 +94,8 @@ func choose_action() -> void:
 		return
 
 	if RamManager.can_steal():
-		if chance < 0.1 + EventManager.get_steal_chance():
+		var theft_rate: float = 1.0 if RamManager.real_mode else SettingsManager.activity_rate("ram")
+		if chance < 0.1 + minf(0.90, EventManager.get_steal_chance() * theft_rate):
 			set_state(State.EAT_RAM)
 			return
 

@@ -208,7 +208,7 @@ func update(delta: float, allowed: bool) -> bool:
 	if enabled and not _was_enabled:
 		_countdown = first_visit_delay
 	_was_enabled = enabled
-	if not allowed or not enabled:
+	if not allowed or not enabled or SettingsManager.activity_rate("desktop") <= 0.0:
 		if is_active() or _pid > 0:
 			cancel()
 		return false
@@ -229,14 +229,14 @@ func update(delta: float, allowed: bool) -> bool:
 					var success: bool = DesktopManager.open_allowed_folder(_folder_name)
 					cancel()
 					if success:
-						sam.speech_bubble.say("Investigation complete!")
+						sam.speech_bubble.say_auto("Investigation complete!")
 						print("[Desktop] Folder opened")
 		return true
 	if _pid > 0:
 		_cleanup_lookup()
 	if _visited:
 		return false
-	_countdown = maxf(0.0, _countdown - delta)
+	_countdown = maxf(0.0, _countdown - delta * SettingsManager.activity_rate("desktop"))
 	if _countdown > 0.0 or sam.state_machine.current_state != State.IDLE:
 		return false
 	_countdown = retry_delay
@@ -301,7 +301,9 @@ func _poll_lookup() -> void:
 			cancel()
 			return
 	var rect := Rect2i(int(parts[0]), int(parts[1]), int(parts[2]), int(parts[3]))
-	_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
+	_screen = ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window())
+	if ScreenManager.enabled():
+		_screen = ScreenManager.area_at(Vector2(rect.get_center()))
 	if rect.size.x <= 0 or rect.size.y <= 0 or not _screen.has_point(rect.get_center()):
 		print("[Desktop] Icon outside current screen; skipping")
 		cancel()
@@ -319,7 +321,7 @@ func _poll_lookup() -> void:
 	for offset in offsets:
 		var candidate: Vector2 = _clamp(center + offset - character_bounds.get_center(), character_bounds)
 		var placed := Rect2(candidate + character_bounds.position, character_bounds.size)
-		if placed.intersects(icon_bounds):
+		if placed.intersects(icon_bounds) or ScreenManager.destination(_position_float, candidate, character_bounds, _screen).distance_to(candidate) > 1.0:
 			continue
 		var distance: float = _position_float.distance_to(candidate)
 		if distance < best_distance:
@@ -329,7 +331,7 @@ func _poll_lookup() -> void:
 		print("[Desktop] No space beside icon; skipping")
 		cancel()
 		return
-	_walk_timeout = _position_float.distance_to(_destination) / maxf(visit_speed, 1.0) + 3.0
+	_walk_timeout = _position_float.distance_to(_destination) / maxf(visit_speed, 1.0) * (2.5 if ScreenManager.enabled() else 1.0) + 3.0
 	_elapsed = 0.0
 	sam.state_machine.set_state(State.WALK_TO_FOLDER)
 	print("[Desktop] Walking to folder icon: ", rect)
@@ -346,11 +348,15 @@ func _clamp(point: Vector2, bounds: Rect2) -> Vector2:
 
 
 func _walk(delta: float) -> void:
-	if _elapsed > _walk_timeout or DisplayServer.screen_get_usable_rect(get_window().current_screen) != _screen:
+	if _elapsed > _walk_timeout or (not ScreenManager.enabled() and ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window()) != _screen):
 		cancel()
 		return
-	sam.set_direction(_destination.x - _position_float.x)
-	_position_float = _position_float.move_toward(_destination, maxf(visit_speed, 1.0) * delta)
+	var old: Vector2 = _position_float
+	if ScreenManager.enabled():
+		_position_float = ScreenManager.walk_step(_position_float, _destination, maxf(visit_speed, 1.0) * delta, _character_bounds(), _screen)
+	else:
+		_position_float = _position_float.move_toward(_destination, maxf(visit_speed, 1.0) * delta)
+	sam.set_direction((_position_float - old).x if ScreenManager.enabled() else _destination.x - old.x)
 	get_window().position = Vector2i(_position_float.round())
 	if _position_float.distance_to(_destination) < 1.0:
 		_elapsed = 0.0
