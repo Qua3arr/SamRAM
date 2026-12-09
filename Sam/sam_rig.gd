@@ -305,6 +305,7 @@ func set_visual_paused(value: bool) -> void:
 	if visual_paused == value:
 		return
 	visual_paused = value
+	set_process(not value)
 	player.speed_scale = 0.0 if value else playback_rate
 
 func set_talking(value: bool) -> void:

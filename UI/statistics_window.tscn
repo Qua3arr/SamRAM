@@ -489,6 +489,37 @@ unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
+[node name="PerformancePanel" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Data" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/PerformancePanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/PerformancePanel/Data"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Performance monitor"
+
+[node name="PerformanceCurrent" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/PerformancePanel/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="PerformanceLast" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/PerformancePanel/Data"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/PerformancePanel/Data"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Engine memory is debug-only, not Windows process RAM. Use Task Manager to compare CPU, GPU and process memory."
+autowrap_mode = 3
+
 [node name="ProgressTools" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
 layout_mode = 2
 theme_type_variation = &"CardPanel"
@@ -554,7 +585,6 @@ theme_type_variation = &"PrimaryButton"
 icon = ExtResource("ui_close")
 
 [node name="RefreshTimer" type="Timer" parent="."]
-autostart = true
 wait_time = 1.0
 
 [node name="ExportDialog" type="FileDialog" parent="."]

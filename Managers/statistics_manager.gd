@@ -127,7 +127,10 @@ func save_progress() -> Error:
 	if not SystemManager.instance_allowed:
 		return ERR_BUSY
 	_update_runtime()
-	return _write_progress(values, server_records, achievement_unlocks)
+	var error: Error = _write_progress(values, server_records, achievement_unlocks)
+	if error == OK:
+		_save_elapsed = 0.0
+	return error
 
 
 func _write_progress(data: Dictionary, servers: Array[Dictionary], unlocks: Dictionary) -> Error:
@@ -203,7 +206,8 @@ func _update_runtime() -> void:
 
 
 func _process(delta: float) -> void:
-	_update_runtime()
+	if Time.get_ticks_msec() - _last_tick_ms >= 1000:
+		_update_runtime()
 	_save_elapsed += delta
 	if _save_elapsed >= SAVE_INTERVAL:
 		_save_elapsed = 0.0

@@ -114,6 +114,9 @@ func update_fields(data: Dictionary) -> void:
 	size_slider.set_value_no_signal(float(data["character_size_percent"]))
 	_on_character_size_changed(size_slider.value)
 
+	%AdaptiveFps.set_pressed_no_signal(bool(data["adaptive_fps"]))
+	%LowUsageHidden.set_pressed_no_signal(bool(data["low_usage_hidden"]))
+	%PerformanceMonitor.set_pressed_no_signal(bool(data["performance_monitor"]))
 	fps_option.select(
 		fps_option.get_item_index(int(data["max_fps"]))
 	)
@@ -157,6 +160,9 @@ func apply() -> void:
 		"movement_speed": speed_input.value,
 		"character_size_percent": roundi(size_slider.value),
 		"max_fps": fps_option.get_selected_id(),
+		"adaptive_fps": %AdaptiveFps.button_pressed,
+		"low_usage_hidden": %LowUsageHidden.button_pressed,
+		"performance_monitor": %PerformanceMonitor.button_pressed,
 		"real_ram_limit_mb": real_limit_option.get_selected_id(),
 		"desktop_notes_enabled": desktop_notes_check.button_pressed,
 		"desktop_notes_open": desktop_notes_check.button_pressed and desktop_open_check.button_pressed,
@@ -305,6 +311,9 @@ func _refresh_locale() -> void:
 	var mode_names: Array[String] = ["Calm", "Relaxed", "Normal", "Active", "Chaos"]
 	for i in range(mode_names.size()):
 		activity_mode.set_item_text(i, LocaleManager.text(mode_names[i]))
+	var fps_names: Array[String] = ["Power saving — 15 FPS", "Balanced — 30 FPS", "High quality — 60 FPS"]
+	for i in range(fps_names.size()):
+		fps_option.set_item_text(i, LocaleManager.text(fps_names[i]))
 	for i in range(real_limit_option.item_count):
 		real_limit_option.set_item_text(i, LocaleManager.text("%d MB") % real_limit_option.get_item_id(i))
 	_on_character_size_changed(size_slider.value)

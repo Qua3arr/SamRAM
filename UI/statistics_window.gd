@@ -11,9 +11,13 @@ var _status_error: bool = false
 var _dialog_transition: bool = false
 
 var _server_signature: String = ""
+var _pet_performance: Dictionary = {}
+var _next_performance_sample_ms: int = 0
 
 
 func _ready() -> void:
+	visibility_changed.connect(_sync_refresh_timer)
+	_sync_refresh_timer()
 	LocaleManager.language_changed.connect(_refresh_locale)
 	_refresh_locale()
 
@@ -43,6 +47,7 @@ func refresh() -> void:
 	%Sessions.text = str(data["sessions"])
 	%Runtime.text = _format_time(float(data["runtime_seconds"]))
 	_refresh_infrastructure()
+	_refresh_performance()
 	if StatisticsManager.last_save_error != OK:
 		%SaveStatus.text = LocaleManager.text("Save error: %d") % StatisticsManager.last_save_error
 	elif not StatisticsManager.load_warning.is_empty():
@@ -281,3 +286,47 @@ func _update_status() -> void:
 	%OperationStatus.visible = not _status_message.is_empty()
 	%OperationStatus.text = LocaleManager.text(_status_message)
 	%OperationStatus.add_theme_color_override("font_color", Color(1.0, 0.62, 0.57) if _status_error else Color(0.45, 0.90, 0.82))
+
+
+func _sync_refresh_timer() -> void:
+	if visible:
+		$RefreshTimer.start()
+	else:
+		$RefreshTimer.stop()
+
+
+func capture_pet_performance() -> void:
+	if not bool(SettingsManager.values["performance_monitor"]):
+		_pet_performance.clear()
+		return
+	var now: int = Time.get_ticks_msec()
+	if now < _next_performance_sample_ms:
+		return
+	_next_performance_sample_ms = now + 1000
+	_pet_performance = _sample_performance()
+
+
+func _sample_performance() -> Dictionary:
+	return {
+		"fps": Engine.get_frames_per_second(),
+		"cap": Engine.max_fps,
+		"frame_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+		"memory": Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+		"nodes": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+		"objects": int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+		"windows": DisplayServer.get_window_list().size(),
+		"draws": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	}
+
+
+func _format_performance(data: Dictionary) -> String:
+	var memory: String = LocaleManager.text("%.1f MB") % float(data["memory"]) if float(data["memory"]) > 0.0 else "—"
+	return LocaleManager.text("FPS: %.0f / %d | Frame: %.2f ms") % [data["fps"], data["cap"], data["frame_ms"]] + "\n" + LocaleManager.text("Engine memory: %s | Nodes: %d | Objects: %d") % [memory, data["nodes"], data["objects"]] + "\n" + LocaleManager.text("Native windows: %d | Draw calls: %d") % [data["windows"], data["draws"]]
+
+
+func _refresh_performance() -> void:
+	%PerformancePanel.visible = bool(SettingsManager.values["performance_monitor"])
+	if not %PerformancePanel.visible:
+		return
+	%PerformanceCurrent.text = LocaleManager.text("Current (Statistics open)") + "\n" + _format_performance(_sample_performance())
+	%PerformanceLast.text = LocaleManager.text("Last pet sample") + "\n" + (_format_performance(_pet_performance) if not _pet_performance.is_empty() else LocaleManager.text("No sample yet. Close Statistics and let Sam run."))

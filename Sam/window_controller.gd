@@ -77,12 +77,15 @@ func update(delta: float, allowed: bool) -> bool:
 			return _start()
 		return false
 	_elapsed += delta
-	if _pid <= 0 or not OS.is_process_running(_pid) or _elapsed > 30.0 or ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window()) != _screen:
+	if _pid <= 0 or _elapsed > 30.0 or ScreenManager.current_area(get_window(), sam.get_body_bounds_in_window()) != _screen:
 		cancel()
 		return true
 	_poll -= delta
 	if _poll <= 0.0:
 		_poll = 0.18
+		if not OS.is_process_running(_pid):
+			cancel()
+			return true
 		var next_rect: Rect2i = _read_rect()
 		if next_rect.has_area():
 			if not _valid_rect(next_rect):

@@ -97,12 +97,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	# Check the actual native window mode, not focus or Node2D visibility.
 	# Minimized Windows windows can report off-screen positions.
-	if _sync_window_minimized() or window_minimized:
+	var minimized_changed: bool = _sync_window_minimized()
+	_update_frame_budget()
+	if minimized_changed or window_minimized:
 		AudioManager.set_blocked(true)
 		DatacenterManager.set_display(false, false)
 		sam.set_visual_paused(window_minimized or _behavior_blocked())
 		return
 	var blocked: bool = _behavior_blocked()
+	if not blocked:
+		statistics_window.capture_pet_performance()
 	AudioManager.set_blocked(blocked)
 	DatacenterManager.set_display(not sam_hidden and not RamManager.real_mode, bool(SettingsManager.values["always_on_top"]))
 	sam.set_visual_paused(blocked)
@@ -183,7 +187,7 @@ func _update_behavior(delta: float) -> void:
 	else:
 		current_position = current_position.move_toward(target, speed * delta)
 
-	get_window().position = Vector2i(current_position.round())
+	_set_native_position(Vector2i(current_position.round()))
 
 	if current_position.distance_to(target) < 1.0:
 		is_moving = false
@@ -256,13 +260,19 @@ func setup_mouse_passthrough() -> void:
 	var b: Vector2 = Vector2(next_rect.end)
 	window.mouse_passthrough_polygon = PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)])
 
+func _set_native_position(point: Vector2i) -> void:
+	var window: Window = get_window()
+	if window.position != point:
+		window.position = point
+
+
 func _on_pose_updated() -> void:
 	if sam_hidden or window_minimized or _behavior_blocked():
 		return
 	var window: Window = get_window()
 	if is_dragging:
 		var mouse: Vector2 = Vector2(DisplayServer.mouse_get_position())
-		window.position = Vector2i((mouse - sam.get_grab_anchor_in_window()).round())
+		_set_native_position(Vector2i((mouse - sam.get_grab_anchor_in_window()).round()))
 		current_position = Vector2(window.position)
 	elif _sleep_support_active and not is_throwing:
 		# Keep the same support line while lying down or rising; don't pin a
@@ -270,7 +280,7 @@ func _on_pose_updated() -> void:
 		var bounds: Rect2 = sam.get_body_bounds_in_window()
 		var desired := Vector2(_sleep_center_x - sam.position.x, _sleep_floor_y - bounds.end.y)
 		var screen: Rect2i = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
-		window.position = Vector2i(sam.clamp_window_position(desired, screen).round())
+		_set_native_position(Vector2i(sam.clamp_window_position(desired, screen).round()))
 		current_position = Vector2(window.position)
 		target = current_position
 		if not sam.rig.is_sleep_transition() and not sam.rig.has_rotated_bounds():
@@ -279,11 +289,11 @@ func _on_pose_updated() -> void:
 		# Recheck after the current pose, since throw integration ran before
 		# the rig animation this frame. Keep the physics accumulator in sync.
 		current_position = ScreenManager.clamp_position(current_position, sam.get_body_bounds_in_window(), flight_screen)
-		window.position = Vector2i(current_position.round())
+		_set_native_position(Vector2i(current_position.round()))
 	elif not is_throwing and not is_moving and (sam.rig.has_rotated_bounds() or _rotated_input):
 		# Release with throw disabled: keep the recovering pose on-screen.
 		var screen: Rect2i = ScreenManager.current_area(window, sam.get_body_bounds_in_window())
-		window.position = Vector2i(sam.clamp_window_position(Vector2(window.position), screen).round())
+		_set_native_position(Vector2i(sam.clamp_window_position(Vector2(window.position), screen).round()))
 		current_position = Vector2(window.position)
 	if sam.rig.has_rotated_bounds() or _rotated_input:
 		setup_mouse_passthrough()
@@ -411,7 +421,7 @@ func update_throw(delta: float) -> void:
 		if velocity.y == 0.0:
 			velocity.x = move_toward(velocity.x, 0.0, ground_friction * delta)
 
-	window.position = Vector2i(current_position.round())
+	_set_native_position(Vector2i(current_position.round()))
 
 	if current_position.y >= max_y:
 		if absf(velocity.x) < 20.0 and velocity.y == 0.0:
@@ -435,7 +445,7 @@ func _update_multi_throw(delta: float) -> void:
 	var supported: bool = ScreenManager.axis_step(current_position, 0.5, 1, bounds, flight_screen).y <= current_position.y + 0.01
 	if supported and is_zero_approx(velocity.y):
 		velocity.x = move_toward(velocity.x, 0.0, ground_friction * delta)
-	get_window().position = Vector2i(current_position.round())
+	_set_native_position(Vector2i(current_position.round()))
 	if supported and is_zero_approx(velocity.y) and absf(velocity.x) < 20.0:
 		finish_throw()
 
@@ -602,7 +612,7 @@ func _apply_character_size() -> void:
 	sam.rig._update_pose_bounds()
 	var new_bounds: Rect2 = sam.get_body_bounds_in_window()
 	var desired: Vector2 = feet - Vector2(new_bounds.get_center().x, new_bounds.end.y)
-	window.position = Vector2i(sam.clamp_window_position(desired, screen).round())
+	_set_native_position(Vector2i(sam.clamp_window_position(desired, screen).round()))
 	current_position = Vector2(window.position)
 	target = current_position
 	_applied_character_size = percent
@@ -623,7 +633,7 @@ func apply_settings() -> void:
 		if not window_minimized:
 			var bounds: Rect2 = sam.get_body_bounds_in_window()
 			var area: Rect2i = ScreenManager.current_area(get_window(), bounds)
-			get_window().position = Vector2i(ScreenManager.clamp_position(Vector2(get_window().position), bounds, area).round())
+			_set_native_position(Vector2i(ScreenManager.clamp_position(Vector2(get_window().position), bounds, area).round()))
 			current_position = Vector2(get_window().position)
 			target = current_position
 
@@ -632,7 +642,7 @@ func apply_settings() -> void:
 		if sam.state_machine.current_state == SamStateMachine.State.IDLE:
 			sam.state_machine.set_state(SamStateMachine.State.IDLE)
 
-	Engine.max_fps = int(data["max_fps"])
+	_update_frame_budget()
 	_apply_taskbar_preference()
 	
 	get_window().always_on_top = not sam_hidden and bool(data["always_on_top"])
@@ -648,6 +658,20 @@ func apply_settings() -> void:
 	if not data["throw_enabled"] and is_throwing:
 		stop_movement()
 		sam.finish_drag()
+
+
+# The main scene alone controls the frame limit; preview scenes keep project defaults.
+func _update_frame_budget() -> void:
+	var cap: int = int(SettingsManager.values["max_fps"])
+	var utility_open: bool = _menu_navigation_pending or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible
+	if not utility_open and not is_dragging and not is_throwing:
+		if (sam_hidden or window_minimized) and bool(SettingsManager.values["low_usage_hidden"]):
+			cap = mini(cap, 10)
+		elif bool(SettingsManager.values["adaptive_fps"]) and not sam.speech_bubble.visible and not achievement_toast.visible and not RamManager.real_mode:
+			if behavior_paused or (sam.rig.current_pose == &"Sleep" and sam.rig.is_sleep_transition() and not is_moving):
+				cap = mini(cap, 15)
+	if Engine.max_fps != cap:
+		Engine.max_fps = cap
 
 
 func _apply_taskbar_preference() -> void:

@@ -398,32 +398,6 @@ custom_minimum_size = Vector2(48, 0)
 horizontal_alignment = 2
 text = "100%"
 
-[node name="PerformanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1078299668]
-layout_mode = 2
-theme_type_variation = &"SectionTitle"
-text = "Performance"
-
-[node name="FpsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=201067433]
-layout_mode = 2
-
-[node name="FpsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/FpsRow" unique_id=806364564]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "FPS limit"
-
-[node name="FpsOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/FpsRow" unique_id=975031066]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(115, 34)
-layout_mode = 2
-selected = 1
-item_count = 3
-popup/item_0/text = "15 FPS"
-popup/item_0/id = 15
-popup/item_1/text = "30 FPS"
-popup/item_1/id = 30
-popup/item_2/text = "60 FPS"
-popup/item_2/id = 60
-
 [node name="Memory" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=700168687]
 visible = false
 layout_mode = 2
@@ -706,6 +680,56 @@ text = "Allow movement across monitors"
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "When off, autonomous movement and throws stay on Sam's current monitor. Drag Sam manually to relocate him. When on, he may cross connected usable screen areas. Racks can still be placed on any display. Native window mode required."
+autowrap_mode = 3
+
+[node name="PerformanceDivider" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+layout_mode = 2
+
+[node name="PerformanceTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content" unique_id=1078299668]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Performance"
+
+[node name="FpsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content" unique_id=201067433]
+layout_mode = 2
+
+[node name="FpsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content/FpsRow" unique_id=806364564]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FPS limit"
+
+[node name="FpsOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content/FpsRow" unique_id=975031066]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 34)
+layout_mode = 2
+selected = 1
+item_count = 3
+popup/item_0/text = "Power saving — 15 FPS"
+popup/item_0/id = 15
+popup/item_1/text = "Balanced — 30 FPS"
+popup/item_1/id = 30
+popup/item_2/text = "High quality — 60 FPS"
+popup/item_2/id = 60
+
+[node name="AdaptiveFps" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Adaptive frame rate"
+
+[node name="LowUsageHidden" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reduce resource usage when hidden"
+
+[node name="PerformanceMonitor" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show performance monitor in Statistics"
+
+[node name="PerformanceHint" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Sleep and pause can use 15 FPS; hidden mode can use 10 FPS. Open dialogs and active movement retain the selected limit."
 autowrap_mode = 3
 
 [node name="Audio" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs"]

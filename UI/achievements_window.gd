@@ -4,6 +4,11 @@ class_name SamAchievementsWindow
 signal back_requested
 
 
+func _ready() -> void:
+	visibility_changed.connect(_sync_refresh_timer)
+	_sync_refresh_timer()
+
+
 func open_achievements() -> void:
 	title = LocaleManager.text("SamRAM Achievements")
 	refresh()
@@ -59,3 +64,10 @@ func _on_close_requested() -> void:
 
 func _on_back_pressed() -> void:
 	back_requested.emit()
+
+
+func _sync_refresh_timer() -> void:
+	if visible:
+		$RefreshTimer.start()
+	else:
+		$RefreshTimer.stop()

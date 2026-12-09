@@ -4,10 +4,15 @@ extends Node
 # Only bridge touching usable rectangles with enough overlap for the body.
 var _areas: Array[Rect2] = []
 var _next_refresh: int = 0
+var _regions_cache: Array[Rect2] = []
+var _cache_bounds: Rect2
+var _cache_single: Rect2i
+var _cache_multi: bool = false
 
 func areas() -> Array[Rect2]:
 	if _areas.is_empty() or Time.get_ticks_msec() >= _next_refresh:
 		_next_refresh = Time.get_ticks_msec() + 500
+		_regions_cache.clear()
 		_areas.clear()
 		for index in range(DisplayServer.get_screen_count()):
 			var area := Rect2(DisplayServer.screen_get_usable_rect(index))
@@ -46,8 +51,18 @@ func _fit(area: Rect2, bounds: Rect2) -> Rect2:
 	return Rect2(start, (area.size - bounds.size).max(Vector2.ZERO))
 
 func _regions(bounds: Rect2, single: Rect2i) -> Array[Rect2]:
+	var multi: bool = enabled()
+	if not _regions_cache.is_empty() and _cache_bounds == bounds and _cache_single == single and _cache_multi == multi:
+		return _regions_cache
+	_cache_bounds = bounds
+	_cache_single = single
+	_cache_multi = multi
+	_regions_cache = _build_regions(bounds, single, multi)
+	return _regions_cache
+
+func _build_regions(bounds: Rect2, single: Rect2i, multi: bool) -> Array[Rect2]:
 	var result: Array[Rect2] = []
-	if not enabled():
+	if not multi:
 		result.append(_fit(Rect2(single), bounds))
 		return result
 	var screens: Array[Rect2] = areas()

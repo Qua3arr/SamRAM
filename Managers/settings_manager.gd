@@ -25,6 +25,9 @@ const DEFAULTS = {
 	"movement_speed": 120.0,
 	"character_size_percent": 100,
 	"max_fps": 30,
+	"adaptive_fps": true,
+	"low_usage_hidden": true,
+	"performance_monitor": false,
 	"real_ram_limit_mb": 64,
 	"desktop_notes_enabled": false,
 	"desktop_notes_open": false,
@@ -102,6 +105,8 @@ func validate_settings(data: Dictionary) -> void:
 	data["movement_speed"] = clampf(float(data["movement_speed"]), 40.0, 300.0)
 	data["character_size_percent"] = clampi(roundi(float(data["character_size_percent"]) / 5.0) * 5, 50, 200)
 
+	for key in ["adaptive_fps", "low_usage_hidden", "performance_monitor"]:
+		data[key] = bool(data[key])
 	if int(data["max_fps"]) not in [15, 30, 60]:
 		data["max_fps"] = 30
 

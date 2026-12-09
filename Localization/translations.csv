@@ -398,3 +398,19 @@ e.g. SamRAM Test,e.g. SamRAM Test,"Например, SamRAM Test"
 px,px,пикс.
 px/s,px/s,пикс/с
 s,s,с
+Power saving — 15 FPS,Power saving — 15 FPS,Экономия — 15 FPS
+Balanced — 30 FPS,Balanced — 30 FPS,Баланс — 30 FPS
+High quality — 60 FPS,High quality — 60 FPS,Качество — 60 FPS
+Adaptive frame rate,Adaptive frame rate,Адаптивная частота кадров
+Reduce resource usage when hidden,Reduce resource usage when hidden,"Снижать нагрузку, когда Сэм скрыт"
+Show performance monitor in Statistics,Show performance monitor in Statistics,Монитор производительности в статистике
+Sleep and pause can use 15 FPS; hidden mode can use 10 FPS. Open dialogs and active movement retain the selected limit.,Sleep and pause can use 15 FPS; hidden mode can use 10 FPS. Open dialogs and active movement retain the selected limit.,"Сон и пауза — до 15 FPS, скрытый режим — до 10 FPS. В диалогах и при активном движении действует выбранный предел."
+Performance monitor,Performance monitor,Монитор производительности
+"Engine memory is debug-only, not Windows process RAM. Use Task Manager to compare CPU, GPU and process memory.","Engine memory is debug-only, not Windows process RAM. Use Task Manager to compare CPU, GPU and process memory.","Память движка доступна только в отладке и не равна ОЗУ процесса. Нагрузку CPU, GPU и память процесса проверяйте в диспетчере задач."
+%.1f MB,%.1f MB,%.1f МБ
+FPS: %.0f / %d | Frame: %.2f ms,FPS: %.0f / %d | Frame: %.2f ms,FPS: %.0f / %d | Кадр: %.2f мс
+Engine memory: %s | Nodes: %d | Objects: %d,Engine memory: %s | Nodes: %d | Objects: %d,Память движка: %s | Узлы: %d | Объекты: %d
+Native windows: %d | Draw calls: %d,Native windows: %d | Draw calls: %d,Нативные окна: %d | Вызовы отрисовки: %d
+Current (Statistics open),Current (Statistics open),Сейчас (статистика открыта)
+Last pet sample,Last pet sample,Последний замер при работе Сэма
+No sample yet. Close Statistics and let Sam run.,No sample yet. Close Statistics and let Sam run.,Замера пока нет. Закройте статистику и дайте Сэму поработать.

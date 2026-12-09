@@ -192,6 +192,7 @@ var _folder_name: String = ""
 var _pid: int = -1
 var _result_path: String = ""
 var _elapsed: float = 0.0
+var _lookup_poll: float = 0.0
 var _destination: Vector2
 var _position_float: Vector2
 var _screen: Rect2i
@@ -219,7 +220,10 @@ func update(delta: float, allowed: bool) -> bool:
 		_elapsed += delta
 		match sam.state_machine.current_state:
 			State.FIND_FOLDER:
-				_poll_lookup()
+				_lookup_poll -= delta
+				if _lookup_poll <= 0.0:
+					_lookup_poll = 0.15
+					_poll_lookup()
 			State.WALK_TO_FOLDER:
 				_walk(delta)
 			State.OPEN_FOLDER:
@@ -262,6 +266,7 @@ func _start_lookup() -> bool:
 		print("[Desktop] Unable to start icon lookup")
 		return false
 	_elapsed = 0.0
+	_lookup_poll = 0.0
 	sam.state_machine.set_state(State.FIND_FOLDER)
 	print("[Desktop] Looking for allowed folder icon: ", _folder_name)
 	return true
