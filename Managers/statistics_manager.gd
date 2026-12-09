@@ -115,7 +115,7 @@ func load_progress() -> void:
 	values["greed"] = clampi(int(values["greed"]), 0, 100)
 	values["virtual_current_mb"] = clampi(int(values["virtual_current_mb"]), 0, 4096)
 	values["virtual_peak_mb"] = clampi(maxi(int(values["virtual_peak_mb"]), int(values["virtual_current_mb"])), 0, 4096)
-	values["real_peak_mb"] = clampi(int(values["real_peak_mb"]), 0, 128)
+	values["real_peak_mb"] = clampi(int(values["real_peak_mb"]), 0, 9000000000000)
 
 
 func progress_snapshot() -> Dictionary:

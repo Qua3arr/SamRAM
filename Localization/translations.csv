@@ -414,3 +414,61 @@ Native windows: %d | Draw calls: %d,Native windows: %d | Draw calls: %d,Нати
 Current (Statistics open),Current (Statistics open),Сейчас (статистика открыта)
 Last pet sample,Last pet sample,Последний замер при работе Сэма
 No sample yet. Close Statistics and let Sam run.,No sample yet. Close Statistics and let Sam run.,Замера пока нет. Закройте статистику и дайте Сэму поработать.
+RAM per bite,RAM per bite,ОЗУ за один укус
+"Real RAM is opt-in for this session. Up to 1024 MB, with at least 2 GB or 25% of physical RAM kept free (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Real RAM is opt-in for this session. Up to 1024 MB, with at least 2 GB or 25% of physical RAM kept free (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Реальная ОЗУ включается только на текущий сеанс. До 1024 МБ с запасом не менее 2 ГБ или 25% физической ОЗУ (что больше). Остановка через 5 минут, при нехватке памяти, паузе или скрытии. Виртуальная ОЗУ сохраняется."
+Real RAM demo stopped.,Real RAM demo stopped.,Демо реальной ОЗУ остановлено.
+Neural network training demo,Neural network training demo,Демо обучения нейросети
+"A short visual GPU demo of fictional neural network training. Intensity changes the animation, not a guaranteed GPU utilization. No AI training or background compute. Stops after 20 seconds or when this view is left.","A short visual GPU demo of fictional neural network training. Intensity changes the animation, not a guaranteed GPU utilization. No AI training or background compute. Stops after 20 seconds or when this view is left.","Короткая визуальная GPU-демонстрация вымышленного обучения нейросети. Интенсивность меняет анимацию, а не гарантирует процент загрузки GPU. Без обучения ИИ и фоновых вычислений. Остановка через 20 секунд или при уходе из этого раздела."
+Visual intensity,Visual intensity,Интенсивность визуализации
+Start training demo,Start training demo,Начать обучение (демо)
+Stop training demo,Stop training demo,Остановить демо
+Training demo inactive.,Training demo inactive.,Демо обучения не запущено.
+Training demo running...,Training demo running...,Идёт обучение (демо)...
+Training demo complete!,Training demo complete!,Демо обучения завершено!
+Training demo stopped.,Training demo stopped.,Демо обучения остановлено.
+"Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Реальная ОЗУ: до 1024 МБ обычно; после подтверждения экстремального режима можно задать лимит до обнаруженного объёма физической ОЗУ. Реальное выделение ограничено доступной памятью и резервом не менее 2 ГБ или 25% обычно, 20% в экстремальном режиме (что больше). Остановка через 5 минут, при нехватке памяти, паузе или скрытии. Виртуальная ОЗУ сохраняется."
+"Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Дополнительный режим реальных матричных вычислений на GPU. Интенсивность задаёт объём работы, а не измеренный процент загрузки. Модель ИИ не обучается. Остановка через 20 секунд или при уходе из раздела."
+Confirm Extreme RAM (session only),Confirm Extreme RAM (session only),Подтвердить экстремальную ОЗУ (на сеанс)
+Confirm Extreme RAM for this session first.,Confirm Extreme RAM for this session first.,Сначала подтвердите экстремальную ОЗУ на текущий сеанс.
+Run real GPU calculations (one test),Run real GPU calculations (one test),Реальные вычисления GPU (один тест)
+Workload intensity,Workload intensity,Интенсивность вычислений
+GPU test could not start.,GPU test could not start.,Не удалось запустить тест GPU.
+GPU matrix test running...,GPU matrix test running...,Выполняются матричные вычисления GPU...
+GPU matrix test completed. Batches,GPU matrix test completed. Batches,Тест GPU завершён. Пакетов
+GPU matrix test stopped. Batches,GPU matrix test stopped. Batches,Тест GPU остановлен. Пакетов
+GPU compute unavailable on this renderer or driver.,GPU compute unavailable on this renderer or driver.,Вычисления GPU недоступны на текущем рендерере или драйвере.
+GPU test failed to create resources.,GPU test failed to create resources.,Не удалось создать ресурсы теста GPU.
+Wait for the GPU test to stop before enabling real RAM.,Wait for the GPU test to stop before enabling real RAM.,Дождитесь остановки теста GPU перед включением реальной ОЗУ.
+GPU calculation verification failed.,GPU calculation verification failed.,Не удалось проверить результат вычислений GPU.
+Detected physical RAM: %d MB,Detected physical RAM: %d MB,Обнаружено физической ОЗУ: %d МБ
+Physical RAM information unavailable.,Physical RAM information unavailable.,Не удалось определить объём физической ОЗУ.
+"Real RAM is session-only. Extreme RAM unlocks larger limits and bites. A free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger) always applies. Manual mode disables only the session timer. Low memory, pause, hide and manual Stop still release RAM. Virtual RAM is preserved.","Real RAM is session-only. Extreme RAM unlocks larger limits and bites. A free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger) always applies. Manual mode disables only the session timer. Low memory, pause, hide and manual Stop still release RAM. Virtual RAM is preserved.","Реальная ОЗУ включается только на текущий сеанс. Экстремальный режим открывает большие лимиты и укусы. Всегда сохраняется резерв не менее 2 ГБ или 25% обычно, 20% в экстремальном режиме (что больше). Ручной режим отключает только таймер. При нехватке памяти, паузе, скрытии или ручной остановке ОЗУ освобождается. Виртуальная ОЗУ сохраняется."
+Auto-stop real RAM,Auto-stop real RAM,Автоостановка реальной ОЗУ
+1 minute,1 minute,1 минута
+5 minutes,5 minutes,5 минут
+10 minutes,10 minutes,10 минут
+15 minutes,15 minutes,15 минут
+30 minutes,30 minutes,30 минут
+60 minutes,60 minutes,60 минут
+Manual stop (no timer),Manual stop (no timer),Вручную (без таймера)
+Real mode stopped: session time ended.,Real mode stopped: session time ended.,Реальный режим остановлен: время сеанса истекло.
+RAMind research lab,RAMind research lab,Лаборатория RAMind
+"Optional real training of a small synthetic XOR classifier on GPU. RAMind is a fictional name, not a language model. Intensity changes the pace, not GPU utilization. Stops after 20 seconds or when this view is left.","Optional real training of a small synthetic XOR classifier on GPU. RAMind is a fictional name, not a language model. Intensity changes the pace, not GPU utilization. Stops after 20 seconds or when this view is left.","Необязательное реальное обучение небольшой модели XOR на GPU. RAMind — шуточное название, не языковая модель. Интенсивность задаёт темп, а не процент загрузки GPU. Остановка через 20 секунд или при уходе из раздела."
+Train real model on GPU (one test),Train real model on GPU (one test),Обучать реальную модель на GPU (один тест)
+Training intensity,Training intensity,Интенсивность обучения
+RAMind training on GPU...,RAMind training on GPU...,RAMind обучается на GPU...
+RAMind training complete.,RAMind training complete.,Обучение RAMind завершено.
+RAMind training stopped.,RAMind training stopped.,Обучение RAMind остановлено.
+Epoch: %d | Loss: %.4f | Training accuracy: %.1f%%,Epoch: %d | Loss: %.4f | Training accuracy: %.1f%%,Эпоха: %d | Ошибка: %.4f | Точность на обучении: %.1f%%
+Preparing model...,Preparing model...,Подготовка модели...
+Session time progress,Session time progress,Прошедшее время сеанса
+Parallel models: %d | Total model steps: %d,Parallel models: %d | Total model steps: %d,Моделей параллельно: %d | Всего шагов моделей: %d
+GPU training stopped: slow response.,GPU training stopped: slow response.,Обучение GPU остановлено: медленный отклик.
+Epochs/batch: %d | Batch: %.2f ms,Epochs/batch: %d | Batch: %.2f ms,Эпох в пакете: %d | Пакет: %.2f мс
+Mean model steps/s: %.0f,Mean model steps/s: %.0f,Среднее шагов моделей/с: %.0f
+GPU: %s,GPU: %s,GPU: %s
+Model limit: %d | Training buffers: %.1f MiB,Model limit: %d | Training buffers: %.1f MiB,Лимит моделей: %d | Буферы обучения: %.1f МиБ
+Rest: %d ms | Batch wall time: %.1f%%,Rest: %d ms | Batch wall time: %.1f%%,Пауза: %d мс | Доля времени пакетов: %.1f%%
+Training kernel: %s,Training kernel: %s,Вычислительное ядро: %s
+Shared-memory training,Shared-memory training,Обучение в разделяемой памяти
+Compatibility training,Compatibility training,Совместимый режим обучения

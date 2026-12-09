@@ -76,8 +76,6 @@ static func validate_backup(raw: Variant) -> Dictionary:
 				upper = 100.0
 			"virtual_current_mb", "virtual_peak_mb":
 				upper = float(RamManager.MAX_RAM_MB)
-			"real_peak_mb":
-				upper = float(RamManager.MAX_REAL_RAM_MB)
 			"agi_milestone_announced", "agi_complete_announced":
 				upper = 1.0
 		if not _number(value, 0.0, upper, whole):

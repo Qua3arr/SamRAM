@@ -29,6 +29,9 @@ const DEFAULTS = {
 	"low_usage_hidden": true,
 	"performance_monitor": false,
 	"real_ram_limit_mb": 64,
+	"real_ram_step_mb": 32,
+	"real_ram_timeout_seconds": 300,
+	"training_intensity": 50,
 	"desktop_notes_enabled": false,
 	"desktop_notes_open": false,
 	"random_events_enabled": true,
@@ -110,8 +113,12 @@ func validate_settings(data: Dictionary) -> void:
 	if int(data["max_fps"]) not in [15, 30, 60]:
 		data["max_fps"] = 30
 
-	if int(data["real_ram_limit_mb"]) not in [32, 64, 128]:
-		data["real_ram_limit_mb"] = 64
+	data["real_ram_limit_mb"] = RamManager.normalize_requested_limit_mb(int(data["real_ram_limit_mb"]))
+	if int(data["real_ram_step_mb"]) not in RamManager.REAL_STEPS:
+		data["real_ram_step_mb"] = 32
+	if int(data["real_ram_timeout_seconds"]) not in RamManager.REAL_TIMEOUTS:
+		data["real_ram_timeout_seconds"] = RamManager.DEFAULT_REAL_SESSION_SECONDS
+	data["training_intensity"] = clampi(int(data["training_intensity"]), 0, 100)
 
 
 func get_defaults() -> Dictionary:

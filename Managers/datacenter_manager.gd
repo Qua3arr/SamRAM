@@ -249,7 +249,7 @@ func _sync_racks() -> void:
 		rack.update_level(int(record["level"]))
 		if rack.always_on_top != _topmost:
 			rack.always_on_top = _topmost
-		var should_show: bool = _visible and StatisticsManager.show_servers and not RamManager.real_mode
+		var should_show: bool = _visible and StatisticsManager.show_servers
 		if should_show:
 			var saved_position: Vector2i = _safe_position(record["position"])
 			rack.show_at(saved_position)

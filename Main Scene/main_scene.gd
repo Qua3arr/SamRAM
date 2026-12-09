@@ -98,6 +98,10 @@ func _process(delta: float) -> void:
 	# Check the actual native window mode, not focus or Node2D visibility.
 	# Minimized Windows windows can report off-screen positions.
 	var minimized_changed: bool = _sync_window_minimized()
+	if sam_hidden or window_minimized or behavior_paused:
+		if RamManager.real_mode:
+			RamManager.configure_mode(false, RamManager.real_limit_mb)
+		settings_window.stop_training()
 	_update_frame_budget()
 	if minimized_changed or window_minimized:
 		AudioManager.set_blocked(true)
@@ -108,7 +112,7 @@ func _process(delta: float) -> void:
 	if not blocked:
 		statistics_window.capture_pet_performance()
 	AudioManager.set_blocked(blocked)
-	DatacenterManager.set_display(not sam_hidden and not RamManager.real_mode, bool(SettingsManager.values["always_on_top"]))
+	DatacenterManager.set_display(not sam_hidden, bool(SettingsManager.values["always_on_top"]))
 	sam.set_visual_paused(blocked)
 	if not blocked:
 		DatacenterManager.tick(delta)
