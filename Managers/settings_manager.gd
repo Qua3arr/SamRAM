@@ -32,6 +32,7 @@ const DEFAULTS = {
 	"real_ram_step_mb": 32,
 	"real_ram_timeout_seconds": 300,
 	"training_intensity": 50,
+	"real_gpu_training_mode": 0,
 	"desktop_notes_enabled": false,
 	"desktop_notes_open": false,
 	"random_events_enabled": true,
@@ -42,6 +43,7 @@ const DEFAULTS = {
 
 var values: Dictionary = DEFAULTS.duplicate()
 # Explicit session-only permission; never restored from disk.
+var real_gpu_training_enabled: bool = false
 var cursor_grab_enabled: bool = false
 var desktop_folder_open_enabled: bool = false
 
@@ -119,6 +121,7 @@ func validate_settings(data: Dictionary) -> void:
 	if int(data["real_ram_timeout_seconds"]) not in RamManager.REAL_TIMEOUTS:
 		data["real_ram_timeout_seconds"] = RamManager.DEFAULT_REAL_SESSION_SECONDS
 	data["training_intensity"] = clampi(int(data["training_intensity"]), 0, 100)
+	data["real_gpu_training_mode"] = clampi(int(data.get("real_gpu_training_mode", 0)), 0, 1)
 
 
 func get_defaults() -> Dictionary:

@@ -13,6 +13,7 @@ const MODEL_SCRATCH_BYTES: int = METRIC_OFFSET + 8
 const MAX_MODELS: int = 1024 # Compatibility kernel limit.
 const MAX_FUSED_MODELS: int = 4096 # Bounded benchmark for the optimized kernel.
 const MAX_EPOCHS_PER_BATCH: int = 8
+const MAX_STRESS_EPOCHS_PER_BATCH: int = 12
 const MAX_BUFFER_BYTES: int = 64 * 1024 * 1024
 const SLOW_BATCH_MS: float = 250.0
 const SHADER_SOURCE: String = """
@@ -149,7 +150,7 @@ var _mutex := Mutex.new()
 var _cancelled: bool = false
 var _metrics: Dictionary = {"batches": 0, "loss": -1.0, "accuracy": -1.0, "models": 0, "model_steps": 0}
 
-func start(intensity: int) -> bool:
+func start(intensity: int, stress_mode: bool = false) -> bool:
 	if _thread != null or intensity <= 0:
 		return false
 	_mutex.lock()
@@ -157,7 +158,7 @@ func start(intensity: int) -> bool:
 	_metrics = {"batches": 0, "loss": -1.0, "accuracy": -1.0, "models": 0, "model_steps": 0}
 	_mutex.unlock()
 	_thread = Thread.new()
-	if _thread.start(_run.bind(clampi(intensity, 1, 100), Time.get_ticks_msec())) != OK:
+	if _thread.start(_run.bind(clampi(intensity, 1, 100), Time.get_ticks_msec(), stress_mode)) != OK:
 		_thread = null
 		return false
 	return true
@@ -204,7 +205,7 @@ func _result(ok: bool, message: String) -> Dictionary:
 	result["message"] = message
 	return result
 
-func _run(intensity: int, started_ms: int) -> Dictionary:
+func _run(intensity: int, started_ms: int, stress_mode: bool = false) -> Dictionary:
 	var rd: RenderingDevice = RenderingServer.create_local_rendering_device()
 	if rd == null:
 		return _result(false, "GPU compute unavailable on this renderer or driver.")
@@ -236,6 +237,7 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 	var scratch_bytes: int = 8 if fused else MODEL_SCRATCH_BYTES
 	var metric_offset: int = 0 if fused else METRIC_OFFSET
 	var kernel_mode: String = "Shared-memory training" if fused else "Compatibility training"
+	var profile_mode: String = "Stress mode" if stress_mode else "Normal mode"
 	# Cap memory usage and respect the adapter's dispatch limit. The limit is
 	# not an estimate of GPU utilization or of free VRAM.
 	var device_name: String = rd.get_device_name()
@@ -247,7 +249,7 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 	# The fused kernel needs far less global storage per model. Keep the
 	# compatibility limit unchanged, and let the existing latency controller
 	# choose how many independent models to train on the optimized kernel.
-	var kernel_model_cap: int = MAX_FUSED_MODELS if fused else MAX_MODELS
+	var kernel_model_cap: int = (MAX_FUSED_MODELS * 2) if (fused and stress_mode) else (MAX_FUSED_MODELS if fused else MAX_MODELS)
 	var requested_cap: int = maxi(1, roundi(float(kernel_model_cap) * float(intensity) / 100.0))
 	var cap: int = mini(mini(requested_cap, dispatch_limit), memory_cap)
 	var model: RID = RID()
@@ -297,11 +299,13 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 	var last_batch_ms: float = 0.0
 	var last_rate: float = 0.0
 	var rate_started_us: int = Time.get_ticks_usec()
-	var active_models: int = 1
+	var active_models: int = mini(cap, maxi(1, 128 if stress_mode else 1))
 	var last_models: int = 0
 	var model_steps: int = 0
 	# Wall-clock submission latency, not a measured utilization percentage.
 	var target_ms: float = lerpf(3.0, 24.0, float(intensity) / 100.0)
+	if stress_mode:
+		target_ms += lerpf(3.0, 12.0, float(intensity) / 100.0)
 	# Keep normal settings unchanged. Allow slightly larger bounded packages
 	# on the optimized kernel at high intensity to amortize submission overhead.
 	if fused and intensity > 75:
@@ -311,6 +315,8 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 	var base_pause_ms: int = roundi(lerpf(100.0, 12.0, float(intensity) / 100.0))
 	if intensity > 75:
 		base_pause_ms = roundi(lerpf(34.0, 4.0, float(intensity - 75) / 25.0))
+	if stress_mode and intensity > 60:
+		base_pause_ms = roundi(lerpf(12.0, 1.0, float(intensity - 60) / 40.0))
 	# A short, nonzero rest is used only for the explicitly selected high-intensity
 	# optimized kernel; keep compatibility pacing and latency backoff unchanged.
 	if fused and intensity > 90:
@@ -318,7 +324,8 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 	var last_pause_ms: int = base_pause_ms
 	var cumulative_batch_us: int = 0
 	var batch_time_share: float = 0.0
-	var epoch_cap: int = clampi(ceili(float(MAX_EPOCHS_PER_BATCH) * float(intensity) / 100.0), 1, MAX_EPOCHS_PER_BATCH)
+	var epoch_cap_limit: int = MAX_STRESS_EPOCHS_PER_BATCH if stress_mode else MAX_EPOCHS_PER_BATCH
+	var epoch_cap: int = clampi(ceili(float(epoch_cap_limit) * float(intensity) / 100.0), 1, epoch_cap_limit)
 	var fast_streak: int = 0
 	var last_read_ms: int = -1000
 	var last_loss: float = -1.0
@@ -369,7 +376,7 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 			fast_streak = 0
 		elif batch_ms < target_ms * 0.7:
 			fast_streak += 1
-			if fast_streak >= 3:
+			if fast_streak >= (2 if stress_mode else 3):
 				if active_models < cap:
 					active_models = mini(cap, maxi(active_models + 1, mini(active_models * 2, floori(float(active_models) * target_ms * 0.85 / maxf(batch_ms, 0.1)))))
 				else:
@@ -390,7 +397,7 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 				return _result(false, "GPU calculation verification failed.")
 			last_read_ms = Time.get_ticks_msec()
 			_mutex.lock()
-			_metrics = {"batches": batches, "loss": last_loss, "accuracy": last_accuracy, "models": last_models, "model_steps": model_steps, "epochs_per_batch": last_epochs_per_batch, "batch_ms": last_batch_ms, "steps_per_sec": last_rate, "device_name": device_name, "model_cap": cap, "buffer_mib": buffer_mib, "kernel_mode": kernel_mode, "pause_ms": last_pause_ms, "batch_time_share": batch_time_share}
+			_metrics = {"batches": batches, "loss": last_loss, "accuracy": last_accuracy, "models": last_models, "model_steps": model_steps, "epochs_per_batch": last_epochs_per_batch, "batch_ms": last_batch_ms, "steps_per_sec": last_rate, "device_name": device_name, "model_cap": cap, "buffer_mib": buffer_mib, "kernel_mode": kernel_mode, "profile_mode": profile_mode, "pause_ms": last_pause_ms, "batch_time_share": batch_time_share}
 			_mutex.unlock()
 		var pause_until_ms: int = Time.get_ticks_msec() + last_pause_ms
 		while not _is_cancelled() and Time.get_ticks_msec() < pause_until_ms and Time.get_ticks_msec() - started_ms < TEST_MS:
@@ -400,7 +407,7 @@ func _run(intensity: int, started_ms: int) -> Dictionary:
 		var output: PackedByteArray = rd.buffer_get_data(scratch, metric_offset, 8)
 		if output.size() == 8 and is_finite(output.decode_float(0)) and is_finite(output.decode_float(4)) and output.decode_float(0) >= 0.0 and output.decode_float(4) >= 0.0 and output.decode_float(4) <= 1.0:
 			_mutex.lock()
-			_metrics = {"batches": batches, "loss": output.decode_float(0), "accuracy": output.decode_float(4), "models": last_models, "model_steps": model_steps, "epochs_per_batch": last_epochs_per_batch, "batch_ms": last_batch_ms, "steps_per_sec": last_rate, "device_name": device_name, "model_cap": cap, "buffer_mib": buffer_mib, "kernel_mode": kernel_mode, "pause_ms": last_pause_ms, "batch_time_share": batch_time_share}
+			_metrics = {"batches": batches, "loss": output.decode_float(0), "accuracy": output.decode_float(4), "models": last_models, "model_steps": model_steps, "epochs_per_batch": last_epochs_per_batch, "batch_ms": last_batch_ms, "steps_per_sec": last_rate, "device_name": device_name, "model_cap": cap, "buffer_mib": buffer_mib, "kernel_mode": kernel_mode, "profile_mode": profile_mode, "pause_ms": last_pause_ms, "batch_time_share": batch_time_share}
 			_mutex.unlock()
 	_free_resources(rd, [uniform_set, pipeline, model, scratch, shader])
 	if _is_cancelled():

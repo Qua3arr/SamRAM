@@ -53,6 +53,7 @@ var _last_activity_mode: int = 2
 @onready var statistics_window: SamStatisticsWindow = $StatisticsWindow
 @onready var achievements_window: SamAchievementsWindow = $AchievementsWindow
 @onready var about_window: SamAboutWindow = $AboutWindow
+@onready var ramind_window: SamRAMindWindow = $RAMindWindow
 @onready var achievement_toast: SamAchievementToast = $AchievementToast
 @onready var cursor_controller: SamCursorController = $CursorController
 @onready var desktop_controller: SamDesktopController = $DesktopController
@@ -101,7 +102,7 @@ func _process(delta: float) -> void:
 	if sam_hidden or window_minimized or behavior_paused:
 		if RamManager.real_mode:
 			RamManager.configure_mode(false, RamManager.real_limit_mb)
-		settings_window.stop_training()
+		ramind_window.stop_training()
 	_update_frame_budget()
 	if minimized_changed or window_minimized:
 		AudioManager.set_blocked(true)
@@ -307,7 +308,7 @@ func _input(event: InputEvent) -> void:
 	if sam_hidden or window_minimized or _menu_navigation_pending or not event is InputEventMouseButton:
 		return
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible:
 		return
 
 	match event.button_index:
@@ -548,6 +549,9 @@ func _on_context_menu_action_requested(action: int) -> void:
 		SamContextMenu.Action.ACHIEVEMENTS:
 			_open_utility_window.call_deferred(achievements_window)
 
+		SamContextMenu.Action.RAMIND:
+			_open_utility_window.call_deferred(ramind_window)
+
 		SamContextMenu.Action.ABOUT:
 			_open_utility_window.call_deferred(about_window)
 		
@@ -585,7 +589,7 @@ func stop_movement() -> void:
 func _on_settings_window_visibility_changed() -> void:
 	action_timer.paused = _behavior_blocked()
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible:
 		window_controller.cancel()
 		desktop_controller.cancel()
 		cursor_controller.cancel()
@@ -667,7 +671,7 @@ func apply_settings() -> void:
 # The main scene alone controls the frame limit; preview scenes keep project defaults.
 func _update_frame_budget() -> void:
 	var cap: int = int(SettingsManager.values["max_fps"])
-	var utility_open: bool = _menu_navigation_pending or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible
+	var utility_open: bool = _menu_navigation_pending or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible
 	if not utility_open and not is_dragging and not is_throwing:
 		if (sam_hidden or window_minimized) and bool(SettingsManager.values["low_usage_hidden"]):
 			cap = mini(cap, 10)
@@ -693,7 +697,7 @@ func _apply_taskbar_preference() -> void:
 
 
 func _behavior_blocked() -> bool:
-	return _menu_navigation_pending or window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible
+	return _menu_navigation_pending or window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible
 
 
 func _sync_window_minimized() -> bool:
@@ -759,6 +763,10 @@ func _on_achievements_unlocked(titles: PackedStringArray) -> void:
 		AudioManager.notify_achievement()
 
 
+func can_start_ramind() -> bool:
+	return SystemManager.instance_allowed and not sam_hidden and not window_minimized and not behavior_paused and not settings_window.visible and not RamManager.real_mode
+
+
 func _open_utility_window(window: Window) -> void:
 	if window.visible:
 		window.grab_focus()
@@ -768,6 +776,12 @@ func _open_utility_window(window: Window) -> void:
 	if settings_window.visible and window != settings_window:
 		settings_window.grab_focus()
 		return
+	if window != ramind_window and ramind_window.is_busy():
+		ramind_window.stop_training()
+		if ramind_window.is_busy():
+			return # Wait for the worker to release resources before opening another utility.
+	if ramind_window.visible and window != ramind_window:
+		ramind_window.hide()
 	if statistics_window.visible:
 		if statistics_window.has_active_dialog():
 			return
@@ -784,6 +798,8 @@ func _open_utility_window(window: Window) -> void:
 		achievements_window.open_achievements()
 	elif window == about_window:
 		about_window.open_about()
+	elif window == ramind_window:
+		ramind_window.open_lab()
 
 
 func _open_context_menu() -> void:
@@ -801,7 +817,7 @@ func _on_utility_back_requested() -> void:
 	_menu_navigation_pending = true
 	# Keep behavior paused across the dialog-to-popup transition.
 	action_timer.paused = true
-	for utility: Window in [settings_window, statistics_window, achievements_window, about_window]:
+	for utility: Window in [settings_window, statistics_window, achievements_window, about_window, ramind_window]:
 		if utility.visible:
 			utility.hide()
 	# A minimized parent cannot reliably own a native popup. Back is an explicit
@@ -811,7 +827,7 @@ func _on_utility_back_requested() -> void:
 		_sync_window_minimized()
 	# Wait for the closed native dialog to release focus before showing the menu.
 	await get_tree().process_frame
-	if not settings_window.visible and not statistics_window.visible and not achievements_window.visible and not about_window.visible and not window_minimized:
+	if not settings_window.visible and not statistics_window.visible and not achievements_window.visible and not about_window.visible and not ramind_window.visible and not window_minimized:
 		_open_context_menu()
 	_menu_navigation_pending = false
 	_on_context_menu_visibility_changed()

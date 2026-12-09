@@ -1,0 +1,339 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/ramind_window.gd" id="script"]
+[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/ramind.svg" id="chip"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/back.svg" id="back"]
+[ext_resource type="Shader" path="res://Assets/Shaders/training_preview.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="VisualMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+
+[node name="RAMindWindow" type="Window"]
+title = "RAMind Lab"
+size = Vector2i(700, 650)
+min_size = Vector2i(520, 460)
+max_size = Vector2i(1000, 900)
+visible = false
+transient = true
+force_native = true
+oversampling_override = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+size_flags_vertical = 4
+texture = ExtResource("chip")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Titles" type="VBoxContainer" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="Panel/Margin/Content/Header/Titles"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "RAMind"
+
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/Content/Header/Titles"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Neural research • XOR classifier"
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Panel/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+text = "Back"
+icon = ExtResource("back")
+size_flags_vertical = 4
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Training" type="PanelContainer" parent="Panel/Margin/Content/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Stack" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Training"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ModeLabel" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Virtual training"
+
+
+[node name="ModeNote" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Change training mode in Settings → Memory."
+autowrap_mode = 3
+
+[node name="TrainingVisual" type="ColorRect" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 116)
+material = SubResource("VisualMaterial")
+mouse_filter = 2
+
+[node name="TrainingStatus" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Ready for training"
+autowrap_mode = 3
+
+[node name="ElapsedLabel" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Elapsed session time"
+
+
+[node name="TrainingProgress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+
+[node name="IntensityRow" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IntensityLabel" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack/IntensityRow"]
+layout_mode = 2
+text = "Training intensity"
+
+
+[node name="TrainingIntensity" type="HSlider" parent="Panel/Margin/Content/Scroll/Body/Training/Stack/IntensityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 50.0
+
+[node name="TrainingIntensityValue" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack/IntensityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "50%"
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+
+[node name="IntensityNote" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Intensity controls training pace, not measured GPU load."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TrainingStart" type="Button" parent="Panel/Margin/Content/Scroll/Body/Training/Stack/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+text = "Start training"
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+
+[node name="TrainingStop" type="Button" parent="Panel/Margin/Content/Scroll/Body/Training/Stack/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+text = "Stop training"
+size_flags_horizontal = 3
+disabled = true
+
+[node name="BlockedNotice" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Training is unavailable while real RAM, Pause or Hide is active."
+autowrap_mode = 3
+visible = false
+
+[node name="MetricsTitle" type="Label" parent="Panel/Margin/Content/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Live training metrics"
+
+
+[node name="Metrics" type="GridContainer" parent="Panel/Margin/Content/Scroll/Body"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="EpochCard" type="PanelContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Values" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics/EpochCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/EpochCard/Values"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Epoch"
+autowrap_mode = 3
+
+[node name="EpochValue" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/EpochCard/Values"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "—"
+theme_override_colors/font_color = Color(0.41, 0.87, 0.78, 1)
+
+[node name="LossCard" type="PanelContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Values" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics/LossCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/LossCard/Values"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Loss"
+autowrap_mode = 3
+
+[node name="LossValue" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/LossCard/Values"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "—"
+theme_override_colors/font_color = Color(0.41, 0.87, 0.78, 1)
+
+[node name="AccuracyCard" type="PanelContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Values" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics/AccuracyCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/AccuracyCard/Values"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Training accuracy"
+autowrap_mode = 3
+
+[node name="AccuracyValue" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/AccuracyCard/Values"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "—"
+theme_override_colors/font_color = Color(0.41, 0.87, 0.78, 1)
+
+[node name="ModelsCard" type="PanelContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="Values" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Metrics/ModelsCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/ModelsCard/Values"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Parallel models"
+autowrap_mode = 3
+
+[node name="ModelsValue" type="Label" parent="Panel/Margin/Content/Scroll/Body/Metrics/ModelsCard/Values"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "—"
+theme_override_colors/font_color = Color(0.41, 0.87, 0.78, 1)
+
+[node name="Details" type="PanelContainer" parent="Panel/Margin/Content/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/Body/Details"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/Body/Details/Content"]
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "Compute diagnostics"
+
+
+[node name="Architecture" type="Label" parent="Panel/Margin/Content/Scroll/Body/Details/Content"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Model: 2 → 16 → 1 • 65 parameters per model"
+autowrap_mode = 3
+
+[node name="Diagnostics" type="Label" parent="Panel/Margin/Content/Scroll/Body/Details/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "GPU metrics appear during real training."
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Safety" type="Label" parent="Panel/Margin/Content/Footer"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Session: up to 20 seconds. Stops when the lab loses focus or closes."
+autowrap_mode = 3
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Close" type="Button" parent="Panel/Margin/Content/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+text = "Close lab"
+size_flags_vertical = 4

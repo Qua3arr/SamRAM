@@ -472,3 +472,38 @@ Rest: %d ms | Batch wall time: %.1f%%,Rest: %d ms | Batch wall time: %.1f%%,Па
 Training kernel: %s,Training kernel: %s,Вычислительное ядро: %s
 Shared-memory training,Shared-memory training,Обучение в разделяемой памяти
 Compatibility training,Compatibility training,Совместимый режим обучения
+Enable real GPU training,Enable real GPU training,Включить реальное обучение на GPU
+Choose real or virtual training for this session. Open RAMind research lab from Sam’s menu to start. Real RAM and GPU training cannot run together.,Choose real or virtual training for this session. Open RAMind research lab from Sam’s menu to start. Real RAM and GPU training cannot run together.,Выберите режим обучения на текущий сеанс. Запускайте его в лаборатории RAMind из меню Сэма. Реальная ОЗУ и обучение на GPU не работают одновременно.
+RAMind Lab,RAMind Lab,Лаборатория RAMind
+Neural research • XOR classifier,Neural research • XOR classifier,Исследования ИИ • классификатор XOR
+Real GPU training,Real GPU training,Реальное обучение на GPU
+Virtual training,Virtual training,Виртуальное обучение
+Change training mode in Settings → Memory.,Change training mode in Settings → Memory.,Режим обучения меняется в настройках → Память.
+Ready for training,Ready for training,Готово к обучению
+Start training,Start training,Начать обучение
+Stop training,Stop training,Остановить обучение
+Session: up to 20 seconds. Stops when the lab loses focus or closes.,Session: up to 20 seconds. Stops when the lab loses focus or closes.,Сеанс: до 20 секунд. Остановка при потере фокуса или закрытии лаборатории.
+"Training is unavailable while real RAM, Pause or Hide is active.","Training is unavailable while real RAM, Pause or Hide is active.","Обучение недоступно при реальной ОЗУ, паузе или скрытии Сэма."
+Waiting for GPU to stop...,Waiting for GPU to stop...,Ожидание остановки GPU...
+Virtual training in progress...,Virtual training in progress...,Виртуальное обучение...
+Virtual training complete.,Virtual training complete.,Виртуальное обучение завершено.
+Virtual training stopped.,Virtual training stopped.,Виртуальное обучение остановлено.
+Virtual mode: no real model is trained.,Virtual mode: no real model is trained.,Виртуальный режим: реальная модель не обучается.
+Epoch,Epoch,Эпоха
+Loss,Loss,Ошибка
+Training accuracy,Training accuracy,Точность обучения
+Parallel models,Parallel models,Параллельные модели
+Live training metrics,Live training metrics,Показатели обучения
+Compute diagnostics,Compute diagnostics,Диагностика вычислений
+Elapsed session time,Elapsed session time,Время сеанса
+GPU metrics appear during real training.,GPU metrics appear during real training.,Показатели GPU появятся при реальном обучении.
+"Intensity controls training pace, not measured GPU load.","Intensity controls training pace, not measured GPU load.","Интенсивность задаёт темп обучения, а не процент загрузки GPU."
+Model: 2 → 16 → 1 • 65 parameters per model,Model: 2 → 16 → 1 • 65 parameters per model,Модель: 2 → 16 → 1 • 65 параметров на модель
+Close lab,Close lab,Закрыть лабораторию
+Training progress,Training progress,Ход обучения
+Real training mode,Real training mode,Режим реального обучения
+Normal mode,Normal mode,Нормальный режим
+Stress mode,Stress mode,Нагрузочный режим
+Balanced GPU load with safer pacing.,Balanced GPU load with safer pacing.,Сбалансированная нагрузка GPU с более осторожным темпом.
+Aggressive foreground benchmark mode. Uses larger batches, higher caps and shorter rests to maximize GPU load.,Aggressive foreground benchmark mode. Uses larger batches, higher caps and shorter rests to maximize GPU load.,Агрессивный режим бенчмарка на переднем плане. Использует более крупные пакеты, повышенные лимиты и более короткие паузы для максимальной загрузки GPU.
+Training profile: %s,Training profile: %s,Профиль обучения: %s

@@ -9,12 +9,6 @@
 [ext_resource type="Theme" uid="uid://bwviokdupme7" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Sam/size_preview.png" id="size_preview"]
 
-[ext_resource type="Shader" path="res://Assets/Shaders/training_preview.gdshader" id="training_shader"]
-
-[sub_resource type="ShaderMaterial" id="TrainingMaterial"]
-resource_local_to_scene = true
-shader = ExtResource("training_shader")
-
 [node name="SettingsWindow" type="Window" unique_id=999051936]
 oversampling_override = 1.0
 title = "SamRAM Settings"
@@ -549,74 +543,35 @@ text = "RAMind research lab"
 [node name="TrainingNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-text = "Optional real training of a small synthetic XOR classifier on GPU. RAMind is a fictional name, not a language model. Intensity changes the pace, not GPU utilization. Stops after 20 seconds or when this view is left."
+text = "Choose real or virtual training for this session. Open RAMind research lab from Sam’s menu to start. Real RAM and GPU training cannot run together."
 autowrap_mode = 3
 
 [node name="RealGpuCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Train real model on GPU (one test)"
+text = "Enable real GPU training"
 
-[node name="TrainingIntensityRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+[node name="RealGpuModeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
 layout_mode = 2
+text = "Real training mode"
 
-[node name="TrainingIntensityLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingIntensityRow"]
-layout_mode = 2
-text = "Training intensity"
-
-[node name="TrainingIntensity" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingIntensityRow"]
+[node name="RealGpuModeOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 34)
 layout_mode = 2
-size_flags_horizontal = 3
-max_value = 100.0
-step = 5.0
-value = 50.0
-
-[node name="TrainingIntensityValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingIntensityRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 0)
-layout_mode = 2
-text = "50%"
-horizontal_alignment = 2
-
-[node name="TrainingButtons" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
-layout_mode = 2
-
-[node name="TrainingStart" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Start training demo"
-
-[node name="TrainingStop" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
-size_flags_horizontal = 3
 disabled = true
-text = "Stop training demo"
+selected = 0
+item_count = 2
+popup/item_0/text = "Normal mode"
+popup/item_0/id = 0
+popup/item_1/text = "Stress mode"
+popup/item_1/id = 1
 
-[node name="TrainingVisual" type="ColorRect" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(320, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-material = SubResource("TrainingMaterial")
-
-[node name="TrainingProgress" type="ProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-tooltip_text = "Session time progress"
-
-[node name="TrainingStatus" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+[node name="RealGpuModeNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-text = "Training demo inactive."
+text = "Balanced GPU load with safer pacing."
 autowrap_mode = 3
 
 [node name="Desktop" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1800463491]
@@ -1167,10 +1122,5 @@ icon = ExtResource("ui_check")
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityEventsRow/ActivityEvents" to="." method="_on_activity_value_changed" binds= ["events"]]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityDesktopRow/ActivityDesktop" to="." method="_on_activity_value_changed" binds= ["desktop"]]
 
-[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingIntensityRow/TrainingIntensity" to="." method="_on_training_intensity_changed"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingButtons/TrainingStart" to="." method="_on_training_start_pressed"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/TrainingButtons/TrainingStop" to="." method="stop_training"]
-[connection signal="tab_changed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs" to="." method="_on_training_tab_changed"]
-[connection signal="focus_exited" from="." to="." method="_on_training_focus_exited"]
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content/RealStop" to="." method="_on_real_stop_pressed"]

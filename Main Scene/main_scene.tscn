@@ -33,6 +33,9 @@
 
 [ext_resource type="PackedScene" path="res://UI/about_window.tscn" id="11_about"]
 
+[ext_resource type="PackedScene" path="res://UI/ramind_window.tscn" id="12_ramind"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/ramind.svg" id="ui_ramind"]
+
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
 
@@ -41,7 +44,7 @@ position = Vector2(128, 128)
 
 [node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
 force_native = true
-item_count = 18
+item_count = 19
 item_0/text = "SamRAM"
 item_0/id = 100
 item_0/separator = true
@@ -78,24 +81,27 @@ item_10/separator = true
 item_11/text = "Settings"
 item_11/id = 6
 item_11/icon = ExtResource("ui_settings")
-item_12/text = "Statistics"
-item_12/id = 7
-item_12/icon = ExtResource("ui_stats")
-item_13/text = "Achievements"
-item_13/id = 10
-item_13/icon = ExtResource("ui_trophy")
-item_14/id = 105
-item_14/separator = true
-item_15/text = "Hide Sam"
-item_15/id = 11
-item_15/icon = ExtResource("ui_hide")
-item_15/disabled = true
-item_16/text = "About"
-item_16/id = 12
-item_16/icon = ExtResource("ui_info")
-item_17/text = "Close SamRAM"
-item_17/id = 8
-item_17/icon = ExtResource("ui_exit")
+item_12/text = "RAMind research lab"
+item_12/id = 13
+item_12/icon = ExtResource("ui_ramind")
+item_13/text = "Statistics"
+item_13/id = 7
+item_13/icon = ExtResource("ui_stats")
+item_14/text = "Achievements"
+item_14/id = 10
+item_14/icon = ExtResource("ui_trophy")
+item_15/id = 105
+item_15/separator = true
+item_16/text = "Hide Sam"
+item_16/id = 11
+item_16/icon = ExtResource("ui_hide")
+item_16/disabled = true
+item_17/text = "About"
+item_17/id = 12
+item_17/icon = ExtResource("ui_info")
+item_18/text = "Close SamRAM"
+item_18/id = 8
+item_18/icon = ExtResource("ui_exit")
 script = ExtResource("3_rpaqd")
 theme = ExtResource("ui_theme")
 prefer_native_menu = false
@@ -107,6 +113,8 @@ prefer_native_menu = false
 [node name="AchievementsWindow" parent="." instance=ExtResource("8_achievements")]
 
 [node name="AboutWindow" parent="." instance=ExtResource("11_about")]
+
+[node name="RAMindWindow" parent="." instance=ExtResource("12_ramind")]
 
 [node name="AchievementToast" parent="." instance=ExtResource("9_toast")]
 
@@ -136,3 +144,6 @@ script = ExtResource("window_controller")
 
 [connection signal="visibility_changed" from="AboutWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="back_requested" from="AboutWindow" to="." method="_on_utility_back_requested"]
+
+[connection signal="visibility_changed" from="RAMindWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="back_requested" from="RAMindWindow" to="." method="_on_utility_back_requested"]
