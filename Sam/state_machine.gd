@@ -21,7 +21,10 @@ enum State {
 	WALK_TO_FOLDER,
 	OPEN_FOLDER,
 	INFRA_WALK,
-	BUILD_SERVER
+	BUILD_SERVER,
+	WINDOW_FIND,
+	WINDOW_WALK,
+	WINDOW_SIT
 }
 
 var current_state: State = State.IDLE
@@ -76,12 +79,12 @@ func choose_action() -> void:
 	if randf() < 0.6 and DatacenterManager.begin_project():
 		set_state(State.INFRA_WALK)
 		return
-	if not RamManager.can_steal() and DesktopManager.can_write_note():
-		set_state(State.WRITE_NOTE)
-		return
-
 	if EventManager.try_start_event():
 		set_state(State.RANDOM_EVENT)
+		return
+
+	if not RamManager.can_steal() and DesktopManager.can_write_note():
+		set_state(State.WRITE_NOTE)
 		return
 
 	var chance: float = randf()

@@ -89,6 +89,15 @@ func _on_state_machine_state_changed(new_state: int) -> void:
 			play_animation("Walk")
 			walk_requested.emit()
 
+		SamStateMachine.State.WINDOW_FIND:
+			play_animation("FindFolder")
+
+		SamStateMachine.State.WINDOW_WALK:
+			play_animation("Walk")
+
+		SamStateMachine.State.WINDOW_SIT:
+			play_animation("WindowSit")
+
 		SamStateMachine.State.SLEEP:
 			play_animation("Sleep")
 		

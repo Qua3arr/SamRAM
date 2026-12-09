@@ -16,7 +16,17 @@ const DEFINITIONS: Array[Dictionary] = [
 	{"id": "confiscation", "title": "Give It Back!", "description": "Confiscate RAM 10 times.", "key": "confiscations", "target": 10, "unit": ""},
 	{"id": "walk", "title": "World Traveler", "description": "Walk 100,000 pixels autonomously.", "key": "distance_px", "target": 100000, "unit": "px"},
 	{"id": "events", "title": "Drama Queen", "description": "Complete 25 random events.", "key": "events", "target": 25, "unit": ""},
-	{"id": "runtime", "title": "Always Online", "description": "Run SamRAM for 1 hour in total.", "key": "runtime_seconds", "target": 3600, "unit": "s"}
+	{"id": "runtime", "title": "Always Online", "description": "Run SamRAM for 1 hour in total.", "key": "runtime_seconds", "target": 3600, "unit": "s"},
+	{"id": "first_server", "title": "Hello, Compute!", "description": "Build your first virtual server.", "key": "servers_built", "target": 1, "unit": ""},
+	{"id": "full_rack", "title": "Rack City", "description": "Build four virtual servers.", "key": "server_count", "target": 4, "unit": ""},
+	{"id": "first_upgrade", "title": "More Power", "description": "Upgrade a virtual server.", "key": "server_upgrades", "target": 1, "unit": ""},
+	{"id": "tier_three", "title": "Maximum Compute", "description": "Bring a server to Tier 3.", "key": "max_server_level", "target": 3, "unit": ""},
+	{"id": "datacenter_max", "title": "Hyperscaler", "description": "Reach total compute level 12.", "key": "compute_level", "target": 12, "unit": ""},
+	{"id": "agi_25", "title": "Research Intern", "description": "Reach 25% fictional AGI progress.", "key": "agi_progress", "target": 25, "unit": "%"},
+	{"id": "agi_50", "title": "Halfway There", "description": "Reach 50% fictional AGI progress.", "key": "agi_progress", "target": 50, "unit": "%"},
+	{"id": "agi_100", "title": "AGI Achieved?", "description": "Reach 100% fictional AGI progress.", "key": "agi_progress", "target": 100, "unit": "%"},
+	{"id": "window_first", "title": "Window Seat", "description": "Sit on an active window for the first time.", "key": "window_visits", "target": 1, "unit": ""},
+	{"id": "model_release", "title": "Ship It", "description": "Complete five virtual model releases.", "key": "model_releases", "target": 5, "unit": ""}
 ]
 var _elapsed: float = 0.0
 
@@ -56,6 +66,16 @@ func _check_unlocks(notify: bool) -> void:
 
 
 func get_progress(definition: Dictionary) -> float:
+	match str(definition["key"]):
+		"server_count":
+			return float(DatacenterManager.count())
+		"compute_level":
+			return float(DatacenterManager.total_level())
+		"max_server_level":
+			var best: int = 0
+			for record in StatisticsManager.server_records:
+				best = maxi(best, int(record["level"]))
+			return float(best)
 	return maxf(0.0, float(StatisticsManager.values.get(definition["key"], 0)))
 
 

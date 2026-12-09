@@ -24,6 +24,7 @@ var _startup_initial: int = -1
 @onready var real_limit_option: OptionButton = %RealLimitOption
 @onready var desktop_notes_check: CheckButton = %DesktopNotesCheck
 @onready var desktop_open_check: CheckButton = %DesktopOpenCheck
+@onready var window_interactions_check: CheckButton = %WindowInteractionsCheck
 @onready var random_events_check: CheckButton = %RandomEventsCheck
 @onready var cursor_check: CheckButton = %CursorCheck
 @onready var cursor_grab_check: CheckButton = %CursorGrabCheck
@@ -66,6 +67,8 @@ func update_fields(data: Dictionary) -> void:
 	desktop_notes_check.set_pressed_no_signal(bool(data["desktop_notes_enabled"]))
 	desktop_open_check.set_pressed_no_signal(bool(data["desktop_notes_open"]))
 	_on_desktop_notes_toggled(desktop_notes_check.button_pressed)
+	window_interactions_check.disabled = OS.get_name() != "Windows" or Engine.is_embedded_in_editor()
+	window_interactions_check.set_pressed_no_signal(bool(data["window_interactions_enabled"]))
 	random_events_check.set_pressed_no_signal(bool(data["random_events_enabled"]))
 	cursor_check.set_pressed_no_signal(bool(data["cursor_interactions_enabled"]))
 	_on_cursor_toggled(cursor_check.button_pressed)
@@ -101,6 +104,7 @@ func apply() -> void:
 		"desktop_notes_enabled": desktop_notes_check.button_pressed,
 		"desktop_notes_open": desktop_notes_check.button_pressed and desktop_open_check.button_pressed,
 		"random_events_enabled": random_events_check.button_pressed,
+		"window_interactions_enabled": window_interactions_check.button_pressed,
 		"cursor_interactions_enabled": cursor_check.button_pressed,
 		"desktop_folder_name": folder_name
 	}

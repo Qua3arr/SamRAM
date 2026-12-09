@@ -1,7 +1,7 @@
 extends Control
 
 # Preview uses only the visual rig, never the pet's desktop actions.
-const NAMES: Array[String] = ["Idle", "Walk", "Sleep", "Dragged", "Thrown", "Landed", "EatRAM", "Angry", "WriteNote", "RandomEvent", "ChaseCursor", "RunAway", "GrabCursor", "FindFolder", "WalkToFolder", "OpenFolder"]
+const NAMES: Array[String] = ["Idle", "Walk", "Sleep", "Dragged", "Thrown", "Landed", "EatRAM", "Angry", "WriteNote", "RandomEvent", "ChaseCursor", "RunAway", "GrabCursor", "FindFolder", "WalkToFolder", "OpenFolder", "WindowSit"]
 @onready var rig = $VisualRig
 @onready var options: OptionButton = %AnimationOptions
 @onready var repeat_check: CheckButton = %RepeatCheck

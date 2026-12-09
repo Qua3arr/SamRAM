@@ -398,6 +398,25 @@ theme_type_variation = &"MutedLabel"
 text = "Windows only. Sam may walk to this folder's desktop icon and open it once per session. No files are modified. A folder must be a direct child of your desktop."
 autowrap_mode = 3
 
+[node name="WindowSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content"]
+layout_mode = 2
+
+[node name="WindowTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Window interaction"
+
+[node name="WindowInteractionsCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Walk and sit on active windows"
+
+[node name="WindowNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Windows only. Reads the foreground window bounds, never its contents. Requires movement and Always on top. Skips maximized windows and stops if you switch windows."
+autowrap_mode = 3
+
 [node name="Cursor" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1162743083]
 visible = false
 layout_mode = 2

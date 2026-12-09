@@ -53,6 +53,7 @@ var _rotated_input: bool = false
 @onready var achievement_toast: SamAchievementToast = $AchievementToast
 @onready var cursor_controller: SamCursorController = $CursorController
 @onready var desktop_controller: SamDesktopController = $DesktopController
+@onready var window_controller = $WindowController
 @onready var tray_controller: SamTrayController = $TrayController
 
 func _ready() -> void:
@@ -123,6 +124,13 @@ func _process(delta: float) -> void:
 func _update_behavior(delta: float) -> void:
 	var blocked: bool = _behavior_blocked()
 	var allowed: bool = not blocked and not is_dragging and not is_throwing and not _sleep_support_active
+	if window_controller.update(delta, allowed):
+		desktop_controller.update(delta, false)
+		cursor_controller.update(delta, false)
+		is_moving = false
+		current_position = Vector2(get_window().position)
+		target = current_position
+		return
 	if desktop_controller.update(delta, allowed):
 		cursor_controller.update(delta, false)
 		is_moving = false
@@ -277,6 +285,7 @@ func start_drag() -> void:
 	if is_dragging:
 		return
 	_sleep_support_active = false
+	window_controller.cancel()
 	desktop_controller.cancel()
 	cursor_controller.cancel()
 	is_dragging = true
@@ -373,6 +382,21 @@ func update_throw(delta: float) -> void:
 		if absf(velocity.x) < 20.0 and velocity.y == 0.0:
 			finish_throw()
 
+# Autonomous dismount uses the existing throw integration, but is not a user throw.
+func start_window_drop() -> void:
+	if not bool(SettingsManager.values["throw_enabled"]):
+		sam.state_machine.set_state(SamStateMachine.State.IDLE)
+		return
+	_sleep_support_active = false
+	is_moving = false
+	is_dragging = false
+	is_throwing = true
+	current_position = Vector2(get_window().position)
+	flight_screen = DisplayServer.screen_get_usable_rect(get_window().current_screen)
+	velocity = Vector2(70.0 * sam.rig.facing, -95.0)
+	sam.start_throw()
+	sam.set_flight_velocity(velocity)
+
 func finish_throw() -> void:
 	is_throwing = false
 	is_moving = false
@@ -458,6 +482,7 @@ func _on_context_menu_action_requested(action: int) -> void:
 func _on_context_menu_visibility_changed() -> void:
 	action_timer.paused = _behavior_blocked()
 	if context_menu.visible:
+		window_controller.cancel()
 		desktop_controller.cancel()
 		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()
@@ -467,6 +492,7 @@ func stop_movement() -> void:
 	if sam.state_machine.current_state in [SamStateMachine.State.INFRA_WALK, SamStateMachine.State.BUILD_SERVER]:
 		sam.state_machine.set_state(SamStateMachine.State.IDLE)
 	sam.cancel_grab()
+	window_controller.cancel()
 	desktop_controller.cancel()
 	cursor_controller.cancel()
 	is_moving = false
@@ -484,6 +510,7 @@ func _on_settings_window_visibility_changed() -> void:
 	action_timer.paused = _behavior_blocked()
 
 	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible:
+		window_controller.cancel()
 		desktop_controller.cancel()
 		cursor_controller.cancel()
 		sam.speech_bubble._on_speech_timer_timeout()

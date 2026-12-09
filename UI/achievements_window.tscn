@@ -647,6 +647,446 @@ custom_minimum_size = Vector2(0, 9)
 max_value = 3600.0
 show_percentage = false
 
+[node name="first_server" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Hello, Compute!"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 1"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Build your first virtual server."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_server/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 1.0
+show_percentage = false
+
+[node name="full_rack" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Rack City"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 4"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Build four virtual servers."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/full_rack/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 4.0
+show_percentage = false
+
+[node name="first_upgrade" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "More Power"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 1"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Upgrade a virtual server."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/first_upgrade/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 1.0
+show_percentage = false
+
+[node name="tier_three" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Maximum Compute"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 3"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Bring a server to Tier 3."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/tier_three/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 3.0
+show_percentage = false
+
+[node name="datacenter_max" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Hyperscaler"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 12"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Reach total compute level 12."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/datacenter_max/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 12.0
+show_percentage = false
+
+[node name="agi_25" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Research Intern"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 25%"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Reach 25% fictional AGI progress."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_25/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 25.0
+show_percentage = false
+
+[node name="agi_50" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Halfway There"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 50%"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Reach 50% fictional AGI progress."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_50/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 50.0
+show_percentage = false
+
+[node name="agi_100" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "AGI Achieved?"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 100%"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Reach 100% fictional AGI progress."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/agi_100/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 100.0
+show_percentage = false
+
+[node name="window_first" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Window Seat"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 1"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Sit on an active window for the first time."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/window_first/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 1.0
+show_percentage = false
+
+[node name="model_release" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release/Body"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release/Body/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("ui_trophy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+text = "Ship It"
+
+[node name="Status" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release/Body/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 5"
+
+[node name="Description" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release/Body"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Complete five virtual model releases."
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content/Scroll/ScrollPadding/Rows/model_release/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 9)
+max_value = 5.0
+show_percentage = false
+
 [node name="Notifications" type="CheckButton" parent="Panel/Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2

@@ -1,7 +1,7 @@
 extends Node
 
 # Events are gameplay-only and never increase real memory allocations.
-enum Event { NONE, FUNDING, GPU_SHORTAGE, AGI_NEARLY_READY, MODEL_RELEASE, SERVER_FAILURE, BREAKTHROUGH, REGULATION, HYPE_WAVE }
+enum Event { NONE, FUNDING, GPU_SHORTAGE, AGI_NEARLY_READY, MODEL_RELEASE, SERVER_FAILURE, BREAKTHROUGH, REGULATION, HYPE_WAVE, COOLING_UPGRADE, POWER_OUTAGE, BENCHMARK_RECORD, AGI_COMPLETE }
 
 const FIRST_DELAY_MIN: int = 12
 const FIRST_DELAY_MAX: int = 20
@@ -38,7 +38,9 @@ func try_start_event() -> bool:
 	if Time.get_ticks_msec() < _next_event_ms:
 		return false
 
-	if int(StatisticsManager.values["agi_milestone_announced"]) == 0 and AgiManager.progress() >= 95.0:
+	if int(StatisticsManager.values["agi_complete_announced"]) == 0 and AgiManager.progress() >= 100.0:
+		current_event = Event.AGI_COMPLETE
+	elif int(StatisticsManager.values["agi_milestone_announced"]) == 0 and AgiManager.progress() >= 95.0 and AgiManager.progress() < 100.0:
 		current_event = Event.AGI_NEARLY_READY
 	else:
 		var candidates: Array[Event] = [Event.GPU_SHORTAGE]
@@ -49,6 +51,10 @@ func try_start_event() -> bool:
 		if DatacenterManager.count() > 0 and StatisticsManager.auto_infrastructure and AgiManager.progress() < 100.0:
 			candidates.append(Event.MODEL_RELEASE)
 			candidates.append(Event.SERVER_FAILURE)
+			candidates.append(Event.COOLING_UPGRADE)
+			candidates.append(Event.POWER_OUTAGE)
+			if DatacenterManager.total_level() >= 3:
+				candidates.append(Event.BENCHMARK_RECORD)
 			if AgiManager.progress() >= 5.0:
 				candidates.append(Event.BREAKTHROUGH)
 		if candidates.size() > 1:
@@ -77,6 +83,14 @@ func get_message() -> String:
 			return "The paperwork is slowing down AGI."
 		Event.HYPE_WAVE:
 			return "Everyone wants AI! We need more compute."
+		Event.COOLING_UPGRADE:
+			return "We found a better fan. Research can resume!"
+		Event.POWER_OUTAGE:
+			return "Someone unplugged the virtual datacenter."
+		Event.BENCHMARK_RECORD:
+			return "A new benchmark record! Definitely not cherry-picked."
+		Event.AGI_COMPLETE:
+			return "AGI achieved! Now we need AGI 2."
 	return ""
 
 
@@ -96,14 +110,26 @@ func complete_event() -> void:
 			AgiManager.delay_research(15.0)
 		Event.MODEL_RELEASE:
 			AgiManager.bonus(0.5)
+			StatisticsManager.increment("model_releases")
 		Event.SERVER_FAILURE:
 			AgiManager.delay_research(25.0)
+			StatisticsManager.increment("server_incidents")
 		Event.BREAKTHROUGH:
 			AgiManager.bonus(1.5)
 		Event.REGULATION:
 			AgiManager.delay_research(12.0)
 		Event.HYPE_WAVE:
 			bonus_thefts_left = maxi(bonus_thefts_left, 3)
+
+		Event.COOLING_UPGRADE:
+			AgiManager.recover_research()
+		Event.POWER_OUTAGE:
+			AgiManager.delay_research(18.0)
+			StatisticsManager.increment("server_incidents")
+		Event.BENCHMARK_RECORD:
+			AgiManager.bonus(0.75)
+		Event.AGI_COMPLETE:
+			StatisticsManager.values["agi_complete_announced"] = 1
 
 	completed_events += 1
 	StatisticsManager.increment("events")

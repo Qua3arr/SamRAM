@@ -16,6 +16,7 @@ const DEFAULTS = {
 	"desktop_notes_enabled": false,
 	"desktop_notes_open": false,
 	"random_events_enabled": true,
+	"window_interactions_enabled": false,
 	"cursor_interactions_enabled": true,
 	"desktop_folder_name": ""
 }
@@ -71,6 +72,7 @@ func save_settings(new_values: Dictionary) -> Error:
 
 
 func validate_settings(data: Dictionary) -> void:
+	data["window_interactions_enabled"] = bool(data["window_interactions_enabled"])
 	data["hide_taskbar_icon"] = bool(data["hide_taskbar_icon"])
 	data["movement_speed"] = clampf(float(data["movement_speed"]), 40.0, 300.0)
 	data["character_size_percent"] = clampi(roundi(float(data["character_size_percent"]) / 5.0) * 5, 50, 200)

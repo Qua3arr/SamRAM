@@ -48,6 +48,9 @@ func _add_progress(amount: float) -> void:
 func delay_research(seconds: float) -> void:
 	_penalty_seconds = maxf(_penalty_seconds, seconds)
 
+func recover_research() -> void:
+	_penalty_seconds = 0.0
+
 func status() -> String:
 	if RamManager.real_mode:
 		return "Unavailable in real RAM demo"
