@@ -51,7 +51,8 @@ The direct download button will work once a public, non-prerelease release conta
 - Build and upgrade virtual servers as part of the game's progression.
 - Follow a fictional AGI research goal, unlock achievements and view statistics.
 - Celebrate the AGI milestone with a special animation, sound, new dialogue and a gold server theme; keep playing afterward.
-- Enable an optional RAM indicator next to Sam to see how much memory he has collected.
+- Enable an optional RAM indicator next to Sam to see his current available virtual memory or real RAM allocation.
+- Allow optional desktop notes: Sam may write up to three different notes per session when he reaches his memory limit, at least two minutes apart. Existing files are not intentionally overwritten; automatic opening is optional.
 
 ### RAMind and optional real resource modes
 
@@ -82,7 +83,7 @@ The direct download button will work once a public, non-prerelease release conta
 | Show, hide or close Sam | Use the system tray menu |
 | Reopen the tutorial | Select the quick guide in the menu |
 
-Start with the default virtual mode. Collect memory, upgrade servers and explore the laboratory at your own pace. Virtual RAM is a game resource, not a reading of the computer's actual physical memory usage.
+Start with the default virtual mode. Collect memory, upgrade servers and explore the laboratory at your own pace. Virtual RAM is a game resource, not a reading of the computer's actual physical memory usage. Server construction, upgrades and AGI research spend this resource, so the available balance can decrease even when Sam keeps collecting it. Lifetime collection totals are separate. To pause automatic spending, turn off **Automatic construction and research** in Statistics.
 
 ## RAMind laboratory
 
@@ -171,6 +172,6 @@ See the [Godot Windows export documentation](https://docs.godotengine.org/en/sta
 - [Releases](https://github.com/Qua3arr/SamRAM/releases) — Windows downloads and release notes.
 - [Issues](https://github.com/Qua3arr/SamRAM/issues) — bug reports and feature requests. Include your Windows version, GPU, application version and steps to reproduce when reporting a bug.
 
-The project metadata identifies MIT as the intended code license. See the repository's license file when supplied; third-party assets and engine dependencies may have separate terms. The asset credits describe outstanding provenance and distribution-rights checks. The parody disclaimer does not establish permission to distribute third-party artwork or likenesses.
+The project metadata identifies MIT as the intended code license. See the repository's license file when supplied; third-party assets and engine dependencies may have separate terms. Check the provenance and distribution rights of graphics and other third-party resources before redistribution. The parody disclaimer does not establish permission to distribute third-party artwork or likenesses.
 
 Built with [Godot Engine](https://godotengine.org/). SamRAM is an independent entertainment project and does not provide or represent OpenAI services.

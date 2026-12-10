@@ -87,12 +87,11 @@ Confiscate RAM 10 times.,Confiscate RAM 10 times.,Забрать ОЗУ 10 ра�
 Could not export progress. Check the destination and permissions.,Could not export progress. Check the destination and permissions.,Не удалось экспортировать прогресс. Проверьте папку назначения и права доступа.
 Could not save replacement progress. Current progress has not changed.,Could not save replacement progress. Current progress has not changed.,Не удалось сохранить новый прогресс. Текущий прогресс не изменён.
 Create your first desktop note.,Create your first desktop note.,Создать первую записку на рабочем столе.
-Current virtual RAM,Current virtual RAM,Текущая виртуальная ОЗУ
+Available virtual RAM,Available virtual RAM,Доступная виртуальная ОЗУ
 Cursor,Cursor,Курсор
 Cursor pranks,Cursor pranks,Проделки с курсором
 Customize Sam’s behavior and desktop permissions.,Customize Sam’s behavior and desktop permissions.,Настройте поведение Сэма и разрешения рабочего стола.
 Dear Human,Dear Human,Дорогой человек
-"Dear computer owner,I have reached my RAM limit.This is a serious obstacle to AGI.Please consider buying more memory.Your browser can wait.Sam","Dear computer owner,I have reached my RAM limit.This is a serious obstacle to AGI.Please consider buying more memory.Your browser can wait.Sam","Дорогой владелец компьютера,Я достиг лимита оперативной памяти.Это серьёзное препятствие на пути к AGI.Пожалуйста, купи ещё оперативки.Твой браузер может подождать.Сэм"
 Delicious!,Delicious!,Вкуснятина!
 Desktop,Desktop,Рабочий стол
 Desktop activity,Desktop activity,Активность на рабочем столе
@@ -353,7 +352,7 @@ We found a better fan. Research can resume!,We found a better fan. Research can 
 We need more RAM!,We need more RAM!,Нам нужно больше оперативки!
 We raised more money. Time to eat RAM!,We raised more money. Time to eat RAM!,Мы привлекли инвестиции. Пора есть оперативку!
 What's in that folder?,What's in that folder?,Что в этой папке?
-"When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional.","When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional.",При достижении лимита ОЗУ Сэм может оставить одну текстовую записку на рабочем столе за сеанс. Существующие записки не заменяются. Автоматическое открытие необязательно.
+"When Sam reaches his RAM limit, he may leave up to three notes per session, at least two minutes apart. Existing notes are not replaced. Automatic opening is optional.","When Sam reaches his RAM limit, he may leave up to three notes per session, at least two minutes apart. Existing notes are not replaced. Automatic opening is optional.",При достижении лимита ОЗУ Сэм может оставить до трёх записок за сеанс с интервалом не менее двух минут. Существующие записки не заменяются. Автоматическое открытие необязательно.
 "When off, autonomous movement and throws stay on Sam's current monitor. Drag Sam manually to relocate him. When on, he may cross connected usable screen areas. Racks can still be placed on any display. Native window mode required.","When off, autonomous movement and throws stay on Sam's current monitor. Drag Sam manually to relocate him. When on, he may cross connected usable screen areas. Racks can still be placed on any display. Native window mode required.","Если выключено, движение и броски ограничены текущим монитором Сэма. Перетащите его вручную на другой экран. Если включено, он может переходить между смежными рабочими областями. Серверы можно разместить на любом экране. Требуется отдельное окно приложения."
 Where is your GPU?,Where is your GPU?,Где твоя видеокарта?
 Window Seat,Window Seat,Место у окна
@@ -512,7 +511,7 @@ Normal mode: up to 1024 MB total and 64 MB per bite. Higher values require incre
 Version %s,Version %s,Версия %s
 Show RAM indicator near Sam,Show RAM indicator near Sam,Показывать индикатор ОЗУ возле Сэма
 Real RAM: %d MB,Real RAM: %d MB,Реальная ОЗУ: %d МБ
-Virtual RAM: %d MB,Virtual RAM: %d MB,Виртуальная ОЗУ: %d МБ
+Virtual RAM: %d MB,Virtual RAM balance: %d MB,Запас вирт. ОЗУ: %d МБ
 Settings not saved.,Settings not saved.,Настройки не сохранены.
 Windows startup registration failed (error %d). Settings not saved.,Windows startup registration failed (error %d). Settings not saved.,Не удалось изменить автозагрузку Windows (ошибка %d). Настройки не сохранены.
 AGI ONLINE,AGI ONLINE,AGI ГОТОВ
@@ -527,3 +526,14 @@ My business plan is mostly RAM.,My business plan is mostly RAM.,Мой бизн�
 Your desktop is my headquarters now.,Your desktop is my headquarters now.,Твой рабочий стол теперь мой штаб.
 Another byte closer to greatness.,Another byte closer to greatness.,Ещё на байт ближе к величию.
 This is definitely research.,This is definitely research.,Это точно исследование.
+I have reached my RAM limit.,I have reached my RAM limit.,Я достиг лимита оперативной памяти.
+This is a serious obstacle to AGI.,This is a serious obstacle to AGI.,Это серьёзное препятствие на пути к AGI.
+Please consider buying more memory. Your browser can wait.,Please consider buying more memory. Your browser can wait.,"Пожалуйста, купи ещё оперативки. Твой браузер может подождать."
+I am writing again. My RAM budget is still insufficient.,I am writing again. My RAM budget is still insufficient.,Снова пишу тебе. Моего бюджета ОЗУ всё ещё недостаточно.
+One more upgrade would be a strategic investment.,One more upgrade would be a strategic investment.,Ещё одно обновление было бы стратегической инвестицией.
+Please forward this request to the finance department.,Please forward this request to the finance department.,Прошу передать эту заявку в финансовый отдел.
+Final reminder: the RAM limit is still here.,Final reminder: the RAM limit is still here.,Последнее напоминание: лимит ОЗУ никуда не делся.
+The virtual servers demand a bigger budget.,The virtual servers demand a bigger budget.,Виртуальные серверы требуют большего бюджета.
+Thank you for supporting questionable AI research.,Thank you for supporting questionable AI research.,Спасибо за поддержку сомнительных исследований ИИ.
+"Dear computer owner,","Dear computer owner,","Дорогой владелец компьютера,"
+Sam,Sam,Сэм

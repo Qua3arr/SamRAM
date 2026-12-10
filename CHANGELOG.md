@@ -8,11 +8,12 @@ Final pre-release polish for the Windows desktop pet.
 
 ### Added
 
-- Optional memory indicator beside Sam, distinguishing virtual memory from real memory allocation.
+- Optional memory indicator beside Sam, distinguishing the virtual RAM balance from real memory allocation.
+- Up to three optional desktop RAM notes per session, with unique filenames, varied localized text and a two-minute cooldown.
 - Fictional AGI finale with a celebration animation, an original synthesized chime, a notification and a gold server theme that reflects saved AGI progress.
 - New general dialogue and additional lines unlocked after the fictional AGI milestone.
 - Epoch-axis labels on the loss and accuracy charts in RAMind Lab.
-- A Windows x64 export preset, project documentation and an asset credits inventory.
+- A Windows x64 export preset and project documentation.
 
 ### Changed
 
@@ -23,6 +24,9 @@ Final pre-release polish for the Windows desktop pet.
 - Expanded the unofficial parody disclaimer in the documentation and onboarding.
 
 ### Fixed
+
+- Reduced indicator movement jitter by updating its position after pet movement, separately from text updates; added a stable anchor and edge hysteresis.
+- Clarified virtual RAM spending in the console, statistics and documentation.
 
 - Resetting settings now restores the RAMind training intensity to its default of 50%.
 - Resolved the previously identified premature settings-save behavior when applying invalid settings.

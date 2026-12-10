@@ -1,8 +1,17 @@
 extends Window
 
+const TEXT_INTERVAL_MS: int = 100
+const SCREEN_REFRESH_MS: int = 500
+const SIDE_MARGIN: int = 12
+const SIDE_HYSTERESIS: int = 28
 var _label: Label
-var _next_update_ms: int = 0
+var _next_text_ms: int = 0
+var _next_screen_ms: int = 0
 var _last_text: String = ""
+var _last_real: bool = false
+var _last_anchor: Rect2
+var _last_root_position: Vector2i
+var _left_side: bool = false
 
 func _init() -> void:
 	name = "RamIndicator"
@@ -14,7 +23,7 @@ func _init() -> void:
 	mouse_passthrough = true
 	transparent = true
 	transparent_bg = true
-	size = Vector2i(168, 32)
+	size = Vector2i(190, 30)
 	theme = preload("res://UI/Theme/samram_theme.tres")
 
 func _ready() -> void:
@@ -42,24 +51,41 @@ func update_indicator(sam: Sam, allowed: bool) -> void:
 			hide()
 		return
 	var now: int = Time.get_ticks_msec()
-	if visible and now < _next_update_ms:
-		return
-	_next_update_ms = now + 100
-	var message: String = LocaleManager.text("Real RAM: %d MB" if RamManager.real_mode else "Virtual RAM: %d MB") % RamManager.stolen_ram
-	if message != _last_text:
-		_last_text = message
-		_label.text = message
-	var root: Window = get_tree().root
-	var bounds: Rect2 = sam.get_body_bounds_in_window()
-	var area: Rect2i = ScreenManager.current_area(root, bounds)
-	var center: Vector2 = Vector2(root.position) + bounds.get_center()
-	var right: int = roundi(root.position.x + bounds.end.x + 12.0)
-	var left: int = roundi(root.position.x + bounds.position.x - size.x - 12.0)
-	var x: int = right if right + size.x <= area.end.x else left
-	var point := Vector2i(clampi(x, area.position.x, maxi(area.position.x, area.end.x - size.x)), clampi(roundi(center.y + bounds.size.y * 0.22), area.position.y, maxi(area.position.y, area.end.y - size.y)))
+	# Text is inexpensive and does not need to be rebuilt every movement frame.
+	if not visible or now >= _next_text_ms or _last_real != RamManager.real_mode:
+		_next_text_ms = now + TEXT_INTERVAL_MS
+		_last_real = RamManager.real_mode
+		var message: String = LocaleManager.text("Real RAM: %d MB" if _last_real else "Virtual RAM: %d MB") % RamManager.stolen_ram
+		if message != _last_text:
+			_last_text = message
+			_label.text = message
 	var topmost: bool = bool(SettingsManager.values["always_on_top"])
 	if always_on_top != topmost:
 		always_on_top = topmost
+	var root: Window = get_tree().root
+	# Anchor to the stable character rectangle, not animated/rotated rig bounds.
+	var bounds := Rect2(sam.position + sam.body_bounds.position * sam.scale, sam.body_bounds.size * sam.scale)
+	var root_pos: Vector2i = root.position
+	if visible and root_pos == _last_root_position and bounds == _last_anchor and now < _next_screen_ms:
+		return
+	_last_root_position = root_pos
+	_last_anchor = bounds
+	_next_screen_ms = now + SCREEN_REFRESH_MS
+	var area: Rect2i = ScreenManager.current_area(root, bounds)
+	var center: Vector2 = Vector2(root_pos) + bounds.get_center()
+	var right: int = roundi(root_pos.x + bounds.end.x + SIDE_MARGIN)
+	var left: int = roundi(root_pos.x + bounds.position.x - size.x - SIDE_MARGIN)
+	# Prefer the right side, but avoid repeatedly flipping near a screen edge.
+	if not visible:
+		_left_side = right + size.x > area.end.x and left >= area.position.x
+	elif _left_side:
+		if right + size.x + SIDE_HYSTERESIS <= area.end.x or (left < area.position.x and right + size.x <= area.end.x):
+			_left_side = false
+	elif right + size.x > area.end.x and left >= area.position.x:
+		_left_side = true
+	var x: int = left if _left_side else right
+	var point := Vector2i(clampi(x, area.position.x, maxi(area.position.x, area.end.x - size.x)), clampi(roundi(center.y + bounds.size.y * 0.22), area.position.y, maxi(area.position.y, area.end.y - size.y)))
+	# Follow the native pet position on every movement frame, without interpolation lag.
 	if position != point:
 		position = point
 	if not visible:

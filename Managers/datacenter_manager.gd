@@ -193,6 +193,7 @@ func _build_at(point: Vector2i) -> bool:
 	StatisticsManager.server_records.append({"id": id, "level": 1, "position": point})
 	StatisticsManager.increment("servers_built")
 	StatisticsManager.values["infrastructure_spent_mb"] += COSTS[0]
+	print("Virtual RAM spent: ", COSTS[0], " MB (server construction) | Balance: ", RamManager.stolen_ram, " MB")
 	StatisticsManager.save_progress()
 	_sync_racks()
 	return true
@@ -207,6 +208,7 @@ func upgrade(id: int) -> bool:
 	StatisticsManager.server_records[index]["level"] = int(StatisticsManager.server_records[index]["level"]) + 1
 	StatisticsManager.increment("server_upgrades")
 	StatisticsManager.values["infrastructure_spent_mb"] += cost
+	print("Virtual RAM spent: ", cost, " MB (server upgrade) | Balance: ", RamManager.stolen_ram, " MB")
 	StatisticsManager.save_progress()
 	_sync_racks()
 	return true

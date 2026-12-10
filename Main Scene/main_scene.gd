@@ -151,9 +151,8 @@ func _process(delta: float) -> void:
 			RamManager.configure_mode(false, RamManager.real_limit_mb)
 		ramind_window.stop_training()
 	_update_frame_budget()
-	if is_instance_valid(_ram_indicator):
-		_ram_indicator.call("update_indicator", sam, not _behavior_blocked())
 	if minimized_changed or window_minimized:
+		_update_ram_indicator(false)
 		AudioManager.set_blocked(true)
 		DatacenterManager.set_display(false, false)
 		sam.set_visual_paused(window_minimized or _behavior_blocked())
@@ -178,6 +177,7 @@ func _process(delta: float) -> void:
 	# Paused utility windows and hidden pets need no motion/audio sampling.
 	# Controllers are cancelled when entering a blocked state.
 	if blocked:
+		_update_ram_indicator(false)
 		AudioManager.tick(0.0, sam.state_machine.current_state, sam.rig.current_pose, 0.0, 0.0, 0.0, true, false)
 		return
 	var before: Vector2i = get_window().position
@@ -196,6 +196,12 @@ func _process(delta: float) -> void:
 	var anim_length: float = anim_player.current_animation_length if anim_player.is_playing() else 0.0
 	var moved: float = distance if not manual_before and not is_dragging and not is_throwing else 0.0
 	AudioManager.tick(delta, sam.state_machine.current_state, pose, anim_time, anim_length, moved, _behavior_blocked(), sam.speech_bubble.visible)
+	_update_ram_indicator(not _behavior_blocked() and not is_dragging and not is_throwing)
+
+
+func _update_ram_indicator(allowed: bool) -> void:
+	if is_instance_valid(_ram_indicator):
+		_ram_indicator.call("update_indicator", sam, allowed)
 
 
 func _update_behavior(delta: float) -> void:

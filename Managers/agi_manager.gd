@@ -37,6 +37,7 @@ func tick(delta: float) -> void:
 	if RamManager.spend_virtual_ram(cost):
 		_elapsed = 0.0
 		StatisticsManager.values["research_spent_mb"] += cost
+		print("Virtual RAM spent: ", cost, " MB (AGI research) | Balance: ", RamManager.stolen_ram, " MB")
 		_add_progress(1.0)
 
 func bonus(amount: float) -> void:

@@ -676,7 +676,7 @@ text = "Open new notes automatically"
 [node name="DesktopNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=396857150]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-text = "When Sam reaches his RAM limit, he may leave one text note on your desktop per session. Existing notes are not replaced. Automatic opening is optional."
+text = "When Sam reaches his RAM limit, he may leave up to three notes per session, at least two minutes apart. Existing notes are not replaced. Automatic opening is optional."
 autowrap_mode = 3
 
 [node name="FolderSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Desktop/ScrollPadding/Content" unique_id=742638093]
