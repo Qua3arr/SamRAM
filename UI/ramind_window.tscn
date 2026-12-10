@@ -4,11 +4,7 @@
 [ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="theme"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/ramind.svg" id="chip"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/back.svg" id="back"]
-[ext_resource type="Shader" path="res://Assets/Shaders/training_preview.gdshader" id="shader"]
-
-[sub_resource type="ShaderMaterial" id="VisualMaterial"]
-resource_local_to_scene = true
-shader = ExtResource("shader")
+[ext_resource type="Script" path="res://UI/ramind_visual.gd" id="visual_script"]
 
 [node name="RAMindWindow" type="Window"]
 title = "RAMind Lab"
@@ -108,11 +104,11 @@ theme_type_variation = &"MutedLabel"
 text = "Change training mode in Settings → Memory."
 autowrap_mode = 3
 
-[node name="TrainingVisual" type="ColorRect" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
+[node name="TrainingVisual" type="Control" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 116)
-material = SubResource("VisualMaterial")
+custom_minimum_size = Vector2(0, 204)
+script = ExtResource("visual_script")
 mouse_filter = 2
 
 [node name="TrainingStatus" type="Label" parent="Panel/Margin/Content/Scroll/Body/Training/Stack"]

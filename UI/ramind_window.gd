@@ -15,7 +15,7 @@ var _message: String = "Ready for training"
 var _last_real: bool = false
 
 @onready var intensity: HSlider = %TrainingIntensity
-@onready var visual: ColorRect = %TrainingVisual
+@onready var visual: Control = %TrainingVisual
 @onready var progress: ProgressBar = %TrainingProgress
 
 func _ready() -> void:
@@ -39,9 +39,7 @@ func open_lab() -> void:
 		_metrics.clear()
 		_message = "Ready for training"
 		progress.value = 0.0
-		var material: ShaderMaterial = visual.material as ShaderMaterial
-		material.set_shader_parameter("progress", 0.0)
-		material.set_shader_parameter("phase", 0.0)
+		visual.call("set_training_state", false, 0.0, 0.0, intensity.value / 100.0)
 	_refresh_locale()
 	popup_centered()
 	set_process(true)
@@ -122,10 +120,7 @@ func _start_training() -> void:
 	_started_ms = Time.get_ticks_msec()
 	_last_refresh_ms = -1
 	_message = "RAMind training on GPU..." if _last_real else "Virtual training in progress..."
-	var material: ShaderMaterial = visual.material as ShaderMaterial
-	material.set_shader_parameter("intensity", intensity.value / 100.0)
-	material.set_shader_parameter("progress", 0.0)
-	material.set_shader_parameter("phase", 0.0)
+	visual.call("set_training_state", true, 0.0, 0.0, intensity.value / 100.0)
 	_refresh_display()
 	_refresh_controls()
 	set_process(true)
@@ -140,6 +135,7 @@ func stop_training() -> void:
 	else:
 		_message = "Virtual training stopped."
 	_started_ms = -1
+	visual.call("set_training_state", false, 0.0, progress.value / 100.0, intensity.value / 100.0)
 	_refresh_display()
 	_refresh_controls()
 	set_process(visible or _gpu_running)
@@ -158,6 +154,7 @@ func _process(_delta: float) -> void:
 		_message = str(_metrics.get("message", "GPU test could not start."))
 		if bool(_metrics.get("ok", false)):
 			progress.value = 100.0
+		visual.call("set_training_state", false, 0.0, progress.value / 100.0, intensity.value / 100.0)
 		_refresh_display()
 		_refresh_controls()
 		set_process(visible)
@@ -173,9 +170,7 @@ func _process(_delta: float) -> void:
 	var elapsed: float = float(now - _started_ms) / 1000.0
 	var ratio: float = clampf(elapsed / TRAINING_SECONDS, 0.0, 1.0)
 	progress.value = ratio * 100.0
-	var material: ShaderMaterial = visual.material as ShaderMaterial
-	material.set_shader_parameter("phase", elapsed)
-	material.set_shader_parameter("progress", ratio)
+	visual.call("set_training_state", true, elapsed, ratio, intensity.value / 100.0)
 	if _gpu_running and now - _last_refresh_ms >= 200:
 		_metrics = _gpu.metrics()
 		_last_refresh_ms = now
@@ -183,6 +178,7 @@ func _process(_delta: float) -> void:
 	if elapsed >= TRAINING_SECONDS and not _gpu_running:
 		_started_ms = -1
 		_message = "Virtual training complete."
+		visual.call("set_training_state", false, 0.0, 1.0, intensity.value / 100.0)
 		_refresh_display()
 		_refresh_controls()
 

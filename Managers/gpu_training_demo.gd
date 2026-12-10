@@ -12,8 +12,9 @@ const METRIC_OFFSET: int = SAMPLE_COUNT * STRIDE * 4
 const MODEL_SCRATCH_BYTES: int = METRIC_OFFSET + 8
 const MAX_MODELS: int = 1024 # Compatibility kernel limit.
 const MAX_FUSED_MODELS: int = 4096 # Bounded benchmark for the optimized kernel.
+const MAX_NORMAL_EPOCHS_PER_BATCH: int = 2
 const MAX_EPOCHS_PER_BATCH: int = 8
-const MAX_STRESS_EPOCHS_PER_BATCH: int = 12
+const MAX_STRESS_EPOCHS_PER_BATCH: int = 8 # Match the fused shader limit.
 const MAX_BUFFER_BYTES: int = 64 * 1024 * 1024
 const SLOW_BATCH_MS: float = 250.0
 const SHADER_SOURCE: String = """
@@ -238,6 +239,7 @@ func _run(intensity: int, started_ms: int, stress_mode: bool = false) -> Diction
 	var metric_offset: int = 0 if fused else METRIC_OFFSET
 	var kernel_mode: String = "Shared-memory training" if fused else "Compatibility training"
 	var profile_mode: String = "Stress mode" if stress_mode else "Normal mode"
+	var normal_mode: bool = not stress_mode
 	# Cap memory usage and respect the adapter's dispatch limit. The limit is
 	# not an estimate of GPU utilization or of free VRAM.
 	var device_name: String = rd.get_device_name()
@@ -249,8 +251,13 @@ func _run(intensity: int, started_ms: int, stress_mode: bool = false) -> Diction
 	# The fused kernel needs far less global storage per model. Keep the
 	# compatibility limit unchanged, and let the existing latency controller
 	# choose how many independent models to train on the optimized kernel.
-	var kernel_model_cap: int = (MAX_FUSED_MODELS * 2) if (fused and stress_mode) else (MAX_FUSED_MODELS if fused else MAX_MODELS)
-	var requested_cap: int = maxi(1, roundi(float(kernel_model_cap) * float(intensity) / 100.0))
+	var kernel_model_cap: int = 0
+	if fused:
+		kernel_model_cap = MAX_FUSED_MODELS * 2 if stress_mode else 512
+	else:
+		kernel_model_cap = MAX_MODELS if stress_mode else 128
+	var cap_scale: float = 1.0
+	var requested_cap: int = maxi(1, roundi(float(kernel_model_cap) * float(intensity) / 100.0 * cap_scale))
 	var cap: int = mini(mini(requested_cap, dispatch_limit), memory_cap)
 	var model: RID = RID()
 	var scratch: RID = RID()
@@ -303,28 +310,29 @@ func _run(intensity: int, started_ms: int, stress_mode: bool = false) -> Diction
 	var last_models: int = 0
 	var model_steps: int = 0
 	# Wall-clock submission latency, not a measured utilization percentage.
-	var target_ms: float = lerpf(3.0, 24.0, float(intensity) / 100.0)
+	var target_ms: float = lerpf(2.0, 8.0, float(intensity) / 100.0) if normal_mode else lerpf(3.0, 24.0, float(intensity) / 100.0)
 	if stress_mode:
 		target_ms += lerpf(3.0, 12.0, float(intensity) / 100.0)
-	# Keep normal settings unchanged. Allow slightly larger bounded packages
-	# on the optimized kernel at high intensity to amortize submission overhead.
-	if fused and intensity > 75:
+	# Keep normal mode more conservative. Allow larger bounded packages only in the stress profile.
+	if fused and stress_mode and intensity > 75:
 		target_ms += lerpf(0.0, 8.0, float(intensity - 75) / 25.0)
 	# Keep the existing pacing at low and medium intensity. At higher
 	# settings allow a shorter foreground rest, never a zero-delay loop.
-	var base_pause_ms: int = roundi(lerpf(100.0, 12.0, float(intensity) / 100.0))
-	if intensity > 75:
+	var base_pause_ms: int = roundi(lerpf(180.0, 35.0, float(intensity) / 100.0)) if normal_mode else roundi(lerpf(100.0, 12.0, float(intensity) / 100.0))
+	if normal_mode and intensity > 75:
+		base_pause_ms = roundi(lerpf(71.25, 35.0, float(intensity - 75) / 25.0))
+	elif intensity > 75:
 		base_pause_ms = roundi(lerpf(34.0, 4.0, float(intensity - 75) / 25.0))
 	if stress_mode and intensity > 60:
 		base_pause_ms = roundi(lerpf(12.0, 1.0, float(intensity - 60) / 40.0))
 	# A short, nonzero rest is used only for the explicitly selected high-intensity
 	# optimized kernel; keep compatibility pacing and latency backoff unchanged.
-	if fused and intensity > 90:
+	if fused and stress_mode and intensity > 90:
 		base_pause_ms = roundi(lerpf(16.0, 2.0, float(intensity - 90) / 10.0))
 	var last_pause_ms: int = base_pause_ms
 	var cumulative_batch_us: int = 0
 	var batch_time_share: float = 0.0
-	var epoch_cap_limit: int = MAX_STRESS_EPOCHS_PER_BATCH if stress_mode else MAX_EPOCHS_PER_BATCH
+	var epoch_cap_limit: int = MAX_STRESS_EPOCHS_PER_BATCH if stress_mode else MAX_NORMAL_EPOCHS_PER_BATCH
 	var epoch_cap: int = clampi(ceili(float(epoch_cap_limit) * float(intensity) / 100.0), 1, epoch_cap_limit)
 	var fast_streak: int = 0
 	var last_read_ms: int = -1000
@@ -358,6 +366,10 @@ func _run(intensity: int, started_ms: int, stress_mode: bool = false) -> Diction
 		batch_time_share = clampf(100.0 * float(cumulative_batch_us) / float(maxi(1, Time.get_ticks_usec() - rate_started_us)), 0.0, 100.0)
 		# Give the desktop extra breathing room if a batch exceeds its target.
 		last_pause_ms = maxi(base_pause_ms, ceili(maxf(0.0, batch_ms - target_ms)))
+		# Normal training targets a bounded share of wall-clock batch time, not measured GPU load.
+		if normal_mode:
+			var duty: float = lerpf(0.02, 0.15, float(intensity) / 100.0)
+			last_pause_ms = maxi(last_pause_ms, ceili(batch_ms * (1.0 / duty - 1.0)))
 		batches += epochs_per_batch
 		last_models = active_models
 		last_epochs_per_batch = epochs_per_batch
