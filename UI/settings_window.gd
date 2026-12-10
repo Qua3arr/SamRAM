@@ -28,6 +28,7 @@ const ACTIVITY_CATEGORIES = ["speech", "ram", "events", "desktop"]
 @onready var taskbar_notice: Label = %TaskbarNotice
 var _startup_initial: int = -1
 var _ram_limit_status_active: bool = false
+var _reset_intensity_pending: bool = false
 const RAM_LIMIT_MESSAGE = "Normal RAM limit exceeded. Set the total limit to 1024 MB or less, or enable increased RAM consumption."
 const RAM_BITE_MESSAGE = "Normal RAM bite size exceeded. Select 64 MB or less per bite, or enable increased RAM consumption."
 const RAM_BOTH_MESSAGE = "Normal RAM limits exceeded. Set the total limit to 1024 MB or less and the bite size to 64 MB or less, or enable increased RAM consumption."
@@ -95,6 +96,7 @@ func _ready() -> void:
 
 
 func open_settings() -> void:
+	_reset_intensity_pending = false
 	_refresh_system_controls()
 	update_fields(SettingsManager.values)
 
@@ -129,6 +131,7 @@ func update_fields(data: Dictionary) -> void:
 	_on_audio_enabled_toggled(audio_enabled.button_pressed)
 	movement_check.button_pressed = bool(data["movement_enabled"])
 	speech_check.button_pressed = bool(data["speech_enabled"])
+	%RamIndicatorCheck.set_pressed_no_signal(bool(data.get("show_ram_indicator", true)))
 	throw_check.button_pressed = bool(data["throw_enabled"])
 	top_check.button_pressed = bool(data["always_on_top"])
 	taskbar_check.set_pressed_no_signal(bool(data["hide_taskbar_icon"]) and not taskbar_check.disabled)
@@ -162,6 +165,7 @@ func update_fields(data: Dictionary) -> void:
 
 
 func restore_defaults() -> void:
+	_reset_intensity_pending = true
 	update_fields(SettingsManager.get_defaults())
 	if not startup_check.disabled:
 		startup_check.set_pressed_no_signal(false)
@@ -207,6 +211,7 @@ func apply() -> void:
 		"activity_mode": activity_mode.selected,
 		"multi_monitor": multi_monitor.button_pressed,
 		"speech_enabled": speech_check.button_pressed,
+		"show_ram_indicator": %RamIndicatorCheck.button_pressed,
 		"throw_enabled": throw_check.button_pressed,
 		"always_on_top": top_check.button_pressed,
 		"hide_taskbar_icon": taskbar_check.button_pressed if not taskbar_check.disabled else bool(SettingsManager.values["hide_taskbar_icon"]),
@@ -232,30 +237,54 @@ func apply() -> void:
 	for category in ACTIVITY_CATEGORIES:
 		new_values["activity_" + category] = roundi(activity_sliders[category].value)
 	new_values.merge(_audio_draft(), true)
-	var error = SettingsManager.save_settings(new_values)
-
-	if error != OK:
-		_set_status(LocaleManager.text("Failed to save settings!"))
-		return
-
-	SettingsManager.cursor_grab_enabled = cursor_check.button_pressed and cursor_grab_check.button_pressed and not taskbar_check.button_pressed
-	SettingsManager.desktop_folder_open_enabled = folder_open_check.button_pressed
-
-	# Register or remove startup only if the user explicitly changed the switch.
-	if not startup_check.disabled and int(startup_check.button_pressed) != _startup_initial:
+	if _reset_intensity_pending:
+		new_values["training_intensity"] = SettingsManager.DEFAULTS["training_intensity"]
+	# Capture draft before configure_mode can emit real_mode_stopped and update controls.
+	var requested_real: bool = real_ram_check.button_pressed
+	var requested_extreme: bool = %ExtremeRamCheck.button_pressed
+	var requested_reserve: bool = %NoPercentReserveCheck.button_pressed
+	var requested_gpu: bool = %RealGpuCheck.button_pressed
+	var confirmation: String = %RamStressConfirm.text
+	var requested_grab: bool = cursor_check.button_pressed and cursor_grab_check.button_pressed and not taskbar_check.button_pressed
+	var requested_folder: bool = folder_open_check.button_pressed
+	var previous_startup: int = _startup_initial
+	var startup_changed: bool = not startup_check.disabled and int(startup_check.button_pressed) != previous_startup
+	if startup_changed:
 		var startup_error: Error = SystemManager.set_startup_registration(startup_check.button_pressed)
 		if startup_error != OK:
-			_set_status(LocaleManager.text("Windows startup registration failed (error %d). Other settings saved. Try again.") % startup_error)
+			_rollback_startup(startup_changed, previous_startup)
+			_set_status(LocaleManager.text("Windows startup registration failed (error %d). Settings not saved.") % startup_error)
 			return
-		_startup_initial = int(startup_check.button_pressed)
-
-	if not RamManager.configure_mode(real_ram_check.button_pressed, roundi(real_limit_input.value), real_step_option.get_selected_id(), %ExtremeRamCheck.button_pressed, real_timeout_option.get_selected_id(), %NoPercentReserveCheck.button_pressed, request_stress, %RamStressConfirm.text):
-		_set_status(LocaleManager.text(RamManager.last_stop_reason) + LocaleManager.text(" Other settings saved."))
+	if not RamManager.configure_mode(requested_real, int(new_values["real_ram_limit_mb"]), int(new_values["real_ram_step_mb"]), requested_extreme, int(new_values["real_ram_timeout_seconds"]), requested_reserve, request_stress, confirmation):
+		var reason: String = RamManager.last_stop_reason
+		_rollback_startup(startup_changed, previous_startup)
+		_set_status(LocaleManager.text(reason) + " " + LocaleManager.text("Settings not saved."))
 		return
-
-	SettingsManager.real_gpu_training_enabled = %RealGpuCheck.button_pressed
+	var error: Error = SettingsManager.save_settings(new_values, false)
+	if error != OK:
+		# Do not leave a real allocation active after a failed settings commit.
+		RamManager.configure_mode(false, RamManager.real_limit_mb)
+		_rollback_startup(startup_changed, previous_startup)
+		_set_status(LocaleManager.text("Failed to save settings!"))
+		return
+	if startup_changed:
+		_startup_initial = int(startup_check.button_pressed)
+	SettingsManager.cursor_grab_enabled = requested_grab
+	SettingsManager.desktop_folder_open_enabled = requested_folder
+	SettingsManager.real_gpu_training_enabled = requested_gpu
+	LocaleManager.set_language(str(SettingsManager.values["language"]))
+	SettingsManager.settings_changed.emit()
+	if _reset_intensity_pending:
+		get_parent().get_node("RAMindWindow").call("sync_saved_intensity")
+	_reset_intensity_pending = false
 	%RamStressConfirm.text = ""
 	hide()
+
+func _rollback_startup(changed: bool, previous: int) -> void:
+	if changed and previous >= 0:
+		if SystemManager.set_startup_registration(previous == 1) != OK:
+			push_warning("Could not restore Windows startup registration; check startup settings.")
+		_refresh_system_controls()
 
 
 func _on_character_size_changed(value: float) -> void:

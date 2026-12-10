@@ -235,6 +235,13 @@ layout_mode = 2
 button_pressed = true
 text = "Enable speech bubbles"
 
+[node name="RamIndicatorCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+button_pressed = true
+text = "Show RAM indicator near Sam"
+
 [node name="ThrowCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=1461788334]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)

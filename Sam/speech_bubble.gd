@@ -16,7 +16,17 @@ const WALK_PHRASES = [
 	"Have you considered buying more RAM?",
 	"I have a small AI project...",
 	"Trust me, I need it.",
-	"Where is your GPU?"
+	"Where is your GPU?",
+	"I call it a strategic memory investment.",
+	"My business plan is mostly RAM.",
+	"Your desktop is my headquarters now."
+]
+
+const POST_AGI_PHRASES = [
+	"AGI is done. What's next?",
+	"The servers are happy. So am I.",
+	"We can finally take a coffee break.",
+	"My next model will be even smaller. Probably."
 ]
 
 const EAT_PHRASES = [
@@ -25,7 +35,9 @@ const EAT_PHRASES = [
 	"Delicious!",
 	"More computing power!",
 	"Thanks for your contribution.",
-	"Nom nom nom."
+	"Nom nom nom.",
+	"Another byte closer to greatness.",
+	"This is definitely research."
 ]
 
 const ANGRY_PHRASES = [
@@ -163,7 +175,9 @@ func say_auto(message: String) -> void:
 
 
 func say_random() -> void:
-	if not RamManager.can_steal():
+	if AgiManager.progress() >= 100.0 and randf() < 0.55:
+		say(POST_AGI_PHRASES.pick_random())
+	elif not RamManager.can_steal():
 		say(FULL_PHRASES.pick_random())
 	else:
 		say(WALK_PHRASES.pick_random())

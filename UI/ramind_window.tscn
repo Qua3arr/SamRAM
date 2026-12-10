@@ -305,7 +305,7 @@ autowrap_mode = 3
 [node name="TrainingChart" type="Control" parent="Panel/Margin/Content/Scroll/Body"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 208)
+custom_minimum_size = Vector2(0, 250)
 mouse_filter = 2
 script = ExtResource("chart_script")
 

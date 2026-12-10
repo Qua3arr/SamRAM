@@ -66,9 +66,12 @@ static func validate_backup(raw: Variant) -> Dictionary:
 	var unlocks: Variant = raw.get("achievements")
 	if not source is Dictionary or not servers is Array or not unlocks is Dictionary or servers.size() > DatacenterManager.MAX_SERVERS:
 		return {}
+	for core_key in ["virtual_current_mb", "virtual_peak_mb", "agi_progress"]:
+		if not source.has(core_key):
+			return {}
 	var clean: Dictionary = {}
 	for key in StatisticsManager.DEFAULTS:
-		var value: Variant = source.get(key)
+		var value: Variant = source.get(key, StatisticsManager.DEFAULTS[key])
 		var whole: bool = typeof(StatisticsManager.DEFAULTS[key]) == TYPE_INT
 		var upper: float = MAX_COUNTER
 		match key:

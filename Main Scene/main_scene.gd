@@ -40,6 +40,7 @@ var sam_hidden: bool = false
 var window_minimized: bool = false
 var _menu_navigation_pending: bool = false
 var _guide: Window
+var _ram_indicator: Window
 const BASE_PET_WINDOW_SIZE: int = 288
 var _applied_character_size: int = 0
 var _sleep_support_active: bool = false
@@ -90,6 +91,8 @@ func _ready() -> void:
 	SettingsManager.settings_changed.connect(apply_settings)
 	apply_settings()
 	DatacenterManager.attach(self)
+	_ram_indicator = preload("res://UI/ram_indicator.gd").new()
+	add_child(_ram_indicator)
 	var hide_index: int = context_menu.get_item_index(SamContextMenu.Action.TOGGLE_VISIBILITY)
 	if hide_index >= 0:
 		context_menu.set_item_disabled(hide_index, not tray_controller.available)
@@ -115,9 +118,25 @@ func _on_training_completed(real: bool) -> void:
 
 
 func _on_agi_milestone(percent: int) -> void:
+	if percent == 100:
+		DatacenterManager.refresh_display()
+		return
 	if not sam_hidden and not window_minimized:
 		achievement_toast.show_event("AGI research", "AGI milestone: %d%%", percent)
 
+
+func _try_agi_finale() -> void:
+	if AgiManager.progress() < 100.0 or int(StatisticsManager.values["agi_complete_announced"]) != 0:
+		return
+	if RamManager.real_mode or is_dragging or is_throwing or is_moving or sam.state_machine.current_state != SamStateMachine.State.IDLE:
+		return
+	StatisticsManager.values["agi_complete_announced"] = 1
+	StatisticsManager.save_progress()
+	sam.state_machine.set_state(SamStateMachine.State.AGI_CELEBRATE)
+	sam.speech_bubble.say("AGI achieved! Your RAM made history.")
+	AudioManager.play_effect("agi_complete", "notifications")
+	achievement_toast.show_event("AGI research", "AGI achieved! The adventure continues.")
+	DatacenterManager.refresh_display()
 
 func _guide_open() -> bool:
 	return is_instance_valid(_guide) and _guide.visible
@@ -132,6 +151,8 @@ func _process(delta: float) -> void:
 			RamManager.configure_mode(false, RamManager.real_limit_mb)
 		ramind_window.stop_training()
 	_update_frame_budget()
+	if is_instance_valid(_ram_indicator):
+		_ram_indicator.call("update_indicator", sam, not _behavior_blocked())
 	if minimized_changed or window_minimized:
 		AudioManager.set_blocked(true)
 		DatacenterManager.set_display(false, false)
@@ -146,6 +167,7 @@ func _process(delta: float) -> void:
 	if not blocked:
 		DatacenterManager.tick(delta)
 		AgiManager.tick(delta)
+		_try_agi_finale()
 		if sam.state_machine.current_state in [SamStateMachine.State.INFRA_WALK, SamStateMachine.State.BUILD_SERVER] and (RamManager.real_mode or not StatisticsManager.auto_infrastructure or DatacenterManager.pending.is_empty() or not bool(SettingsManager.values["movement_enabled"])):
 			stop_movement()
 			sam.state_machine.set_state(SamStateMachine.State.IDLE)
@@ -178,7 +200,7 @@ func _process(delta: float) -> void:
 
 func _update_behavior(delta: float) -> void:
 	var blocked: bool = _behavior_blocked()
-	var allowed: bool = not blocked and not is_dragging and not is_throwing and not _sleep_support_active
+	var allowed: bool = not blocked and not is_dragging and not is_throwing and not _sleep_support_active and sam.state_machine.current_state != SamStateMachine.State.AGI_CELEBRATE
 	if window_controller.update(delta, allowed):
 		desktop_controller.update(delta, false)
 		cursor_controller.update(delta, false)

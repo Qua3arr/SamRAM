@@ -68,6 +68,8 @@ func _ready() -> void:
 	_controls_title = _label(card_body, &"SectionTitle")
 	_controls = _label(card_body, &"")
 	_safety = _label(body, &"MutedLabel")
+	var disclaimer := _label(body, &"MutedLabel")
+	disclaimer.text = "Unofficial parody project. Not affiliated with or endorsed by OpenAI or Sam Altman. AGI and server activity are fictional."
 	_status = _label(root, &"MutedLabel")
 	_status.hide()
 	_done = Button.new()

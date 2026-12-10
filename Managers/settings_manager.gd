@@ -19,6 +19,7 @@ const DEFAULTS = {
 	"audio_effects": 60,
 	"audio_notifications": 70,
 	"speech_enabled": true,
+	"show_ram_indicator": true,
 	"throw_enabled": true,
 	"always_on_top": true,
 	"hide_taskbar_icon": false,

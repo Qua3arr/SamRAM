@@ -81,8 +81,11 @@ func set_talking(value: bool) -> void:
 
 
 func _on_state_machine_state_changed(new_state: int) -> void:
+	rig.set_celebrating(new_state == SamStateMachine.State.AGI_CELEBRATE)
 	match new_state:
 		SamStateMachine.State.IDLE:
+			play_animation("Idle")
+		SamStateMachine.State.AGI_CELEBRATE:
 			play_animation("Idle")
 
 		SamStateMachine.State.WALK, SamStateMachine.State.INFRA_WALK:

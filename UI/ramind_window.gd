@@ -38,6 +38,9 @@ func _ready() -> void:
 	set_process(false)
 
 func open_lab() -> void:
+	if not is_busy() and not _intensity_dirty:
+		intensity.set_value_no_signal(float(SettingsManager.values.get("training_intensity", 50)))
+		_on_intensity_changed(intensity.value)
 	if not is_busy() and (_last_real != SettingsManager.real_gpu_training_enabled or (_last_real and _last_stress != _training_mode_is_stress())):
 		_last_real = SettingsManager.real_gpu_training_enabled
 		_last_stress = _training_mode_is_stress()
@@ -50,6 +53,11 @@ func open_lab() -> void:
 	popup_centered()
 	set_process(true)
 	_refresh_controls()
+
+func sync_saved_intensity() -> void:
+	if not is_busy():
+		intensity.set_value_no_signal(float(SettingsManager.values.get("training_intensity", 50)))
+		_on_intensity_changed(intensity.value)
 
 func is_busy() -> bool:
 	return _started_ms >= 0 or _gpu_running

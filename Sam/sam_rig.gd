@@ -81,6 +81,14 @@ var idle_variant_duration: float = 0.0
 var idle_cooldown: float = 1.4
 var idle_side: float = 1.0
 var state_fx_time: float = 0.0
+var celebrating: bool = false
+var celebration_time: float = 0.0
+
+func set_celebrating(active: bool) -> void:
+	celebrating = active
+	celebration_time = 0.0
+	if active:
+		_reset_idle_variation()
 
 const LOCOMOTION: Array[StringName] = [&"Walk", &"WalkToFolder", &"ChaseCursor", &"RunAway"]
 const REFERENCE_SPEEDS: Dictionary = {&"Walk": 120.0, &"WalkToFolder": 160.0, &"ChaseCursor": 190.0, &"RunAway": 240.0}
@@ -322,6 +330,8 @@ func _process(delta: float) -> void:
 	_restore_authored_rotations()
 	player.advance(delta)
 	state_fx_time += delta * playback_rate
+	if celebrating:
+		celebration_time += delta
 	var sleeping: bool = current_pose == &"Sleep"
 	_sleep_mix = move_toward(_sleep_mix, 1.0 if sleeping else 0.0, delta * playback_rate / 0.65)
 	var target: float = 0.0
@@ -335,7 +345,8 @@ func _process(delta: float) -> void:
 	else:
 		drag_velocity = drag_velocity.lerp(Vector2.ZERO, 1.0 - exp(-8.0 * delta))
 	_update_talking(delta)
-	_update_idle_variation(delta)
+	if not celebrating:
+		_update_idle_variation(delta)
 	_update_secondary_motion(delta)
 	_apply_procedural_offsets(delta)
 	_apply_drag_limbs(delta)
@@ -641,6 +652,16 @@ func _apply_procedural_offsets(_delta: float) -> void:
 				fore_r_add += -0.85 * f
 				hand_r_add += (-0.12 + 0.10 * sin(idle_variant_time * 19.0)) * f
 
+	if celebrating:
+		# A short double-arm victory cheer, blended in and out.
+		var envelope: float = smoothstep(0.0, 0.45, celebration_time) * (1.0 - smoothstep(3.3, 4.0, celebration_time))
+		var wave: float = sin(celebration_time * 7.0) * 0.16
+		upper_l_add += (1.45 + wave) * envelope
+		upper_r_add -= (1.45 - wave) * envelope
+		fore_l_add += 0.52 * envelope
+		fore_r_add -= 0.52 * envelope
+		chest_add += 0.07 * sin(celebration_time * 3.5) * envelope
+		head_add -= 0.13 * envelope
 	_offset_bone(head_bone, head_add)
 	_offset_bone(chest_bone, chest_add)
 	_offset_bone(upper_l, upper_l_add)

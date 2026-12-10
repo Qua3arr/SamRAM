@@ -24,7 +24,8 @@ enum State {
 	BUILD_SERVER,
 	WINDOW_FIND,
 	WINDOW_WALK,
-	WINDOW_SIT
+	WINDOW_SIT,
+	AGI_CELEBRATE
 }
 
 var current_state: State = State.IDLE
@@ -72,6 +73,8 @@ func set_state(new_state: State) -> void:
 
 		State.RANDOM_EVENT:
 			action_timer.start(3.0)
+		State.AGI_CELEBRATE:
+			action_timer.start(4.0)
 
 	state_changed.emit(current_state)
 
@@ -123,6 +126,8 @@ func _on_action_timer_timeout() -> void:
 			set_state(State.IDLE)
 		State.BUILD_SERVER:
 			DatacenterManager.complete_project()
+			set_state(State.IDLE)
+		State.AGI_CELEBRATE:
 			set_state(State.IDLE)
 		State.RANDOM_EVENT:
 			EventManager.complete_event()

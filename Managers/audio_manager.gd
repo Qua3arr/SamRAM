@@ -17,6 +17,7 @@ const CLIPS = {
 	"build": preload("res://Assets/Audio/build.wav"),
 	"event": preload("res://Assets/Audio/event.wav"),
 	"achievement": preload("res://Assets/Audio/achievement.wav"),
+	"agi_complete": preload("res://Assets/Audio/agi_complete.wav"),
 	"click": preload("res://Assets/Audio/click.wav")
 }
 const SAMPLE = {"master": "event", "voice": "chatter", "steps": "step_1", "effects": "crunch_1", "notifications": "achievement"}

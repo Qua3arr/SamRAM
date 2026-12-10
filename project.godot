@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="SamRAM"
-config/version="0.9.0"
+config/version="0.9.1"
 run/main_scene="uid://bsciy4tkt3vsg"
 config/features=PackedStringArray("4.7", "Mobile")
 run/max_fps=30

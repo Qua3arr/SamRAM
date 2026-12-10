@@ -339,7 +339,6 @@ Upgrade (%d MB),Upgrade (%d MB),Улучшить (%d МБ)
 Upgrade a virtual server.,Upgrade a virtual server.,Улучшить виртуальный сервер.
 UpperL,UpperL,Левое плечо
 UpperR,UpperR,Правое плечо
-Version %s (development),Version %s (development),Версия %s (в разработке)
 Version 0.9.0,Version 0.9.0,Версия 0.9.0
 Virtual,Virtual,Виртуальная
 Virtual RAM theft,Virtual RAM theft,Кража виртуальной ОЗУ
@@ -393,15 +392,7 @@ No sample yet. Close Statistics and let Sam run.,No sample yet. Close Statistics
 RAM per bite,RAM per bite,ОЗУ за один укус
 "Real RAM is opt-in for this session. Up to 1024 MB, with at least 2 GB or 25% of physical RAM kept free (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Real RAM is opt-in for this session. Up to 1024 MB, with at least 2 GB or 25% of physical RAM kept free (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Реальная ОЗУ включается только на текущий сеанс. До 1024 МБ с запасом не менее 2 ГБ или 25% физической ОЗУ (что больше). Остановка через 5 минут, при нехватке памяти, паузе или скрытии. Виртуальная ОЗУ сохраняется."
 Real RAM demo stopped.,Real RAM released.,Реальная ОЗУ освобождена.
-Neural network training demo,Neural network training demo,Демо обучения нейросети
-"A short visual GPU demo of fictional neural network training. Intensity changes the animation, not a guaranteed GPU utilization. No AI training or background compute. Stops after 20 seconds or when this view is left.","A short visual GPU demo of fictional neural network training. Intensity changes the animation, not a guaranteed GPU utilization. No AI training or background compute. Stops after 20 seconds or when this view is left.","Короткая визуальная GPU-демонстрация вымышленного обучения нейросети. Интенсивность меняет анимацию, а не гарантирует процент загрузки GPU. Без обучения ИИ и фоновых вычислений. Остановка через 20 секунд или при уходе из этого раздела."
 Visual intensity,Visual intensity,Интенсивность визуализации
-Start training demo,Start training demo,Начать обучение (демо)
-Stop training demo,Stop training demo,Остановить демо
-Training demo inactive.,Training demo inactive.,Демо обучения не запущено.
-Training demo running...,Training demo running...,Идёт обучение (демо)...
-Training demo complete!,Training demo complete!,Демо обучения завершено!
-Training demo stopped.,Training demo stopped.,Демо обучения остановлено.
 "Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.",Real RAM requires permission for the current session. Normal modes retain a safety reserve. The separate VM stress test carries a high risk of system instability. Virtual progress is preserved.,Реальная ОЗУ используется только с разрешения на текущий сеанс. Обычные режимы сохраняют защитный резерв. Отдельный стресс-тест для ВМ связан с высоким риском нестабильности системы. Виртуальный прогресс сохраняется.
 "Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Дополнительный режим реальных матричных вычислений на GPU. Интенсивность задаёт объём работы, а не измеренный процент загрузки. Модель ИИ не обучается. Остановка через 20 секунд или при уходе из раздела."
 Confirm Extreme RAM (session only),Enable increased RAM limits (this session),Разрешить повышенное потребление ОЗУ (на сеанс)
@@ -518,3 +509,21 @@ RAM Stress Test peak (this run),RAM Stress Test peak (this run),Пик стре�
 "Normal RAM bite size exceeded. Select 64 MB or less per bite, or enable increased RAM consumption.","Normal RAM bite size exceeded. Select 64 MB or less per bite, or enable increased RAM consumption.",Размер укуса превышен. Выберите не более 64 МБ за укус или включите «Разрешить повышенное потребление ОЗУ».
 "Normal RAM limits exceeded. Set the total limit to 1024 MB or less and the bite size to 64 MB or less, or enable increased RAM consumption.","Normal RAM limits exceeded. Set the total limit to 1024 MB or less and the bite size to 64 MB or less, or enable increased RAM consumption.","Превышены оба ограничения: лимит ОЗУ — не более 1024 МБ, за укус — не более 64 МБ. Уменьшите значения или включите «Разрешить повышенное потребление ОЗУ»."
 Normal mode: up to 1024 MB total and 64 MB per bite. Higher values require increased RAM consumption permission.,Normal mode: up to 1024 MB total and 64 MB per bite. Higher values require increased RAM consumption permission.,Обычный режим: до 1024 МБ всего и до 64 МБ за укус. Для больших значений разрешите повышенное потребление ОЗУ.
+Version %s,Version %s,Версия %s
+Show RAM indicator near Sam,Show RAM indicator near Sam,Показывать индикатор ОЗУ возле Сэма
+Real RAM: %d MB,Real RAM: %d MB,Реальная ОЗУ: %d МБ
+Virtual RAM: %d MB,Virtual RAM: %d MB,Виртуальная ОЗУ: %d МБ
+Settings not saved.,Settings not saved.,Настройки не сохранены.
+Windows startup registration failed (error %d). Settings not saved.,Windows startup registration failed (error %d). Settings not saved.,Не удалось изменить автозагрузку Windows (ошибка %d). Настройки не сохранены.
+AGI ONLINE,AGI ONLINE,AGI ГОТОВ
+AGI achieved! Your RAM made history.,AGI achieved! Your RAM made history.,AGI достигнут! Твоя оперативка вошла в историю.
+AGI achieved! The adventure continues.,AGI achieved! The adventure continues.,AGI достигнут! Приключение продолжается.
+AGI is done. What's next?,AGI is done. What's next?,AGI готов. Что дальше?
+The servers are happy. So am I.,The servers are happy. So am I.,Серверы довольны. И я тоже.
+We can finally take a coffee break.,We can finally take a coffee break.,Наконец-то можно выпить кофе.
+My next model will be even smaller. Probably.,My next model will be even smaller. Probably.,Следующая модель будет ещё меньше. Наверное.
+I call it a strategic memory investment.,I call it a strategic memory investment.,Это стратегическая инвестиция в память.
+My business plan is mostly RAM.,My business plan is mostly RAM.,Мой бизнес-план — в основном оперативка.
+Your desktop is my headquarters now.,Your desktop is my headquarters now.,Твой рабочий стол теперь мой штаб.
+Another byte closer to greatness.,Another byte closer to greatness.,Ещё на байт ближе к величию.
+This is definitely research.,This is definitely research.,Это точно исследование.

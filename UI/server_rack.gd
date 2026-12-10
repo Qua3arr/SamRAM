@@ -5,8 +5,14 @@ var server_id: int = 0
 var _level: int = 1
 var _dragging: bool = false
 var _drag_offset: Vector2i
+var _original_style: StyleBoxFlat
+var _agi_style: StyleBoxFlat
 
 func _ready() -> void:
+	_original_style = $Rack.get_theme_stylebox("panel") as StyleBoxFlat
+	_agi_style = _original_style.duplicate() as StyleBoxFlat
+	_agi_style.border_color = Color("d5ad63")
+	_agi_style.bg_color = Color("272622")
 	LocaleManager.language_changed.connect(_refresh_locale)
 	_refresh_locale()
 	set_process(false)
@@ -39,7 +45,12 @@ func _restore_saved_position(saved_position: Vector2i) -> void:
 func update_level(level: int) -> void:
 	_level = level
 	%RackTitle.text = LocaleManager.text("SERVER %02d") % server_id
-	%Tier.text = LocaleManager.text("TIER %d") % level
+	var complete: bool = AgiManager.progress() >= 100.0
+	%Tier.text = LocaleManager.text("AGI ONLINE") if complete else LocaleManager.text("TIER %d") % level
+	%Tier.add_theme_color_override("font_color", Color("e9c47d") if complete else Color("52d1ba"))
+	$Rack.add_theme_stylebox_override("panel", _agi_style if complete else _original_style)
+	for light in [$Rack/Content/Bay1/Light1, %Light2, %Light3]:
+		light.color = Color("f1cd7b") if complete else Color("3de0ad")
 	%Light2.visible = level >= 2
 	%Light3.visible = level >= 3
 

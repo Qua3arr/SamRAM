@@ -48,8 +48,11 @@ func _draw() -> void:
 	var loss_max: float = 1.0
 	for sample in _samples:
 		loss_max = maxf(loss_max, sample.y)
-	_draw_series(Rect2(48.0, 25.0, size.x - 64.0, half - 23.0), 0, loss_max, Color("69ddc6"), LocaleManager.text("Loss"), font)
-	_draw_series(Rect2(48.0, half + 32.0, size.x - 64.0, half - 23.0), 1, 1.0, Color("77a9f6"), LocaleManager.text("Training accuracy"), font)
+	_draw_series(Rect2(48.0, 25.0, size.x - 64.0, half - 43.0), 0, loss_max, Color("69ddc6"), LocaleManager.text("Loss"), font)
+	_draw_series(Rect2(48.0, half + 32.0, size.x - 64.0, half - 43.0), 1, 1.0, Color("77a9f6"), LocaleManager.text("Training accuracy"), font)
+	var axis_text: String = LocaleManager.text("Epoch")
+	var axis_width: float = font.get_string_size(axis_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+	draw_string(font, Vector2((size.x - axis_width) * 0.5, size.y - 5.0), axis_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, _muted)
 
 func _draw_series(area: Rect2, series: int, maximum: float, tint: Color, heading: String, font: Font) -> void:
 	draw_string(font, Vector2(area.position.x, area.position.y - 7.0), heading, HORIZONTAL_ALIGNMENT_LEFT, area.size.x, 13, tint)
@@ -61,6 +64,18 @@ func _draw_series(area: Rect2, series: int, maximum: float, tint: Color, heading
 		draw_string(font, Vector2(8.0, y + 4.0), value, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, _muted)
 	var first_epoch: float = _samples[0].x
 	var span: float = maxf(1.0, _samples[-1].x - first_epoch)
+	var last_epoch: float = _samples[-1].x
+	var ticks: Array[float] = [first_epoch]
+	if last_epoch > first_epoch:
+		if area.size.x >= 230.0 and last_epoch - first_epoch >= 2.0:
+			ticks.append(floorf((first_epoch + last_epoch) * 0.5))
+		ticks.append(last_epoch)
+	for epoch in ticks:
+		var x: float = area.position.x + area.size.x * (epoch - first_epoch) / span
+		draw_line(Vector2(x, area.position.y), Vector2(x, area.end.y), _grid, 1.0)
+		var tick: String = str(int(epoch))
+		var w: float = font.get_string_size(tick, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		draw_string(font, Vector2(clampf(x - w * 0.5, area.position.x, area.end.x - w), area.end.y + 13.0), tick, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, _muted)
 	var points := PackedVector2Array()
 	for sample in _samples:
 		var value: float = sample.y if series == 0 else sample.z

@@ -40,9 +40,7 @@ func try_start_event() -> bool:
 	if Time.get_ticks_msec() < _next_event_ms:
 		return false
 
-	if int(StatisticsManager.values["agi_complete_announced"]) == 0 and AgiManager.progress() >= 100.0:
-		current_event = Event.AGI_COMPLETE
-	elif int(StatisticsManager.values["agi_milestone_announced"]) == 0 and AgiManager.progress() >= 95.0 and AgiManager.progress() < 100.0:
+	if int(StatisticsManager.values["agi_milestone_announced"]) == 0 and AgiManager.progress() >= 95.0 and AgiManager.progress() < 100.0:
 		current_event = Event.AGI_NEARLY_READY
 	else:
 		var candidates: Array[Event] = [Event.GPU_SHORTAGE]
