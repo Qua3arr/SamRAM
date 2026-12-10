@@ -165,6 +165,7 @@ layout_mode = 2
 text = "100%"
 
 [node name="CharacterSizeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/CharacterSizeRow/SizeControls"]
+scrollable = false
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
@@ -322,6 +323,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="ActivitySpeech" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivitySpeechRow"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -345,6 +347,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="ActivityRam" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityRamRow"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -368,6 +371,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="ActivityEvents" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityEventsRow"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -391,6 +395,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="ActivityDesktop" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content/ActivityDesktopRow"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -440,6 +445,41 @@ unique_name_in_owner = true
 layout_mode = 2
 disabled = true
 text = "Confirm Extreme RAM (session only)"
+
+[node name="NoPercentReserveCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Disable percentage RAM reserve (this session)"
+
+[node name="NoPercentReserveNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Removes the percentage-based RAM limit. In normal allocation modes, a minimum safety reserve of 2 GB remains. High memory use may slow down other applications."
+autowrap_mode = 3
+
+[node name="RamStressCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "RAM Stress Test (VM only)"
+
+[node name="RamStressWarning" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.69, 0.42, 1)
+autowrap_mode = 3
+text = "DANGER: Run only in an isolated virtual machine. This stress test has no safety reserve. Windows may freeze, applications may crash and unsaved data may be lost. The timer is set to 5 minutes, but automatic and manual stopping are not guaranteed if the system becomes unresponsive. Do not run on your main computer. Type CONFIRM to proceed."
+
+[node name="RamStressConfirm" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
+placeholder_text = "CONFIRM"
+max_length = 7
+editable = false
 
 [node name="RealLimitRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content" unique_id=283501973]
 layout_mode = 2
@@ -496,6 +536,14 @@ popup/item_5/id = 512
 popup/item_6/text = "1024 MB"
 popup/item_6/id = 1024
 
+[node name="NormalRamLimitsNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Normal mode: up to 1024 MB total and 64 MB per bite. Higher values require increased RAM consumption permission."
+autowrap_mode = 3
+
 [node name="RealTimeoutRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
 layout_mode = 2
 
@@ -529,7 +577,7 @@ popup/item_6/id = 0
 [node name="RealModeNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content" unique_id=1798660114]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-text = "Real RAM is session-only. Extreme RAM unlocks larger limits and bites. A free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger) always applies. Manual mode disables only the session timer. Low memory, pause, hide and manual Stop still release RAM. Virtual RAM is preserved."
+text = "Real RAM is enabled for this session only. Higher limits require separate permission. Normal modes retain at least 2 GB or 25% of RAM (20% with increased limits; whichever is larger). Disabling the percentage reserve still leaves 2 GB in those modes. The separate VM stress test has no safety reserve and has a 5-minute timer. Automatic or manual stopping may fail if the system freezes. Virtual progress is preserved."
 autowrap_mode = 3
 
 [node name="RealStop" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Memory/ScrollPadding/Content"]
@@ -906,6 +954,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="AudioMasterSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/MasterGroup/Controls"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -940,6 +989,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="AudioVoiceSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/VoiceGroup/Controls"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -974,6 +1024,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="AudioStepsSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/StepsGroup/Controls"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1008,6 +1059,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="AudioEffectsSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/EffectsGroup/Controls"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1042,6 +1094,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="AudioNotificationsSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Audio/ScrollPadding/Content/NotificationsGroup/Controls"]
+scrollable = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

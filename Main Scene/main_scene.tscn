@@ -1,40 +1,32 @@
 [gd_scene format=3 uid="uid://bsciy4tkt3vsg"]
 
-[ext_resource type="Texture2D" path="res://Assets/Icons/exit.svg" id="ui_exit"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/info.svg" id="ui_info"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/hide.svg" id="ui_hide"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/pause.svg" id="ui_pause"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/settings.svg" id="ui_settings"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/sleep.svg" id="ui_sleep"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/stats.svg" id="ui_stats"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/stop.svg" id="ui_stop"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/sun.svg" id="ui_sun"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/talk.svg" id="ui_talk"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="ui_trophy"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/undo.svg" id="ui_undo"]
-
-[ext_resource type="Theme" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
-
 [ext_resource type="Script" uid="uid://bydfrc47e6d60" path="res://Main Scene/main_scene.gd" id="1_0f027"]
 [ext_resource type="PackedScene" uid="uid://hofktgqaglt2" path="res://Sam/sam.tscn" id="2_el5ou"]
 [ext_resource type="Script" uid="uid://dunj5ndx3q6p5" path="res://UI/context_menu.gd" id="3_rpaqd"]
 [ext_resource type="PackedScene" uid="uid://cs70t0tiyne7j" path="res://UI/settings_window.tscn" id="4_i0gsd"]
-
-[ext_resource type="Script" path="res://Sam/cursor_controller.gd" id="5_cursor"]
-
-[ext_resource type="Script" path="res://Sam/desktop_controller.gd" id="6_desktop"]
-[ext_resource type="Script" path="res://Sam/window_controller.gd" id="window_controller"]
-
+[ext_resource type="Script" uid="uid://ysb6g3vlcxrh" path="res://Sam/cursor_controller.gd" id="5_cursor"]
+[ext_resource type="Script" uid="uid://bp2b13rtiw284" path="res://Sam/desktop_controller.gd" id="6_desktop"]
 [ext_resource type="PackedScene" path="res://UI/statistics_window.tscn" id="7_stats"]
 [ext_resource type="PackedScene" path="res://UI/achievements_window.tscn" id="8_achievements"]
 [ext_resource type="PackedScene" path="res://UI/achievement_toast.tscn" id="9_toast"]
-
 [ext_resource type="PackedScene" path="res://UI/tray_controller.tscn" id="10_tray"]
-
 [ext_resource type="PackedScene" path="res://UI/about_window.tscn" id="11_about"]
-
 [ext_resource type="PackedScene" path="res://UI/ramind_window.tscn" id="12_ramind"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/ramind.svg" id="ui_ramind"]
+[ext_resource type="Texture2D" uid="uid://dt5yyom5if7x6" path="res://Assets/Icons/exit.svg" id="ui_exit"]
+[ext_resource type="Texture2D" uid="uid://du2ut8xup0u7j" path="res://Assets/Icons/hide.svg" id="ui_hide"]
+[ext_resource type="Texture2D" uid="uid://cpu08nga5atp3" path="res://Assets/Icons/info.svg" id="ui_info"]
+[ext_resource type="Texture2D" uid="uid://cyb0tate60rbs" path="res://Assets/Icons/pause.svg" id="ui_pause"]
+[ext_resource type="Texture2D" uid="uid://b46hdi50hnrns" path="res://Assets/Icons/ramind.svg" id="ui_ramind"]
+[ext_resource type="Texture2D" uid="uid://iq0xxjeayrg7" path="res://Assets/Icons/settings.svg" id="ui_settings"]
+[ext_resource type="Texture2D" uid="uid://dsqebvq1gbbsh" path="res://Assets/Icons/sleep.svg" id="ui_sleep"]
+[ext_resource type="Texture2D" uid="uid://dmu4pywd6psnk" path="res://Assets/Icons/stats.svg" id="ui_stats"]
+[ext_resource type="Texture2D" uid="uid://bu4iehdgyfb37" path="res://Assets/Icons/stop.svg" id="ui_stop"]
+[ext_resource type="Texture2D" uid="uid://b7l14kb4aasbt" path="res://Assets/Icons/sun.svg" id="ui_sun"]
+[ext_resource type="Texture2D" uid="uid://cidf08i1cuwwq" path="res://Assets/Icons/talk.svg" id="ui_talk"]
+[ext_resource type="Theme" uid="uid://bwviokdupme7" path="res://UI/Theme/samram_theme.tres" id="ui_theme"]
+[ext_resource type="Texture2D" uid="uid://04q08oei7qnh" path="res://Assets/Icons/trophy.svg" id="ui_trophy"]
+[ext_resource type="Texture2D" uid="uid://bkj8vpfqbvr7s" path="res://Assets/Icons/undo.svg" id="ui_undo"]
+[ext_resource type="Script" uid="uid://cgngbgajn4q7p" path="res://Sam/window_controller.gd" id="window_controller"]
 
 [node name="MainScene" type="Node2D" unique_id=1202776212]
 script = ExtResource("1_0f027")
@@ -44,6 +36,7 @@ position = Vector2(128, 128)
 
 [node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
 force_native = true
+theme = ExtResource("ui_theme")
 item_count = 20
 item_0/text = "SamRAM"
 item_0/id = 100
@@ -55,98 +48,93 @@ item_2/text = "Greed: 0%"
 item_2/id = 102
 item_2/separator = true
 item_3/text = "Confiscate RAM"
-item_3/id = 1
 item_3/icon = ExtResource("ui_undo")
+item_3/id = 1
 item_3/disabled = true
 item_4/text = "Stop real RAM demo"
-item_4/id = 9
 item_4/icon = ExtResource("ui_stop")
+item_4/id = 9
 item_4/disabled = true
 item_5/text = "Talk to Sam"
-item_5/id = 2
 item_5/icon = ExtResource("ui_talk")
+item_5/id = 2
 item_6/id = 103
 item_6/separator = true
 item_7/text = "Send to bed"
-item_7/id = 3
 item_7/icon = ExtResource("ui_sleep")
+item_7/id = 3
 item_8/text = "Wake"
-item_8/id = 4
 item_8/icon = ExtResource("ui_sun")
+item_8/id = 4
 item_9/text = "Pause"
-item_9/id = 5
 item_9/icon = ExtResource("ui_pause")
+item_9/id = 5
 item_10/id = 104
 item_10/separator = true
 item_11/text = "Settings"
-item_11/id = 6
 item_11/icon = ExtResource("ui_settings")
+item_11/id = 6
 item_12/text = "RAMind research lab"
-item_12/id = 13
 item_12/icon = ExtResource("ui_ramind")
+item_12/id = 13
 item_13/text = "Statistics"
-item_13/id = 7
 item_13/icon = ExtResource("ui_stats")
+item_13/id = 7
 item_14/text = "Achievements"
-item_14/id = 10
 item_14/icon = ExtResource("ui_trophy")
+item_14/id = 10
 item_15/id = 105
 item_15/separator = true
 item_16/text = "Hide Sam"
-item_16/id = 11
 item_16/icon = ExtResource("ui_hide")
+item_16/id = 11
 item_16/disabled = true
 item_17/text = "About"
-item_17/id = 12
 item_17/icon = ExtResource("ui_info")
+item_17/id = 12
 item_18/text = "Quick guide"
-item_18/id = 14
 item_18/icon = ExtResource("ui_info")
+item_18/id = 14
 item_19/text = "Close SamRAM"
-item_19/id = 8
 item_19/icon = ExtResource("ui_exit")
+item_19/id = 8
 script = ExtResource("3_rpaqd")
-theme = ExtResource("ui_theme")
-prefer_native_menu = false
 
 [node name="SettingsWindow" parent="." unique_id=999051936 instance=ExtResource("4_i0gsd")]
 
-[node name="StatisticsWindow" parent="." instance=ExtResource("7_stats")]
+[node name="StatisticsWindow" parent="." unique_id=782274745 instance=ExtResource("7_stats")]
 
-[node name="AchievementsWindow" parent="." instance=ExtResource("8_achievements")]
+[node name="AchievementsWindow" parent="." unique_id=1958210128 instance=ExtResource("8_achievements")]
 
-[node name="AboutWindow" parent="." instance=ExtResource("11_about")]
+[node name="AboutWindow" parent="." unique_id=1929855609 instance=ExtResource("11_about")]
 
-[node name="RAMindWindow" parent="." instance=ExtResource("12_ramind")]
+[node name="RAMindWindow" parent="." unique_id=1171526795 instance=ExtResource("12_ramind")]
 
-[node name="AchievementToast" parent="." instance=ExtResource("9_toast")]
+[node name="AchievementToast" parent="." unique_id=1128655691 instance=ExtResource("9_toast")]
 
-[node name="CursorController" type="Node" parent="."]
+[node name="CursorController" type="Node" parent="." unique_id=2092912437]
 script = ExtResource("5_cursor")
 
-[node name="DesktopController" type="Node" parent="."]
+[node name="DesktopController" type="Node" parent="." unique_id=448611962]
 script = ExtResource("6_desktop")
 
-[node name="WindowController" type="Node" parent="."]
+[node name="WindowController" type="Node" parent="." unique_id=2059417073]
 script = ExtResource("window_controller")
 
-[node name="TrayController" parent="." instance=ExtResource("10_tray")]
+[node name="TrayController" parent="." unique_id=1331288785 instance=ExtResource("10_tray")]
 
 [connection signal="walk_requested" from="Sam" to="." method="_on_sam_walk_requested"]
 [connection signal="action_requested" from="ContextMenu" to="." method="_on_context_menu_action_requested"]
 [connection signal="id_pressed" from="ContextMenu" to="ContextMenu" method="_on_id_pressed"]
 [connection signal="visibility_changed" from="ContextMenu" to="." method="_on_context_menu_visibility_changed"]
-[connection signal="visibility_changed" from="SettingsWindow" to="." method="_on_settings_window_visibility_changed"]
-[connection signal="visibility_changed" from="StatisticsWindow" to="." method="_on_settings_window_visibility_changed"]
-[connection signal="visibility_changed" from="AchievementsWindow" to="." method="_on_settings_window_visibility_changed"]
-[connection signal="action_requested" from="TrayController" to="." method="_on_context_menu_action_requested"]
-
 [connection signal="back_requested" from="SettingsWindow" to="." method="_on_utility_back_requested"]
+[connection signal="visibility_changed" from="SettingsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="back_requested" from="StatisticsWindow" to="." method="_on_utility_back_requested"]
+[connection signal="visibility_changed" from="StatisticsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="back_requested" from="AchievementsWindow" to="." method="_on_utility_back_requested"]
-
-[connection signal="visibility_changed" from="AboutWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="visibility_changed" from="AchievementsWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="back_requested" from="AboutWindow" to="." method="_on_utility_back_requested"]
-
-[connection signal="visibility_changed" from="RAMindWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="visibility_changed" from="AboutWindow" to="." method="_on_settings_window_visibility_changed"]
 [connection signal="back_requested" from="RAMindWindow" to="." method="_on_utility_back_requested"]
+[connection signal="visibility_changed" from="RAMindWindow" to="." method="_on_settings_window_visibility_changed"]
+[connection signal="action_requested" from="TrayController" to="." method="_on_context_menu_action_requested"]

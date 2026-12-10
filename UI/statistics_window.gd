@@ -36,6 +36,10 @@ func refresh() -> void:
 	%VirtualPeak.text = _format_memory(int(data["virtual_peak_mb"]))
 	%RealTotal.text = _format_memory(int(data["real_total_mb"]))
 	%RealPeak.text = _format_memory(int(data["real_peak_mb"]))
+	var system_usage: float = RamManager.get_system_ram_usage_percent()
+	%SystemRamUsage.text = "%.1f%%" % system_usage if system_usage >= 0.0 else "—"
+	var stress_peak: float = RamManager.stress_peak_percent
+	%StressRamPeak.text = "%.1f%%" % stress_peak if stress_peak >= 0.0 else "—"
 	%Thefts.text = str(data["thefts"])
 	%Confiscations.text = str(data["confiscations"])
 	%Throws.text = str(data["throws"])

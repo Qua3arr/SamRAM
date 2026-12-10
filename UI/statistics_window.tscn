@@ -335,6 +335,32 @@ unique_name_in_owner = true
 horizontal_alignment = 2
 text = "0"
 
+[node name="SystemRamUsageLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "System RAM usage (estimate)"
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="SystemRamUsage" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
+layout_mode = 2
+unique_name_in_owner = true
+horizontal_alignment = 2
+text = "—"
+
+[node name="StressRamPeakLabel" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "RAM Stress Test peak (this run)"
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="StressRamPeak" type="Label" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body/Memory/Data/Grid"]
+layout_mode = 2
+unique_name_in_owner = true
+horizontal_alignment = 2
+text = "—"
+
 [node name="Activity" type="PanelContainer" parent="Panel/Margin/Content/Scroll/ScrollPadding/Body"]
 layout_mode = 2
 theme_type_variation = &"CardPanel"

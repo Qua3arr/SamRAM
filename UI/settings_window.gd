@@ -27,6 +27,10 @@ const ACTIVITY_CATEGORIES = ["speech", "ram", "events", "desktop"]
 @onready var startup_notice: Label = %StartupNotice
 @onready var taskbar_notice: Label = %TaskbarNotice
 var _startup_initial: int = -1
+var _ram_limit_status_active: bool = false
+const RAM_LIMIT_MESSAGE = "Normal RAM limit exceeded. Set the total limit to 1024 MB or less, or enable increased RAM consumption."
+const RAM_BITE_MESSAGE = "Normal RAM bite size exceeded. Select 64 MB or less per bite, or enable increased RAM consumption."
+const RAM_BOTH_MESSAGE = "Normal RAM limits exceeded. Set the total limit to 1024 MB or less and the bite size to 64 MB or less, or enable increased RAM consumption."
 
 const AUDIO_CATEGORIES = ["master", "voice", "steps", "effects", "notifications"]
 @onready var audio_enabled: CheckButton = %AudioEnabled
@@ -82,7 +86,12 @@ func _ready() -> void:
 	RamManager.real_mode_stopped.connect(_on_real_mode_stopped)
 	visibility_changed.connect(_on_audio_window_visibility_changed)
 	%RealGpuCheck.toggled.connect(_on_real_gpu_toggled)
+	%ExtremeRamCheck.toggled.connect(_on_extreme_ram_toggled)
+	%NoPercentReserveCheck.toggled.connect(_on_reserve_toggled)
+	%RamStressCheck.toggled.connect(_on_ram_stress_toggled)
 	real_gpu_mode_option.item_selected.connect(_on_real_gpu_mode_selected)
+	real_limit_input.value_changed.connect(_on_ram_limit_draft_changed)
+	real_step_option.item_selected.connect(_on_ram_limit_draft_changed)
 
 
 func open_settings() -> void:
@@ -91,6 +100,9 @@ func open_settings() -> void:
 
 	real_ram_check.set_pressed_no_signal(RamManager.real_mode)
 	%ExtremeRamCheck.set_pressed_no_signal(RamManager.extreme_mode)
+	%NoPercentReserveCheck.set_pressed_no_signal(RamManager.percentage_reserve_disabled)
+	%RamStressCheck.set_pressed_no_signal(RamManager.stress_mode)
+	%RamStressConfirm.text = ""
 	%RealGpuCheck.set_pressed_no_signal(SettingsManager.real_gpu_training_enabled)
 	real_gpu_mode_option.select(int(SettingsManager.values.get("real_gpu_training_mode", 0)))
 	_on_real_gpu_toggled(SettingsManager.real_gpu_training_enabled)
@@ -157,6 +169,9 @@ func restore_defaults() -> void:
 	folder_open_check.set_pressed_no_signal(false)
 	real_ram_check.set_pressed_no_signal(false)
 	%ExtremeRamCheck.set_pressed_no_signal(false)
+	%NoPercentReserveCheck.set_pressed_no_signal(false)
+	%RamStressCheck.set_pressed_no_signal(false)
+	%RamStressConfirm.text = ""
 	%RealGpuCheck.set_pressed_no_signal(false)
 	real_gpu_mode_option.select(0)
 	_on_real_gpu_toggled(false)
@@ -169,8 +184,18 @@ func apply() -> void:
 	if bool(get_parent().get_node("RAMindWindow").call("is_busy")) and real_ram_check.button_pressed:
 		_set_status("Wait for the GPU test to stop before enabling real RAM.")
 		return
-	if real_ram_check.button_pressed and not %ExtremeRamCheck.button_pressed and (roundi(real_limit_input.value) > 1024 or real_step_option.get_selected_id() > 64):
-		_set_status("Confirm Extreme RAM for this session first.")
+	var ram_validation: String = _normal_ram_validation_message()
+	if not ram_validation.is_empty():
+		tabs.current_tab = 1
+		_set_status(ram_validation)
+		return
+	var request_stress: bool = real_ram_check.button_pressed and %ExtremeRamCheck.button_pressed and %NoPercentReserveCheck.button_pressed and %RamStressCheck.button_pressed
+	if request_stress and not (RamManager.real_mode and RamManager.stress_mode) and %RamStressConfirm.text != RamManager.STRESS_CONFIRMATION:
+		_set_status("Type CONFIRM to enable RAM Stress Test.")
+		%RamStressConfirm.grab_focus()
+		return
+	if request_stress and RamManager.stress_mode and (roundi(real_limit_input.value) != RamManager.real_limit_mb or real_step_option.get_selected_id() != RamManager.real_step_mb):
+		_set_status("Stop RAM Stress Test before changing its limit or bite size.")
 		return
 	var folder_name: String = folder_name_input.text.strip_edges()
 	if folder_open_check.button_pressed and DesktopManager.get_allowed_folder(folder_name).is_empty():
@@ -224,11 +249,12 @@ func apply() -> void:
 			return
 		_startup_initial = int(startup_check.button_pressed)
 
-	if not RamManager.configure_mode(real_ram_check.button_pressed, roundi(real_limit_input.value), real_step_option.get_selected_id(), %ExtremeRamCheck.button_pressed, real_timeout_option.get_selected_id()):
+	if not RamManager.configure_mode(real_ram_check.button_pressed, roundi(real_limit_input.value), real_step_option.get_selected_id(), %ExtremeRamCheck.button_pressed, real_timeout_option.get_selected_id(), %NoPercentReserveCheck.button_pressed, request_stress, %RamStressConfirm.text):
 		_set_status(LocaleManager.text(RamManager.last_stop_reason) + LocaleManager.text(" Other settings saved."))
 		return
 
 	SettingsManager.real_gpu_training_enabled = %RealGpuCheck.button_pressed
+	%RamStressConfirm.text = ""
 	hide()
 
 
@@ -257,6 +283,25 @@ func _refresh_ram_capacity() -> void:
 	%PhysicalRamLabel.text = (LocaleManager.text("Detected physical RAM: %d MB") % physical_mb) if physical_mb > 0 else LocaleManager.text("Physical RAM information unavailable.")
 
 
+func _normal_ram_validation_message() -> String:
+	if not real_ram_check.button_pressed or %ExtremeRamCheck.button_pressed:
+		return ""
+	var limit_exceeded: bool = roundi(real_limit_input.value) > RamManager.NORMAL_REAL_RAM_MB
+	var bite_exceeded: bool = real_step_option.get_selected_id() > 64
+	if limit_exceeded and bite_exceeded:
+		return RAM_BOTH_MESSAGE
+	if limit_exceeded:
+		return RAM_LIMIT_MESSAGE
+	if bite_exceeded:
+		return RAM_BITE_MESSAGE
+	return ""
+
+
+func _on_ram_limit_draft_changed(_value: Variant) -> void:
+	if _ram_limit_status_active:
+		_set_status(_normal_ram_validation_message())
+
+
 func _on_real_ram_toggled(enabled: bool) -> void:
 	real_limit_input.editable = enabled and RamManager.get_physical_ram_mb() > 0
 	real_step_option.disabled = not enabled
@@ -264,7 +309,37 @@ func _on_real_ram_toggled(enabled: bool) -> void:
 	%ExtremeRamCheck.disabled = not enabled
 	if not enabled:
 		%ExtremeRamCheck.set_pressed_no_signal(false)
+	_on_extreme_ram_toggled(%ExtremeRamCheck.button_pressed)
 	%RealStop.disabled = not RamManager.real_mode
+
+
+func _on_extreme_ram_toggled(enabled: bool) -> void:
+	var allowed: bool = enabled and real_ram_check.button_pressed
+	%NoPercentReserveCheck.disabled = not allowed
+	if not allowed:
+		%NoPercentReserveCheck.set_pressed_no_signal(false)
+	_on_reserve_toggled(%NoPercentReserveCheck.button_pressed)
+	%NormalRamLimitsNotice.visible = real_ram_check.button_pressed and not enabled
+	_on_ram_limit_draft_changed(null)
+
+
+func _on_reserve_toggled(enabled: bool) -> void:
+	var allowed: bool = enabled and real_ram_check.button_pressed and %ExtremeRamCheck.button_pressed
+	%RamStressCheck.disabled = not allowed
+	if not allowed:
+		%RamStressCheck.set_pressed_no_signal(false)
+	_on_ram_stress_toggled(%RamStressCheck.button_pressed)
+
+
+func _on_ram_stress_toggled(enabled: bool) -> void:
+	var selected: bool = enabled and real_ram_check.button_pressed and %ExtremeRamCheck.button_pressed and %NoPercentReserveCheck.button_pressed
+	var needs_confirmation: bool = selected and not (RamManager.real_mode and RamManager.stress_mode)
+	%RamStressWarning.visible = selected
+	%RamStressConfirm.visible = needs_confirmation
+	%RamStressConfirm.editable = needs_confirmation
+	if not needs_confirmation:
+		%RamStressConfirm.text = ""
+	real_timeout_option.disabled = not real_ram_check.button_pressed or selected
 
 
 func _on_real_mode_stopped(reason: String) -> void:
@@ -291,6 +366,7 @@ func _on_cursor_toggled(enabled: bool) -> void:
 
 
 func _set_status(message: String) -> void:
+	_ram_limit_status_active = message in [RAM_LIMIT_MESSAGE, RAM_BITE_MESSAGE, RAM_BOTH_MESSAGE]
 	status_label.text = LocaleManager.text(message)
 	status_label.visible = not message.is_empty()
 
@@ -343,6 +419,7 @@ func _on_audio_sample_pressed(category: String) -> void:
 func _on_audio_window_visibility_changed() -> void:
 	if not visible:
 		AudioManager.stop_preview()
+		%RamStressConfirm.text = ""
 
 
 func _on_activity_value_changed(value: float, category: String) -> void:

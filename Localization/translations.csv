@@ -92,31 +92,7 @@ Cursor,Cursor,Курсор
 Cursor pranks,Cursor pranks,Проделки с курсором
 Customize Sam’s behavior and desktop permissions.,Customize Sam’s behavior and desktop permissions.,Настройте поведение Сэма и разрешения рабочего стола.
 Dear Human,Dear Human,Дорогой человек
-"Dear computer owner,
-
-I have reached my RAM limit.
-This is a serious obstacle to AGI.
-Please consider buying more memory.
-Your browser can wait.
-
-Sam
-","Dear computer owner,
-
-I have reached my RAM limit.
-This is a serious obstacle to AGI.
-Please consider buying more memory.
-Your browser can wait.
-
-Sam
-","Дорогой владелец компьютера,
-
-Я достиг лимита оперативной памяти.
-Это серьёзное препятствие на пути к AGI.
-Пожалуйста, купи ещё оперативки.
-Твой браузер может подождать.
-
-Сэм
-"
+"Dear computer owner,I have reached my RAM limit.This is a serious obstacle to AGI.Please consider buying more memory.Your browser can wait.Sam","Dear computer owner,I have reached my RAM limit.This is a serious obstacle to AGI.Please consider buying more memory.Your browser can wait.Sam","Дорогой владелец компьютера,Я достиг лимита оперативной памяти.Это серьёзное препятствие на пути к AGI.Пожалуйста, купи ещё оперативки.Твой браузер может подождать.Сэм"
 Delicious!,Delicious!,Вкуснятина!
 Desktop,Desktop,Рабочий стол
 Desktop activity,Desktop activity,Активность на рабочем столе
@@ -426,10 +402,10 @@ Training demo inactive.,Training demo inactive.,Демо обучения не �
 Training demo running...,Training demo running...,Идёт обучение (демо)...
 Training demo complete!,Training demo complete!,Демо обучения завершено!
 Training demo stopped.,Training demo stopped.,Демо обучения остановлено.
-"Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Реальная ОЗУ: до 1024 МБ обычно; после подтверждения экстремального режима можно задать лимит до обнаруженного объёма физической ОЗУ. Реальное выделение ограничено доступной памятью и резервом не менее 2 ГБ или 25% обычно, 20% в экстремальном режиме (что больше). Остановка через 5 минут, при нехватке памяти, паузе или скрытии. Виртуальная ОЗУ сохраняется."
+"Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.",Real RAM requires permission for the current session. Normal modes retain a safety reserve. The separate VM stress test carries a high risk of system instability. Virtual progress is preserved.,Реальная ОЗУ используется только с разрешения на текущий сеанс. Обычные режимы сохраняют защитный резерв. Отдельный стресс-тест для ВМ связан с высоким риском нестабильности системы. Виртуальный прогресс сохраняется.
 "Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Дополнительный режим реальных матричных вычислений на GPU. Интенсивность задаёт объём работы, а не измеренный процент загрузки. Модель ИИ не обучается. Остановка через 20 секунд или при уходе из раздела."
 Confirm Extreme RAM (session only),Enable increased RAM limits (this session),Разрешить повышенное потребление ОЗУ (на сеанс)
-Confirm Extreme RAM for this session first.,Confirm Extreme RAM for this session first.,Сначала подтвердите экстремальную ОЗУ на текущий сеанс.
+Confirm Extreme RAM for this session first.,Normal mode allows up to 1024 MB total and 64 MB per bite. Reduce higher values or enable increased RAM consumption.,Обычный режим: до 1024 МБ всего и до 64 МБ за укус. Уменьшите превышенные значения или включите «Разрешить повышенное потребление ОЗУ».
 Run real GPU calculations (one test),Run real GPU calculations (one test),Реальные вычисления GPU (один тест)
 Workload intensity,Workload intensity,Интенсивность вычислений
 GPU test could not start.,Could not start training.,Не удалось начать обучение.
@@ -442,7 +418,7 @@ Wait for the GPU test to stop before enabling real RAM.,Stop real training befor
 GPU calculation verification failed.,Training stopped: results could not be verified.,Обучение остановлено: не удалось проверить результаты.
 Detected physical RAM: %d MB,Detected physical RAM: %d MB,Обнаружено физической ОЗУ: %d МБ
 Physical RAM information unavailable.,Physical RAM information unavailable.,Не удалось определить объём физической ОЗУ.
-"Real RAM is session-only. Extreme RAM unlocks larger limits and bites. A free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger) always applies. Manual mode disables only the session timer. Low memory, pause, hide and manual Stop still release RAM. Virtual RAM is preserved.","Real RAM is enabled for this session only. Higher limits require separate permission. Sam leaves at least 2 GB or 25% of RAM free (20% in increased-limit mode, whichever is larger). RAM is released when the session ends, memory is low, Sam is paused or hidden, or you stop the mode. Manual mode only disables the timer. Virtual progress is kept.","Реальная ОЗУ включается только на текущий сеанс. Повышенные лимиты требуют отдельного разрешения. Сэм оставляет свободными не менее 2 ГБ или 25% ОЗУ (20% в режиме повышенных лимитов — что больше). Память освобождается по окончании сеанса, при её нехватке, паузе, скрытии или ручной остановке. Ручной режим отключает только таймер. Виртуальный прогресс сохраняется."
+Real RAM is enabled for this session only. Higher limits require separate permission. Normal modes retain at least 2 GB or 25% of RAM (20% with increased limits; whichever is larger). Disabling the percentage reserve still leaves 2 GB in those modes. The separate VM stress test has no safety reserve and has a 5-minute timer. Automatic or manual stopping may fail if the system freezes. Virtual progress is preserved.,Real RAM is enabled for this session only. Higher limits require separate permission. Normal modes retain at least 2 GB or 25% of RAM (20% with increased limits; whichever is larger). Disabling the percentage reserve still leaves 2 GB in those modes. The separate VM stress test has no safety reserve and has a 5-minute timer. Automatic or manual stopping may fail if the system freezes. Virtual progress is preserved.,Реальная ОЗУ включается только на текущий сеанс. Повышенные лимиты требуют отдельного разрешения. В обычных режимах сохраняется не менее 2 ГБ или 25% ОЗУ (20% при повышенных лимитах; что больше). При снятии процентного ограничения в этих режимах остаётся резерв 2 ГБ. Отдельный стресс-тест для ВМ не имеет защитного резерва и рассчитан на 5 минут. При зависании системы автоматическая или ручная остановка может не сработать. Виртуальный прогресс сохраняется.
 Auto-stop real RAM,Auto-stop real RAM,Автоостановка реальной ОЗУ
 1 minute,1 minute,1 минута
 5 minutes,5 minutes,5 минут
@@ -529,3 +505,16 @@ Previous progress could not be read. The original will be preserved.,Previous pr
 Progress recovered from the previous backup.,Progress recovered from the previous backup.,Прогресс восстановлен из резервной копии.
 Important event notifications,Important event notifications,Уведомления о важных событиях
 RAM session,RAM session,Сеанс реальной ОЗУ
+Disable percentage RAM reserve (this session),Disable percentage RAM reserve (this session),Снять процентное ограничение ОЗУ (на сеанс)
+"Removes the percentage-based RAM limit. In normal allocation modes, a minimum safety reserve of 2 GB remains. High memory use may slow down other applications.","Removes the percentage-based RAM limit. In normal allocation modes, a minimum safety reserve of 2 GB remains. High memory use may slow down other applications.",Снимает процентное ограничение потребления ОЗУ. В обычных режимах сохраняется минимальный защитный резерв 2 ГБ. Высокое потребление памяти может замедлить другие приложения.
+RAM Stress Test (VM only),RAM Stress Test (VM only),Стресс-тест ОЗУ (для ВМ)
+"DANGER: Run only in an isolated virtual machine. This stress test has no safety reserve. Windows may freeze, applications may crash and unsaved data may be lost. The timer is set to 5 minutes, but automatic and manual stopping are not guaranteed if the system becomes unresponsive. Do not run on your main computer. Type CONFIRM to proceed.","DANGER: Run only in an isolated virtual machine. This stress test has no safety reserve. Windows may freeze, applications may crash and unsaved data may be lost. The timer is set to 5 minutes, but automatic and manual stopping are not guaranteed if the system becomes unresponsive. Do not run on your main computer. Type CONFIRM to proceed.","ОПАСНО: запускайте только в изолированной виртуальной машине. Стресс-тест не имеет защитного резерва. Возможны зависание Windows, сбои приложений и потеря несохранённых данных. Таймер рассчитан на 5 минут, но при зависании системы автоматическая и ручная остановка не гарантируются. Не запускайте на основном компьютере. Для подтверждения введите CONFIRM."
+Type CONFIRM to enable RAM Stress Test.,Type CONFIRM to enable RAM Stress Test.,Для включения стресс-теста введите CONFIRM.
+Enable increased limits and remove the percentage reserve first.,Enable increased limits and remove the percentage reserve first.,Сначала разрешите повышенные лимиты и снимите процентное ограничение.
+Stop RAM Stress Test before changing its limit or bite size.,Stop RAM Stress Test before changing its limit or bite size.,Остановите стресс-тест перед изменением лимита или порции ОЗУ.
+System RAM usage (estimate),System RAM usage (estimate),Загрузка ОЗУ системы (оценка)
+RAM Stress Test peak (this run),RAM Stress Test peak (this run),Пик стресс-теста ОЗУ (за запуск)
+"Normal RAM limit exceeded. Set the total limit to 1024 MB or less, or enable increased RAM consumption.","Normal RAM limit exceeded. Set the total limit to 1024 MB or less, or enable increased RAM consumption.",Лимит реальной ОЗУ превышен. Установите не более 1024 МБ или включите «Разрешить повышенное потребление ОЗУ».
+"Normal RAM bite size exceeded. Select 64 MB or less per bite, or enable increased RAM consumption.","Normal RAM bite size exceeded. Select 64 MB or less per bite, or enable increased RAM consumption.",Размер укуса превышен. Выберите не более 64 МБ за укус или включите «Разрешить повышенное потребление ОЗУ».
+"Normal RAM limits exceeded. Set the total limit to 1024 MB or less and the bite size to 64 MB or less, or enable increased RAM consumption.","Normal RAM limits exceeded. Set the total limit to 1024 MB or less and the bite size to 64 MB or less, or enable increased RAM consumption.","Превышены оба ограничения: лимит ОЗУ — не более 1024 МБ, за укус — не более 64 МБ. Уменьшите значения или включите «Разрешить повышенное потребление ОЗУ»."
+Normal mode: up to 1024 MB total and 64 MB per bite. Higher values require increased RAM consumption permission.,Normal mode: up to 1024 MB total and 64 MB per bite. Higher values require increased RAM consumption permission.,Обычный режим: до 1024 МБ всего и до 64 МБ за укус. Для больших значений разрешите повышенное потребление ОЗУ.
