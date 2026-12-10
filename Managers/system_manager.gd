@@ -78,10 +78,19 @@ func set_startup_registration(enabled: bool) -> Error:
 		var command: String = '"' + executable + '"'
 		if command.length() > 260:
 			return ERR_INVALID_PARAMETER
+		# OS.execute on Windows adds outer argument quotes when needed, but
+		# does not escape embedded quotes. Pass literal quotes to reg.exe so
+		# the stored executable path is quoted, including paths with spaces.
+		var registry_data: String = command.replace('"', '\\"')
 		var output: Array = []
-		if OS.execute(_registry_exe(), PackedStringArray(["add", RUN_KEY, "/v", RUN_VALUE, "/t", "REG_SZ", "/d", command, "/f"]), output, true) != 0:
+		var result: int = OS.execute(_registry_exe(), PackedStringArray(["add", RUN_KEY, "/v", RUN_VALUE, "/t", "REG_SZ", "/d", registry_data, "/f"]), output, true)
+		if result != 0:
+			push_warning("[System] Startup registration failed (reg.exe exit %d): %s" % [result, str(output)])
 			return ERR_CANT_CREATE
 	elif status == 1:
-		if OS.execute(_registry_exe(), PackedStringArray(["delete", RUN_KEY, "/v", RUN_VALUE, "/f"]), [], true) != 0:
+		var output: Array = []
+		var result: int = OS.execute(_registry_exe(), PackedStringArray(["delete", RUN_KEY, "/v", RUN_VALUE, "/f"]), output, true)
+		if result != 0:
+			push_warning("[System] Startup removal failed (reg.exe exit %d): %s" % [result, str(output)])
 			return ERR_CANT_CREATE
 	return OK if get_startup_registration() == int(enabled) else FAILED

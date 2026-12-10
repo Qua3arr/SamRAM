@@ -2,7 +2,23 @@
 
 Notable changes to SamRAM are documented here. This log summarizes the available development snapshots; it does not imply that every version has been publicly released. Versions are listed in reverse chronological order.
 
-## [0.9.1] - Unreleased
+## [1.0.0] - Initial release candidate
+
+The first planned public version of SamRAM, consolidating the desktop companion, virtual memory economy, server progression and RAMind laboratory. This entry describes the prepared source version; a Windows binary is not considered published until a GitHub Release is created.
+
+### Changed
+
+- Updated the application version and About window to 1.0.0.
+- Set the Windows executable file and product version metadata to 1.0.0.0.
+- Updated the README version information while retaining the download and source-build instructions.
+
+### Release validation
+
+- The preceding development snapshot includes the final RAM indicator, multiple desktop notes, AGI finale and virtual memory accounting improvements.
+- The exported Windows build, clean-machine startup, shutdown and resource-session cleanup still require runtime validation.
+- Experimental memory stress testing is intended only for an isolated disposable virtual machine.
+
+## [0.9.1] - Previous development snapshot
 
 Final pre-release polish for the Windows desktop pet.
 
@@ -64,5 +80,6 @@ Consolidated summary of the features already present in the project before the f
 - Adaptive frame-rate limits and background resource-use improvements.
 - Mouse-wheel changes to sliders disabled to make scrolling through settings more predictable.
 
+[1.0.0]: https://github.com/Qua3arr/SamRAM/releases
 [0.9.1]: https://github.com/Qua3arr/SamRAM/releases
 [0.9.0]: https://github.com/Qua3arr/SamRAM/releases

@@ -766,6 +766,7 @@ layout_mode = 2
 text = "Move real cursor (session only)"
 
 [node name="CursorNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Cursor/ScrollPadding/Content" unique_id=903331075]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "After the configured mouse idle interval, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated."
@@ -820,13 +821,13 @@ text = "Taskbar and tray"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-text = "Hide taskbar icon"
+text = "Do not take keyboard focus"
 
 [node name="TaskbarNotice" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-text = "Keep access through the system tray."
+text = "The system tray remains available. The taskbar icon may remain visible in Windows."
 autowrap_mode = 3
 
 [node name="SystemSeparator2" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/System/ScrollPadding/Content"]

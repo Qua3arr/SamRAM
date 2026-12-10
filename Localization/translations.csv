@@ -338,7 +338,7 @@ Upgrade (%d MB),Upgrade (%d MB),Улучшить (%d МБ)
 Upgrade a virtual server.,Upgrade a virtual server.,Улучшить виртуальный сервер.
 UpperL,UpperL,Левое плечо
 UpperR,UpperR,Правое плечо
-Version 0.9.0,Version 0.9.0,Версия 0.9.0
+Version 1.0.0,Version 1.0.0,Версия 1.0.0
 Virtual,Virtual,Виртуальная
 Virtual RAM theft,Virtual RAM theft,Кража виртуальной ОЗУ
 Virtual resources only. Drag racks to move them.,Virtual resources only. Drag racks to move them.,Только виртуальные ресурсы. Перетаскивайте стойки мышью.
@@ -537,3 +537,7 @@ The virtual servers demand a bigger budget.,The virtual servers demand a bigger 
 Thank you for supporting questionable AI research.,Thank you for supporting questionable AI research.,Спасибо за поддержку сомнительных исследований ИИ.
 "Dear computer owner,","Dear computer owner,","Дорогой владелец компьютера,"
 Sam,Sam,Сэм
+Do not take keyboard focus,Do not take keyboard focus,Не перехватывать фокус клавиатуры
+The system tray remains available. The taskbar icon may remain visible in Windows.,The system tray remains available. The taskbar icon may remain visible in Windows.,Управление через трей останется доступным. Значок на панели задач Windows может оставаться видимым.
+Sam will not take keyboard focus. Real cursor movement is disabled in this mode. The system tray remains available; Windows may still show the taskbar icon.,Sam will not take keyboard focus. Real cursor movement is disabled in this mode. The system tray remains available; Windows may still show the taskbar icon.,Сэм не будет перехватывать фокус клавиатуры. Перемещение реального курсора отключено. Управление через трей доступно; значок на панели задач Windows может оставаться видимым.
+Real cursor movement is unavailable in no-focus mode. Turn off Do not take keyboard focus in System and apply the settings. Chasing and dodging still work.,Real cursor movement is unavailable in no-focus mode. Turn off Do not take keyboard focus in System and apply the settings. Chasing and dodging still work.,Перемещение реального курсора недоступно в режиме без фокуса. Отключите «Не перехватывать фокус клавиатуры» во вкладке «Система» и примените настройки. Преследование курсора и уклонение продолжают работать.

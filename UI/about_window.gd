@@ -19,7 +19,7 @@ func _metadata(key: String) -> String:
 
 func _refresh_locale() -> void:
 	title = LocaleManager.text("About SamRAM")
-	%Version.text = LocaleManager.text("Version %s") % str(ProjectSettings.get_setting("application/config/version", "0.9.1"))
+	%Version.text = LocaleManager.text("Version %s") % str(ProjectSettings.get_setting("application/config/version", "1.0.0"))
 	%Author.text = LocaleManager.text("Author: %s") % _metadata("author")
 	%License.text = LocaleManager.text("Project license: %s") % _metadata("license")
 	%Engine.text = LocaleManager.text("Engine: Godot %s (MIT)") % str(Engine.get_version_info().get("string", "4.x"))

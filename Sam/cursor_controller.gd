@@ -209,7 +209,7 @@ func begin_escape(mouse: Vector2i) -> void:
 
 
 func can_attempt_grab() -> bool:
-	return SettingsManager.cursor_grab_enabled and OS.get_name() == "Windows" and DisplayServer.has_feature(DisplayServer.FEATURE_MOUSE_WARP)
+	return SettingsManager.cursor_grab_enabled and not get_window().unfocusable and OS.get_name() == "Windows" and DisplayServer.has_feature(DisplayServer.FEATURE_MOUSE_WARP)
 
 
 func can_grab() -> bool:

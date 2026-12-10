@@ -392,6 +392,14 @@ func _on_cursor_toggled(enabled: bool) -> void:
 	cursor_grab_check.disabled = not enabled or taskbar_check.button_pressed
 	if cursor_grab_check.disabled:
 		cursor_grab_check.set_pressed_no_signal(false)
+	_refresh_cursor_notice()
+
+
+func _refresh_cursor_notice() -> void:
+	var message: String = "After the configured mouse idle interval, Sam may move the cursor up to 60 pixels. Windows only; Sam must have focus. Moving the mouse or pressing a button stops the prank. No clicks are generated."
+	if taskbar_check.button_pressed:
+		message = "Real cursor movement is unavailable in no-focus mode. Turn off Do not take keyboard focus in System and apply the settings. Chasing and dodging still work."
+	%CursorNotice.text = LocaleManager.text(message)
 
 
 func _set_status(message: String) -> void:
@@ -419,7 +427,8 @@ func _refresh_system_notices() -> void:
 		startup_notice.text = LocaleManager.text("Windows startup registration is unavailable.")
 	else:
 		startup_notice.text = LocaleManager.text("Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again.")
-	taskbar_notice.text = LocaleManager.text("Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving the real cursor requires focus and will be disabled.") if not taskbar_check.disabled else LocaleManager.text("Requires Windows, a native pet window and a working system tray.")
+	taskbar_notice.text = LocaleManager.text("Sam will not take keyboard focus. Real cursor movement is disabled in this mode. The system tray remains available; Windows may still show the taskbar icon.") if not taskbar_check.disabled else LocaleManager.text("Requires Windows, a native pet window and a working system tray.")
+	_refresh_cursor_notice()
 
 func _on_taskbar_toggled(_enabled: bool) -> void:
 	_on_cursor_toggled(cursor_check.button_pressed)

@@ -7,7 +7,7 @@ SamRAM is a Windows desktop companion inspired by internet memes about AI, memor
 [![Download for Windows](https://img.shields.io/badge/Download-Windows%20x64-279b8a?style=for-the-badge)](https://github.com/Qua3arr/SamRAM/releases/latest/download/SamRAM-Windows-x64.zip)
 [![GitHub Releases](https://img.shields.io/badge/GitHub-Releases-24292f?style=for-the-badge&logo=github)](https://github.com/Qua3arr/SamRAM/releases)
 
-**Platform:** Windows x64 · **Engine:** Godot 4.7 (project configuration) · **Languages:** English and Russian
+**Version:** 1.0.0 · **Platform:** Windows x64 · **Engine:** Godot 4.7 (project configuration) · **Languages:** English and Russian
 
 > SamRAM is an independent, unofficial parody project. It is not affiliated with, sponsored by, or endorsed by OpenAI or Sam Altman. The in-game servers and AGI progression are fictional. RAMind's optional real training is a small local machine-learning experiment, not AGI.
 
@@ -44,6 +44,7 @@ The direct download button will work once a public, non-prerelease release conta
 - Optional desktop interactions allow him to interact with the mouse cursor, visit folders and use the edges of Windows application windows.
 - Control his appearance, behavior, sound and permissions through the settings.
 - Pause, hide, show or exit the application from its system tray menu.
+- Optional no-focus mode prevents Sam from taking keyboard focus and disables real cursor movement. Cursor chasing and dodging remain available. Windows may still display the taskbar icon.
 
 ### Memory collection and virtual infrastructure
 

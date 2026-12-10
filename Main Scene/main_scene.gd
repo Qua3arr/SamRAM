@@ -751,8 +751,8 @@ func _update_frame_budget() -> void:
 
 
 func _apply_taskbar_preference() -> void:
-	# Godot's no-focus flag excludes this native overlay from the taskbar.
-	# Never do so without the existing tray as an alternative means of exit.
+	# No-focus mode is not guaranteed to remove the Windows taskbar button.
+	# Keep the tray available as an alternative means of exit.
 	var hide_icon: bool = bool(SettingsManager.values["hide_taskbar_icon"]) and tray_controller.available and SystemManager.can_hide_taskbar()
 	var window: Window = get_window()
 	if window.unfocusable != hide_icon:
