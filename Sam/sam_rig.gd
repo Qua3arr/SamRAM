@@ -67,6 +67,8 @@ var visual_paused: bool = false
 var playback_rate: float = 1.0
 var talking: bool = false
 var talk_phase: float = 0.0
+var _talk_amount: float = 0.0
+var _sent_look_offset: Vector2 = Vector2.ZERO
 var look_offset: Vector2 = Vector2.ZERO
 var procedural_sway: Vector2 = Vector2.ZERO
 var sway_velocity: Vector2 = Vector2.ZERO
@@ -310,7 +312,8 @@ func set_visual_paused(value: bool) -> void:
 
 func set_talking(value: bool) -> void:
 	talking = value
-	if not talking:
+	if not talking and _talk_amount != 0.0:
+		_talk_amount = 0.0
 		face_material.set_shader_parameter("talk_amount", 0.0)
 
 func _process(delta: float) -> void:
@@ -392,7 +395,12 @@ func _update_talking(delta: float) -> void:
 		talk_phase += delta * 14.0
 		# Full open/closed phases with short interpolation between them.
 		target_amount = smoothstep(-0.45, 0.45, sin(talk_phase) + 0.18 * sin(talk_phase * 2.1))
-	face_material.set_shader_parameter("talk_amount", lerpf(float(face_material.get_shader_parameter("talk_amount")), target_amount, 1.0 - exp(-12.0 * delta)))
+	var next_amount: float = lerpf(_talk_amount, target_amount, 1.0 - exp(-12.0 * delta))
+	if absf(next_amount) < 0.001 and target_amount == 0.0:
+		next_amount = 0.0
+	if next_amount != _talk_amount:
+		_talk_amount = next_amount
+		face_material.set_shader_parameter("talk_amount", _talk_amount)
 
 func _update_eye_tracking(delta: float) -> void:
 	var desired := Vector2.ZERO
@@ -409,7 +417,9 @@ func _update_eye_tracking(delta: float) -> void:
 		if idle_variant == &"LookAround":
 			desired.x += idle_side * 0.45
 	look_offset = look_offset.lerp(desired * Vector2(4.3, 2.7), 1.0 - exp(-8.0 * delta))
-	face_material.set_shader_parameter("look_offset", look_offset)
+	if _sent_look_offset.distance_squared_to(look_offset) >= 0.0004:
+		_sent_look_offset = look_offset
+		face_material.set_shader_parameter("look_offset", look_offset)
 
 func _update_idle_variation(delta: float) -> void:
 	if current_pose != &"Idle" or talking:
@@ -449,6 +459,10 @@ func _update_secondary_motion(delta: float) -> void:
 		source = flight_velocity
 	var target := Vector2(clampf(-source.x * facing * 0.0012, -0.9, 0.9), clampf(-source.y * 0.0009, -0.8, 0.8))
 	# Stable damped spring, bounded even if a frame stalls.
+	if target == Vector2.ZERO and procedural_sway.length_squared() < 0.000001 and sway_velocity.length_squared() < 0.000001:
+		procedural_sway = Vector2.ZERO
+		sway_velocity = Vector2.ZERO
+		return
 	var remaining: float = minf(delta, 0.10)
 	while remaining > 0.00001:
 		var step: float = minf(remaining, 1.0 / 120.0)

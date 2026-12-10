@@ -83,7 +83,7 @@ func choose_action() -> void:
 		set_state(State.RANDOM_EVENT)
 		return
 
-	if not RamManager.can_steal() and SettingsManager.activity_rate("desktop") > 0.0 and DesktopManager.can_write_note():
+	if RamManager.is_limit_reached() and SettingsManager.activity_rate("desktop") > 0.0 and DesktopManager.can_write_note():
 		set_state(State.WRITE_NOTE)
 		return
 

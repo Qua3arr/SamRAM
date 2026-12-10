@@ -19,7 +19,7 @@ content_margin_top = 8.0
 content_margin_bottom = 8.0
 
 [node name="AchievementToast" type="Window"]
-size = Vector2i(340, 90)
+size = Vector2i(370, 116)
 visible = false
 wrap_controls = false
 unresizable = true
@@ -44,6 +44,7 @@ layout_mode = 2
 theme_override_constants/separation = 13
 
 [node name="Icon" type="TextureRect" parent="Panel/Row"]
+unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(36, 36)
 size_flags_horizontal = 0
@@ -60,6 +61,7 @@ alignment = 1
 theme_override_constants/separation = 4
 
 [node name="Heading" type="Label" parent="Panel/Row/Content"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.94510, 0.80392, 0.48235, 1)
@@ -68,7 +70,7 @@ text = "ACHIEVEMENT UNLOCKED"
 [node name="Reward" type="Label" parent="Panel/Row/Content"]
 layout_mode = 2
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 text = "First Byte"
 

@@ -54,6 +54,10 @@ func get_limit_mb() -> int:
 	return _effective_limit_mb if real_mode else MAX_RAM_MB
 
 
+func is_limit_reached() -> bool:
+	return stolen_ram >= get_limit_mb() and _pending_mb == 0
+
+
 func can_steal() -> bool:
 	return stolen_ram < get_limit_mb() and (not real_mode or (_pending_mb == 0 and Time.get_ticks_msec() - _last_theft_ms >= MIN_THEFT_INTERVAL_MS))
 

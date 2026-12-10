@@ -2,6 +2,7 @@ extends Window
 class_name SamRAMindWindow
 
 signal back_requested
+signal training_completed(real: bool)
 
 const TRAINING_SECONDS: float = 20.0
 var _gpu = preload("res://Managers/gpu_training_demo.gd").new()
@@ -13,6 +14,8 @@ var _last_controls_ms: int = -1
 var _metrics: Dictionary = {}
 var _message: String = "Ready for training"
 var _last_real: bool = false
+var _last_stress: bool = false
+var _intensity_dirty: bool = false
 
 @onready var intensity: HSlider = %TrainingIntensity
 @onready var visual: Control = %TrainingVisual
@@ -29,13 +32,16 @@ func _ready() -> void:
 	%TrainingStart.pressed.connect(_start_training)
 	%TrainingStop.pressed.connect(stop_training)
 	intensity.value_changed.connect(_on_intensity_changed)
+	intensity.drag_ended.connect(_on_intensity_drag_ended)
 	_refresh_locale()
 	_on_intensity_changed(intensity.value)
 	set_process(false)
 
 func open_lab() -> void:
-	if not is_busy() and _last_real != SettingsManager.real_gpu_training_enabled:
+	if not is_busy() and (_last_real != SettingsManager.real_gpu_training_enabled or (_last_real and _last_stress != _training_mode_is_stress())):
 		_last_real = SettingsManager.real_gpu_training_enabled
+		_last_stress = _training_mode_is_stress()
+		%TrainingChart.clear_history()
 		_metrics.clear()
 		_message = "Ready for training"
 		progress.value = 0.0
@@ -56,7 +62,16 @@ func _refresh_locale() -> void:
 	_refresh_display()
 	_refresh_controls()
 
+func _on_intensity_drag_ended(_changed: bool) -> void:
+	_save_intensity()
+
+func _save_intensity() -> void:
+	if _intensity_dirty:
+		if SettingsManager.save_settings({"training_intensity": roundi(intensity.value)}) == OK:
+			_intensity_dirty = false
+
 func _on_intensity_changed(value: float) -> void:
+	_intensity_dirty = roundi(value) != int(SettingsManager.values.get("training_intensity", 50))
 	%TrainingIntensityValue.text = "%d%%" % roundi(value)
 	_refresh_controls()
 
@@ -108,8 +123,11 @@ func _refresh_display() -> void:
 func _start_training() -> void:
 	if not _allowed() or is_busy() or intensity.value <= 0.0:
 		return
+	_save_intensity()
 	_metrics = {}
+	%TrainingChart.clear_history()
 	_last_real = SettingsManager.real_gpu_training_enabled
+	_last_stress = _training_mode_is_stress()
 	progress.value = 0.0
 	if _last_real:
 		if not _gpu.start(roundi(intensity.value), _training_mode_is_stress()):
@@ -143,6 +161,7 @@ func stop_training() -> void:
 func _on_visibility_changed() -> void:
 	if not visible:
 		stop_training()
+		_save_intensity()
 	set_process(visible or _gpu_running)
 
 func _process(_delta: float) -> void:
@@ -154,6 +173,8 @@ func _process(_delta: float) -> void:
 		_message = str(_metrics.get("message", "GPU test could not start."))
 		if bool(_metrics.get("ok", false)):
 			progress.value = 100.0
+			training_completed.emit(true)
+		%TrainingChart.add_metrics(_metrics)
 		visual.call("set_training_state", false, 0.0, progress.value / 100.0, intensity.value / 100.0)
 		_refresh_display()
 		_refresh_controls()
@@ -173,11 +194,13 @@ func _process(_delta: float) -> void:
 	visual.call("set_training_state", true, elapsed, ratio, intensity.value / 100.0)
 	if _gpu_running and now - _last_refresh_ms >= 200:
 		_metrics = _gpu.metrics()
+		%TrainingChart.add_metrics(_metrics)
 		_last_refresh_ms = now
 		_refresh_display()
 	if elapsed >= TRAINING_SECONDS and not _gpu_running:
 		_started_ms = -1
 		_message = "Virtual training complete."
+		training_completed.emit(false)
 		visual.call("set_training_state", false, 0.0, 1.0, intensity.value / 100.0)
 		_refresh_display()
 		_refresh_controls()
@@ -191,3 +214,6 @@ func _training_mode_name() -> String:
 
 func _exit_tree() -> void:
 	_gpu.shutdown()
+	# Avoid a settings_changed callback into a scene being torn down.
+	if _intensity_dirty and is_instance_valid(intensity):
+		SettingsManager.save_settings({"training_intensity": roundi(intensity.value)}, false)

@@ -143,6 +143,7 @@ func update_fields(data: Dictionary) -> void:
 	window_interactions_check.disabled = OS.get_name() != "Windows" or Engine.is_embedded_in_editor()
 	window_interactions_check.set_pressed_no_signal(bool(data["window_interactions_enabled"]))
 	random_events_check.set_pressed_no_signal(bool(data["random_events_enabled"]))
+	%EventNotificationsCheck.set_pressed_no_signal(bool(data.get("event_notifications", true)))
 	cursor_check.set_pressed_no_signal(bool(data["cursor_interactions_enabled"]))
 	_on_cursor_toggled(cursor_check.button_pressed)
 	folder_name_input.text = str(data["desktop_folder_name"])
@@ -197,6 +198,7 @@ func apply() -> void:
 		"desktop_notes_enabled": desktop_notes_check.button_pressed,
 		"desktop_notes_open": desktop_notes_check.button_pressed and desktop_open_check.button_pressed,
 		"random_events_enabled": random_events_check.button_pressed,
+		"event_notifications": %EventNotificationsCheck.button_pressed,
 		"window_interactions_enabled": window_interactions_check.button_pressed,
 		"cursor_interactions_enabled": cursor_check.button_pressed,
 		"desktop_folder_name": folder_name

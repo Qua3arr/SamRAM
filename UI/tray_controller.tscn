@@ -15,7 +15,7 @@ script = ExtResource("1_script")
 
 [node name="TrayMenu" type="PopupMenu" parent="."]
 force_native = true
-item_count = 14
+item_count = 15
 item_0/text = "SamRAM"
 item_0/id = 100
 item_0/separator = true
@@ -43,8 +43,10 @@ item_11/id = 105
 item_11/separator = true
 item_12/text = "About"
 item_12/id = 12
-item_13/text = "Exit SamRAM"
-item_13/id = 8
+item_13/text = "Quick guide"
+item_13/id = 14
+item_14/text = "Exit SamRAM"
+item_14/id = 8
 theme = ExtResource("ui_theme")
 
 [connection signal="id_pressed" from="TrayMenu" to="." method="_on_tray_menu_id_pressed"]

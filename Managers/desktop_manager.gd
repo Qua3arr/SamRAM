@@ -14,7 +14,7 @@ func can_write_note() -> bool:
 
 
 func write_ram_note() -> bool:
-	if not can_write_note() or RamManager.can_steal():
+	if not can_write_note() or not RamManager.is_limit_reached():
 		return false
 
 	# Only one automatic attempt per session, including failures.

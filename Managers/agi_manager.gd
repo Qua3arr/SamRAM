@@ -1,5 +1,7 @@
 extends Node
 
+signal milestone_reached(percent: int)
+
 # No compute jobs or network requests: AGI is a fictional progression meter.
 var _elapsed: float = 0.0
 var _penalty_seconds: float = 0.0
@@ -42,7 +44,11 @@ func bonus(amount: float) -> void:
 		_add_progress(amount)
 
 func _add_progress(amount: float) -> void:
-	StatisticsManager.values["agi_progress"] = clampf(progress() + amount, 0.0, 100.0)
+	var before: float = progress()
+	StatisticsManager.values["agi_progress"] = clampf(before + amount, 0.0, 100.0)
+	for threshold in [25, 50, 75, 100]:
+		if before < threshold and progress() >= threshold:
+			milestone_reached.emit(threshold)
 	StatisticsManager.save_progress()
 
 func delay_research(seconds: float) -> void:

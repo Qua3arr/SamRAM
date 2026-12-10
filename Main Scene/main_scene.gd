@@ -39,6 +39,7 @@ var behavior_paused: bool = false
 var sam_hidden: bool = false
 var window_minimized: bool = false
 var _menu_navigation_pending: bool = false
+var _guide: Window
 const BASE_PET_WINDOW_SIZE: int = 288
 var _applied_character_size: int = 0
 var _sleep_support_active: bool = false
@@ -93,6 +94,33 @@ func _ready() -> void:
 	if hide_index >= 0:
 		context_menu.set_item_disabled(hide_index, not tray_controller.available)
 	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
+	_guide = preload("res://UI/welcome_window.gd").new()
+	add_child(_guide)
+	_guide.visibility_changed.connect(_on_settings_window_visibility_changed)
+	RamManager.real_mode_stopped.connect(_on_ram_session_ended)
+	ramind_window.training_completed.connect(_on_training_completed)
+	AgiManager.milestone_reached.connect(_on_agi_milestone)
+	if not bool(SettingsManager.values.get("welcome_seen", false)) and DisplayServer.get_name() != "headless":
+		_guide.call_deferred("open_guide")
+
+
+func _on_ram_session_ended(reason: String) -> void:
+	if not sam_hidden and not window_minimized:
+		achievement_toast.show_event("RAM session", reason)
+
+
+func _on_training_completed(real: bool) -> void:
+	if not sam_hidden and not window_minimized:
+		achievement_toast.show_event("RAMind", "RAMind training complete." if real else "Virtual training complete.")
+
+
+func _on_agi_milestone(percent: int) -> void:
+	if not sam_hidden and not window_minimized:
+		achievement_toast.show_event("AGI research", "AGI milestone: %d%%", percent)
+
+
+func _guide_open() -> bool:
+	return is_instance_valid(_guide) and _guide.visible
 
 
 func _process(delta: float) -> void:
@@ -110,7 +138,7 @@ func _process(delta: float) -> void:
 		sam.set_visual_paused(window_minimized or _behavior_blocked())
 		return
 	var blocked: bool = _behavior_blocked()
-	if not blocked:
+	if not blocked and bool(SettingsManager.values["performance_monitor"]):
 		statistics_window.capture_pet_performance()
 	AudioManager.set_blocked(blocked)
 	DatacenterManager.set_display(not sam_hidden, bool(SettingsManager.values["always_on_top"]))
@@ -125,12 +153,18 @@ func _process(delta: float) -> void:
 		_sleep_support_active = true
 		_sleep_floor_y = float(get_window().position.y) + sam.get_body_bounds_in_window().end.y
 		_sleep_center_x = float(get_window().position.x) + sam.position.x
+	# Paused utility windows and hidden pets need no motion/audio sampling.
+	# Controllers are cancelled when entering a blocked state.
+	if blocked:
+		AudioManager.tick(0.0, sam.state_machine.current_state, sam.rig.current_pose, 0.0, 0.0, 0.0, true, false)
+		return
 	var before: Vector2i = get_window().position
 	var manual_before: bool = is_dragging or is_throwing
+	var distance: float = 0.0
 	_update_behavior(delta)
 	# Count only autonomous movement, not drag/throw distance.
 	if not manual_before and not is_dragging and not is_throwing:
-		var distance: float = Vector2(before).distance_to(Vector2(get_window().position))
+		distance = Vector2(before).distance_to(Vector2(get_window().position))
 		StatisticsManager.record_distance(distance)
 		if not _behavior_blocked():
 			sam.set_movement_speed(distance / maxf(delta, 0.001), delta)
@@ -138,7 +172,7 @@ func _process(delta: float) -> void:
 	var pose: StringName = sam.rig.current_pose
 	var anim_time: float = anim_player.current_animation_position if anim_player.is_playing() else 0.0
 	var anim_length: float = anim_player.current_animation_length if anim_player.is_playing() else 0.0
-	var moved: float = Vector2(before).distance_to(Vector2(get_window().position)) if not manual_before and not is_dragging and not is_throwing else 0.0
+	var moved: float = distance if not manual_before and not is_dragging and not is_throwing else 0.0
 	AudioManager.tick(delta, sam.state_machine.current_state, pose, anim_time, anim_length, moved, _behavior_blocked(), sam.speech_bubble.visible)
 
 
@@ -308,7 +342,7 @@ func _input(event: InputEvent) -> void:
 	if sam_hidden or window_minimized or _menu_navigation_pending or not event is InputEventMouseButton:
 		return
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible or _guide_open():
 		return
 
 	match event.button_index:
@@ -554,6 +588,8 @@ func _on_context_menu_action_requested(action: int) -> void:
 
 		SamContextMenu.Action.ABOUT:
 			_open_utility_window.call_deferred(about_window)
+		SamContextMenu.Action.HELP:
+			_open_utility_window.call_deferred(_guide)
 		
 	_on_context_menu_visibility_changed()
 	tray_controller.refresh(sam_hidden or window_minimized, behavior_paused)
@@ -589,7 +625,7 @@ func stop_movement() -> void:
 func _on_settings_window_visibility_changed() -> void:
 	action_timer.paused = _behavior_blocked()
 
-	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible:
+	if context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible or _guide_open():
 		window_controller.cancel()
 		desktop_controller.cancel()
 		cursor_controller.cancel()
@@ -671,13 +707,17 @@ func apply_settings() -> void:
 # The main scene alone controls the frame limit; preview scenes keep project defaults.
 func _update_frame_budget() -> void:
 	var cap: int = int(SettingsManager.values["max_fps"])
-	var utility_open: bool = _menu_navigation_pending or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible
+	var utility_open: bool = _menu_navigation_pending or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible or _guide_open()
 	if not utility_open and not is_dragging and not is_throwing:
 		if (sam_hidden or window_minimized) and bool(SettingsManager.values["low_usage_hidden"]):
 			cap = mini(cap, 10)
 		elif bool(SettingsManager.values["adaptive_fps"]) and not sam.speech_bubble.visible and not achievement_toast.visible and not RamManager.real_mode:
-			if behavior_paused or (sam.rig.current_pose == &"Sleep" and sam.rig.is_sleep_transition() and not is_moving):
+			if behavior_paused:
+				cap = mini(cap, 10)
+			elif sam.rig.current_pose == &"Sleep" and sam.rig.is_sleep_transition() and not is_moving:
 				cap = mini(cap, 15)
+			elif sam.state_machine.current_state == SamStateMachine.State.IDLE and not is_moving:
+				cap = mini(cap, 20)
 	if Engine.max_fps != cap:
 		Engine.max_fps = cap
 
@@ -697,7 +737,7 @@ func _apply_taskbar_preference() -> void:
 
 
 func _behavior_blocked() -> bool:
-	return _menu_navigation_pending or window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible
+	return _menu_navigation_pending or window_minimized or sam_hidden or behavior_paused or context_menu.visible or settings_window.visible or statistics_window.visible or achievements_window.visible or about_window.visible or ramind_window.visible or _guide_open()
 
 
 func _sync_window_minimized() -> bool:
@@ -710,7 +750,7 @@ func _sync_window_minimized() -> bool:
 		stop_movement()
 		sam.state_machine.set_state(SamStateMachine.State.IDLE)
 		sam.speech_bubble._on_speech_timer_timeout()
-		achievement_toast.set_notifications(false)
+		achievement_toast.clear_notifications()
 		if context_menu.visible:
 			context_menu.hide()
 		if RamManager.real_mode:
@@ -735,7 +775,7 @@ func _set_sam_hidden(hidden: bool) -> void:
 		stop_movement()
 		sam.state_machine.set_state(SamStateMachine.State.IDLE)
 		sam.speech_bubble._on_speech_timer_timeout()
-		achievement_toast.set_notifications(false)
+		achievement_toast.clear_notifications()
 		# Leave the root native window alive so its utility windows still work.
 		# Its contents are invisible and the entire window passes mouse clicks through.
 		sam.hide()
@@ -764,10 +804,13 @@ func _on_achievements_unlocked(titles: PackedStringArray) -> void:
 
 
 func can_start_ramind() -> bool:
-	return SystemManager.instance_allowed and not sam_hidden and not window_minimized and not behavior_paused and not settings_window.visible and not RamManager.real_mode
+	return SystemManager.instance_allowed and not sam_hidden and not window_minimized and not behavior_paused and not settings_window.visible and not _guide_open() and not RamManager.real_mode
 
 
 func _open_utility_window(window: Window) -> void:
+	if _guide_open() and window != _guide:
+		_guide.grab_focus()
+		return
 	if window.visible:
 		window.grab_focus()
 		return
@@ -800,6 +843,8 @@ func _open_utility_window(window: Window) -> void:
 		about_window.open_about()
 	elif window == ramind_window:
 		ramind_window.open_lab()
+	elif window == _guide:
+		_guide.call("open_guide")
 
 
 func _open_context_menu() -> void:
@@ -827,7 +872,7 @@ func _on_utility_back_requested() -> void:
 		_sync_window_minimized()
 	# Wait for the closed native dialog to release focus before showing the menu.
 	await get_tree().process_frame
-	if not settings_window.visible and not statistics_window.visible and not achievements_window.visible and not about_window.visible and not ramind_window.visible and not window_minimized:
+	if not settings_window.visible and not statistics_window.visible and not achievements_window.visible and not about_window.visible and not ramind_window.visible and not _guide_open() and not window_minimized:
 		_open_context_menu()
 	_menu_navigation_pending = false
 	_on_context_menu_visibility_changed()
@@ -838,7 +883,7 @@ func _on_progress_replaced() -> void:
 	stop_movement()
 	sam.state_machine.set_state(SamStateMachine.State.IDLE)
 	sam.speech_bubble._on_speech_timer_timeout()
-	achievement_toast.set_notifications(false)
+	achievement_toast.clear_notifications()
 	RamManager.restore_virtual_progress()
 	EventManager.reset_transient_progress()
 	AgiManager.reset_transient_progress()

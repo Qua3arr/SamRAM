@@ -17,7 +17,8 @@ enum Action {
 	ACHIEVEMENTS,
 	TOGGLE_VISIBILITY,
 	ABOUT,
-	RAMIND
+	RAMIND,
+	HELP
 }
 
 
@@ -49,7 +50,7 @@ func open_menu(behavior_paused: bool) -> void:
 
 func update_menu(behavior_paused: bool) -> void:
 	_last_paused = behavior_paused
-	for entry in [[Action.RELEASE_RAM, "Confiscate RAM"], [Action.STOP_REAL, "Stop real RAM demo"], [Action.TALK, "Talk to Sam"], [Action.SLEEP, "Send to bed"], [Action.WAKE_UP, "Wake"], [Action.SETTINGS, "Settings"], [Action.STATISTICS, "Statistics"], [Action.RAMIND, "RAMind research lab"], [Action.ABOUT, "About"], [Action.EXIT, "Close SamRAM"]]:
+	for entry in [[Action.RELEASE_RAM, "Confiscate RAM"], [Action.STOP_REAL, "Stop real RAM demo"], [Action.TALK, "Talk to Sam"], [Action.SLEEP, "Send to bed"], [Action.WAKE_UP, "Wake"], [Action.SETTINGS, "Settings"], [Action.STATISTICS, "Statistics"], [Action.RAMIND, "RAMind research lab"], [Action.ABOUT, "About"], [Action.HELP, "Quick guide"], [Action.EXIT, "Close SamRAM"]]:
 		set_text_by_id(int(entry[0]), LocaleManager.text(str(entry[1])))
 	set_text_by_id(RAM_INFO_ID, LocaleManager.text("%s RAM: %d / %d MB") % [
 		LocaleManager.text("Real") if RamManager.real_mode else LocaleManager.text("Virtual"),

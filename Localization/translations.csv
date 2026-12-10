@@ -196,7 +196,7 @@ Keep the tray icon and mouse clicks; the pet won't take keyboard focus. Moving t
 Landed,Landed,Приземление
 Language,Language,Язык
 Language changes when you press Apply.,Language changes when you press Apply.,Язык изменится после нажатия «Применить».
-Lifetime real demo RAM,Lifetime real demo RAM,Всего реальной ОЗУ (демо)
+Lifetime real demo RAM,Total real RAM collected,Всего собрано реальной ОЗУ
 Lifetime virtual RAM,Lifetime virtual RAM,Всего виртуальной ОЗУ
 MB,MB,МБ
 Master volume,Master volume,Общая громкость
@@ -229,7 +229,7 @@ OpenFolder,OpenFolder,Открытие папки
 Our virtual servers are overheating!,Our virtual servers are overheating!,Наши виртуальные серверы перегреваются!
 Pause,Pause,Пауза
 Paused,Paused,На паузе
-Peak real demo RAM,Peak real demo RAM,Пик реальной ОЗУ (демо)
+Peak real demo RAM,Peak real RAM usage,Максимум занятой реальной ОЗУ
 Peak virtual RAM,Peak virtual RAM,Пик виртуальной ОЗУ
 Performance,Performance,Производительность
 Permanently clear game progress after confirmation.,Permanently clear game progress after confirmation.,Удалить игровой прогресс после подтверждения.
@@ -259,12 +259,12 @@ Reach 4 GB of virtual RAM at once.,Reach 4 GB of virtual RAM at once.,Накоп
 Reach 50% fictional AGI progress.,Reach 50% fictional AGI progress.,Достичь 50% игрового прогресса AGI.
 Reach total compute level 12.,Reach total compute level 12.,Достичь суммарного уровня серверов 12.
 Real,Real,Реальная
-Real RAM demo (session only),Real RAM demo (session only),Демо реальной ОЗУ (на сеанс)
-Real allocation limit,Real allocation limit,Лимит выделения памяти
-Real mode stopped: 5-minute demo ended.,Real mode stopped: 5-minute demo ended.,Реальный режим остановлен: 5-минутное демо завершено.
-Real mode stopped: allocation failed.,Real mode stopped: allocation failed.,Реальный режим остановлен: не удалось выделить память.
-Real mode stopped: low free memory.,Real mode stopped: low free memory.,Реальный режим остановлен: мало свободной памяти.
-Real mode stopped: progress replaced.,Real mode stopped: progress replaced.,Реальный режим остановлен: прогресс заменён.
+Real RAM demo (session only),Use real RAM (this session),Использовать реальную ОЗУ (на сеанс)
+Real allocation limit,RAM limit,Лимит реальной ОЗУ
+Real mode stopped: 5-minute demo ended.,Real RAM released: session ended.,Реальная ОЗУ освобождена: сеанс завершён.
+Real mode stopped: allocation failed.,Real RAM released: memory could not be allocated.,Реальная ОЗУ освобождена: не удалось выделить память.
+Real mode stopped: low free memory.,Real RAM released to keep your computer responsive.,Реальная ОЗУ освобождена из-за нехватки свободной памяти.
+Real mode stopped: progress replaced.,Real RAM released: progress changed.,Реальная ОЗУ освобождена: прогресс изменён.
 Real mode unavailable: not enough free memory or memory info unavailable.,Real mode unavailable: not enough free memory or memory info unavailable.,Реальный режим недоступен: мало свободной памяти или нет сведений о ней.
 "Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again.","Registers this EXE for your Windows account on Apply. Windows Startup Apps can disable it independently. If you move the EXE, turn this off and on again.","При применении этот EXE добавляется в автозапуск вашей учётной записи Windows. Его можно отключить в настройках автозагрузки Windows. Если перенесёте EXE, выключите и снова включите эту настройку."
 Relaxed,Relaxed,Расслабленный
@@ -329,7 +329,7 @@ Statistics,Statistics,Статистика
 Steal 100 GB of virtual RAM in total.,Steal 100 GB of virtual RAM in total.,Украсть суммарно 100 ГБ виртуальной ОЗУ.
 Steal RAM for the first time.,Steal RAM for the first time.,Впервые украсть ОЗУ.
 Stolen RAM: 0 / 4096 MB,Stolen RAM: 0 / 4096 MB,Украдено ОЗУ: 0 / 4096 МБ
-Stop real RAM demo,Stop real RAM demo,Остановить демо реальной ОЗУ
+Stop real RAM demo,Release real RAM,Освободить реальную ОЗУ
 Successful cursor grabs,Successful cursor grabs,Успешные захваты курсора
 Successful thefts,Successful thefts,Успешные кражи
 Successfully move the cursor 10 times.,Successfully move the cursor 10 times.,Успешно переместить курсор 10 раз.
@@ -353,8 +353,8 @@ Time to upgrade my infrastructure.,Time to upgrade my infrastructure.,Пора �
 Time to write a letter...,Time to write a letter...,Пора написать письмо...
 Total runtime,Total runtime,Общее время работы
 "Trust me, I need it.","Trust me, I need it.","Поверь, мне нужнее."
-Unavailable in real RAM demo,Unavailable in real RAM demo,Недоступно в демо реальной ОЗУ
-Unavailable in real RAM demo. No real memory is spent.,Unavailable in real RAM demo. No real memory is spent.,Недоступно в демо реальной ОЗУ. Реальная память не расходуется.
+Unavailable in real RAM demo,Unavailable while using real RAM,Недоступно при использовании реальной ОЗУ
+Unavailable in real RAM demo. No real memory is spent.,Pause real RAM use to manage servers. Servers use virtual RAM only.,Остановите потребление реальной ОЗУ для управления серверами. Серверы используют только виртуальную память.
 Unlimited Greed,Unlimited Greed,Безграничная жадность
 Unlocked,Unlocked,Открыто
 Unofficial parody project. Not affiliated with or endorsed by OpenAI or Sam Altman. AGI and server activity are fictional.,Unofficial parody project. Not affiliated with or endorsed by OpenAI or Sam Altman. AGI and server activity are fictional.,Неофициальный пародийный проект. Не связан с OpenAI или Сэмом Альтманом и не одобрен ими. AGI и работа серверов вымышлены.
@@ -416,7 +416,7 @@ Last pet sample,Last pet sample,Последний замер при работ�
 No sample yet. Close Statistics and let Sam run.,No sample yet. Close Statistics and let Sam run.,Замера пока нет. Закройте статистику и дайте Сэму поработать.
 RAM per bite,RAM per bite,ОЗУ за один укус
 "Real RAM is opt-in for this session. Up to 1024 MB, with at least 2 GB or 25% of physical RAM kept free (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Real RAM is opt-in for this session. Up to 1024 MB, with at least 2 GB or 25% of physical RAM kept free (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Реальная ОЗУ включается только на текущий сеанс. До 1024 МБ с запасом не менее 2 ГБ или 25% физической ОЗУ (что больше). Остановка через 5 минут, при нехватке памяти, паузе или скрытии. Виртуальная ОЗУ сохраняется."
-Real RAM demo stopped.,Real RAM demo stopped.,Демо реальной ОЗУ остановлено.
+Real RAM demo stopped.,Real RAM released.,Реальная ОЗУ освобождена.
 Neural network training demo,Neural network training demo,Демо обучения нейросети
 "A short visual GPU demo of fictional neural network training. Intensity changes the animation, not a guaranteed GPU utilization. No AI training or background compute. Stops after 20 seconds or when this view is left.","A short visual GPU demo of fictional neural network training. Intensity changes the animation, not a guaranteed GPU utilization. No AI training or background compute. Stops after 20 seconds or when this view is left.","Короткая визуальная GPU-демонстрация вымышленного обучения нейросети. Интенсивность меняет анимацию, а не гарантирует процент загрузки GPU. Без обучения ИИ и фоновых вычислений. Остановка через 20 секунд или при уходе из этого раздела."
 Visual intensity,Visual intensity,Интенсивность визуализации
@@ -428,21 +428,21 @@ Training demo complete!,Training demo complete!,Демо обучения зав
 Training demo stopped.,Training demo stopped.,Демо обучения остановлено.
 "Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Real RAM: up to 1024 MB normally; with Extreme RAM confirmed, the requested limit can be set up to detected physical RAM. Actual allocation is restricted by available memory and a free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger). Stops after 5 minutes, on low memory, pause or hide. Virtual RAM is preserved.","Реальная ОЗУ: до 1024 МБ обычно; после подтверждения экстремального режима можно задать лимит до обнаруженного объёма физической ОЗУ. Реальное выделение ограничено доступной памятью и резервом не менее 2 ГБ или 25% обычно, 20% в экстремальном режиме (что больше). Остановка через 5 минут, при нехватке памяти, паузе или скрытии. Виртуальная ОЗУ сохраняется."
 "Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Optional real GPU matrix calculations. Intensity controls workload, not measured GPU utilization. No actual AI model is trained. Stops after 20 seconds or when this view is left.","Дополнительный режим реальных матричных вычислений на GPU. Интенсивность задаёт объём работы, а не измеренный процент загрузки. Модель ИИ не обучается. Остановка через 20 секунд или при уходе из раздела."
-Confirm Extreme RAM (session only),Confirm Extreme RAM (session only),Подтвердить экстремальную ОЗУ (на сеанс)
+Confirm Extreme RAM (session only),Enable increased RAM limits (this session),Разрешить повышенное потребление ОЗУ (на сеанс)
 Confirm Extreme RAM for this session first.,Confirm Extreme RAM for this session first.,Сначала подтвердите экстремальную ОЗУ на текущий сеанс.
 Run real GPU calculations (one test),Run real GPU calculations (one test),Реальные вычисления GPU (один тест)
 Workload intensity,Workload intensity,Интенсивность вычислений
-GPU test could not start.,GPU test could not start.,Не удалось запустить тест GPU.
+GPU test could not start.,Could not start training.,Не удалось начать обучение.
 GPU matrix test running...,GPU matrix test running...,Выполняются матричные вычисления GPU...
 GPU matrix test completed. Batches,GPU matrix test completed. Batches,Тест GPU завершён. Пакетов
 GPU matrix test stopped. Batches,GPU matrix test stopped. Batches,Тест GPU остановлен. Пакетов
-GPU compute unavailable on this renderer or driver.,GPU compute unavailable on this renderer or driver.,Вычисления GPU недоступны на текущем рендерере или драйвере.
-GPU test failed to create resources.,GPU test failed to create resources.,Не удалось создать ресурсы теста GPU.
-Wait for the GPU test to stop before enabling real RAM.,Wait for the GPU test to stop before enabling real RAM.,Дождитесь остановки теста GPU перед включением реальной ОЗУ.
-GPU calculation verification failed.,GPU calculation verification failed.,Не удалось проверить результат вычислений GPU.
+GPU compute unavailable on this renderer or driver.,Real training is not supported by this graphics configuration.,Эта конфигурация видеокарты не поддерживает реальное обучение.
+GPU test failed to create resources.,Could not prepare GPU training.,Не удалось подготовить обучение на видеокарте.
+Wait for the GPU test to stop before enabling real RAM.,Stop real training before using real RAM.,Остановите обучение перед включением реальной ОЗУ.
+GPU calculation verification failed.,Training stopped: results could not be verified.,Обучение остановлено: не удалось проверить результаты.
 Detected physical RAM: %d MB,Detected physical RAM: %d MB,Обнаружено физической ОЗУ: %d МБ
 Physical RAM information unavailable.,Physical RAM information unavailable.,Не удалось определить объём физической ОЗУ.
-"Real RAM is session-only. Extreme RAM unlocks larger limits and bites. A free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger) always applies. Manual mode disables only the session timer. Low memory, pause, hide and manual Stop still release RAM. Virtual RAM is preserved.","Real RAM is session-only. Extreme RAM unlocks larger limits and bites. A free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger) always applies. Manual mode disables only the session timer. Low memory, pause, hide and manual Stop still release RAM. Virtual RAM is preserved.","Реальная ОЗУ включается только на текущий сеанс. Экстремальный режим открывает большие лимиты и укусы. Всегда сохраняется резерв не менее 2 ГБ или 25% обычно, 20% в экстремальном режиме (что больше). Ручной режим отключает только таймер. При нехватке памяти, паузе, скрытии или ручной остановке ОЗУ освобождается. Виртуальная ОЗУ сохраняется."
+"Real RAM is session-only. Extreme RAM unlocks larger limits and bites. A free RAM reserve of at least 2 GB or 25% normally, 20% in Extreme mode (whichever is larger) always applies. Manual mode disables only the session timer. Low memory, pause, hide and manual Stop still release RAM. Virtual RAM is preserved.","Real RAM is enabled for this session only. Higher limits require separate permission. Sam leaves at least 2 GB or 25% of RAM free (20% in increased-limit mode, whichever is larger). RAM is released when the session ends, memory is low, Sam is paused or hidden, or you stop the mode. Manual mode only disables the timer. Virtual progress is kept.","Реальная ОЗУ включается только на текущий сеанс. Повышенные лимиты требуют отдельного разрешения. Сэм оставляет свободными не менее 2 ГБ или 25% ОЗУ (20% в режиме повышенных лимитов — что больше). Память освобождается по окончании сеанса, при её нехватке, паузе, скрытии или ручной остановке. Ручной режим отключает только таймер. Виртуальный прогресс сохраняется."
 Auto-stop real RAM,Auto-stop real RAM,Автоостановка реальной ОЗУ
 1 minute,1 minute,1 минута
 5 minutes,5 minutes,5 минут
@@ -451,7 +451,7 @@ Auto-stop real RAM,Auto-stop real RAM,Автоостановка реально�
 30 minutes,30 minutes,30 минут
 60 minutes,60 minutes,60 минут
 Manual stop (no timer),Manual stop (no timer),Вручную (без таймера)
-Real mode stopped: session time ended.,Real mode stopped: session time ended.,Реальный режим остановлен: время сеанса истекло.
+Real mode stopped: session time ended.,Real RAM released: time is up.,Реальная ОЗУ освобождена: время сеанса истекло.
 RAMind research lab,RAMind research lab,Лаборатория RAMind
 "Optional real training of a small synthetic XOR classifier on GPU. RAMind is a fictional name, not a language model. Intensity changes the pace, not GPU utilization. Stops after 20 seconds or when this view is left.","Optional real training of a small synthetic XOR classifier on GPU. RAMind is a fictional name, not a language model. Intensity changes the pace, not GPU utilization. Stops after 20 seconds or when this view is left.","Необязательное реальное обучение небольшой модели XOR на GPU. RAMind — шуточное название, не языковая модель. Интенсивность задаёт темп, а не процент загрузки GPU. Остановка через 20 секунд или при уходе из раздела."
 Train real model on GPU (one test),Train real model on GPU (one test),Обучать реальную модель на GPU (один тест)
@@ -468,27 +468,27 @@ Epochs/batch: %d | Batch: %.2f ms,Epochs/batch: %d | Batch: %.2f ms,Эпох в 
 Mean model steps/s: %.0f,Mean model steps/s: %.0f,Среднее шагов моделей/с: %.0f
 GPU: %s,GPU: %s,GPU: %s
 Model limit: %d | Training buffers: %.1f MiB,Model limit: %d | Training buffers: %.1f MiB,Лимит моделей: %d | Буферы обучения: %.1f МиБ
-Rest: %d ms | Batch wall time: %.1f%%,Rest: %d ms | Batch wall time: %.1f%%,Пауза: %d мс | Доля времени пакетов: %.1f%%
+Rest: %d ms | Batch wall time: %.1f%%,Rest: %d ms | Time spent on training batches: %.1f%%,Пауза: %d мс | Время на вычислительные пакеты: %.1f%%
 Training kernel: %s,Training kernel: %s,Вычислительное ядро: %s
 Shared-memory training,Shared-memory training,Обучение в разделяемой памяти
 Compatibility training,Compatibility training,Совместимый режим обучения
 Enable real GPU training,Enable real GPU training,Включить реальное обучение на GPU
 Choose real or virtual training for this session. Open RAMind research lab from Sam’s menu to start. Real RAM and GPU training cannot run together.,Choose real or virtual training for this session. Open RAMind research lab from Sam’s menu to start. Real RAM and GPU training cannot run together.,Выберите режим обучения на текущий сеанс. Запускайте его в лаборатории RAMind из меню Сэма. Реальная ОЗУ и обучение на GPU не работают одновременно.
 RAMind Lab,RAMind Lab,Лаборатория RAMind
-Neural research • XOR classifier,Neural research • XOR classifier,Исследования ИИ • классификатор XOR
+Neural research • XOR classifier,Neural research • Pattern recognition,Исследования ИИ • распознавание закономерностей
 Real GPU training,Real GPU training,Реальное обучение на GPU
 Virtual training,Virtual training,Виртуальное обучение
 Change training mode in Settings → Memory.,Change training mode in Settings → Memory.,Режим обучения меняется в настройках → Память.
 Ready for training,Ready for training,Готово к обучению
 Start training,Start training,Начать обучение
 Stop training,Stop training,Остановить обучение
-Session: up to 20 seconds. Stops when the lab loses focus or closes.,Session: up to 20 seconds. Stops when the lab loses focus or closes.,Сеанс: до 20 секунд. Остановка при потере фокуса или закрытии лаборатории.
+Session: up to 20 seconds. Stops when the lab loses focus or closes.,Up to 20 seconds. Training stops when you leave or close the lab.,До 20 секунд. Обучение останавливается при переключении на другое окно или закрытии лаборатории.
 "Training is unavailable while real RAM, Pause or Hide is active.","Training is unavailable while real RAM, Pause or Hide is active.","Обучение недоступно при реальной ОЗУ, паузе или скрытии Сэма."
 Waiting for GPU to stop...,Waiting for GPU to stop...,Ожидание остановки GPU...
 Virtual training in progress...,Virtual training in progress...,Виртуальное обучение...
 Virtual training complete.,Virtual training complete.,Виртуальное обучение завершено.
 Virtual training stopped.,Virtual training stopped.,Виртуальное обучение остановлено.
-Virtual mode: no real model is trained.,Virtual mode: no real model is trained.,Виртуальный режим: реальная модель не обучается.
+Virtual mode: no real model is trained.,Virtual training is a simulation.,В виртуальном режиме обучение имитируется.
 Epoch,Epoch,Эпоха
 Loss,Loss,Ошибка
 Training accuracy,Training accuracy,Точность обучения
@@ -496,14 +496,36 @@ Parallel models,Parallel models,Параллельные модели
 Live training metrics,Live training metrics,Показатели обучения
 Compute diagnostics,Compute diagnostics,Диагностика вычислений
 Elapsed session time,Elapsed session time,Время сеанса
-GPU metrics appear during real training.,GPU metrics appear during real training.,Показатели GPU появятся при реальном обучении.
-"Intensity controls training pace, not measured GPU load.","Intensity controls training pace, not measured GPU load.","Интенсивность задаёт темп обучения, а не процент загрузки GPU."
-Model: 2 → 16 → 1 • 65 parameters per model,Model: 2 → 16 → 1 • 65 parameters per model,Модель: 2 → 16 → 1 • 65 параметров на модель
+GPU metrics appear during real training.,Training statistics appear in real mode.,Статистика появится при реальном обучении.
+"Intensity controls training pace, not measured GPU load.",Higher intensity means faster training. Actual GPU load may vary.,"Чем выше интенсивность, тем быстрее обучение. Фактическая загрузка GPU может отличаться."
+Model: 2 → 16 → 1 • 65 parameters per model,Network: 2 → 16 → 1 • 65 trainable parameters per model,Нейросеть: 2 → 16 → 1 • 65 обучаемых параметров на модель
 Close lab,Close lab,Закрыть лабораторию
 Training progress,Training progress,Ход обучения
-Real training mode,Real training mode,Режим реального обучения
+Real training mode,Training profile,Режим обучения
 Normal mode,Normal mode,Нормальный режим
 Stress mode,Stress mode,Нагрузочный режим
-Balanced GPU load with safer pacing.,Balanced GPU load with safer pacing.,Сбалансированная нагрузка GPU с более осторожным темпом.
-Aggressive foreground benchmark mode. Uses larger batches, higher caps and shorter rests to maximize GPU load.,Aggressive foreground benchmark mode. Uses larger batches, higher caps and shorter rests to maximize GPU load.,Агрессивный режим бенчмарка на переднем плане. Использует более крупные пакеты, повышенные лимиты и более короткие паузы для максимальной загрузки GPU.
+Balanced GPU load with safer pacing.,Moderate GPU load for everyday use.,Умеренная нагрузка на видеокарту для обычного использования.
+"Aggressive foreground benchmark mode. Uses larger batches, higher caps and shorter rests to maximize GPU load.",High GPU load. May slow down other apps during training.,Высокая нагрузка на видеокарту. Во время обучения другие приложения могут работать медленнее.
 Training profile: %s,Training profile: %s,Профиль обучения: %s
+Quick guide,Quick guide,Краткое руководство
+Meet Sam!,Meet Sam!,"Знакомьтесь, Сэм!"
+"Your desktop companion collects virtual memory, builds servers and dreams of AGI. Explore the lab to see how RAMind learns.","Your desktop companion collects virtual memory, builds servers and dreams of AGI. Explore the lab to see how RAMind learns.","Ваш питомец для рабочего стола собирает виртуальную память, строит серверы и мечтает об AGI. В лаборатории можно наблюдать за обучением RAMind."
+How to play,How to play,Как управлять Сэмом
+Left mouse button — grab and drag Sam. Release while moving to throw him (if enabled).,Left mouse button — grab and drag Sam. Release while moving to throw him (if enabled).,"Левая кнопка мыши — схватить и перетащить Сэма. Отпустите на ходу, чтобы бросить его (если разрешено в настройках)."
+"Right mouse button — open Sam's menu. Talk, send him to sleep, pause or confiscate his RAM.","Right mouse button — open Sam's menu. Talk, send him to sleep, pause or confiscate his RAM.","Правая кнопка мыши — открыть меню Сэма. Можно поговорить, отправить спать, поставить на паузу или отобрать ОЗУ."
+"Statistics — manage servers, track progress and save or restore your achievements.","Statistics — manage servers, track progress and save or restore your achievements.","Статистика — управление серверами, просмотр прогресса, экспорт и восстановление сохранения."
+RAMind lab — start or stop learning and view the results. Choose the training mode in Settings → Memory.,RAMind lab — start or stop learning and view the results. Choose the training mode in Settings → Memory.,"Лаборатория RAMind — запуск и остановка обучения, просмотр результатов. Выбор режима: Настройки → Память."
+"System tray — show, hide or close Sam. You can reopen this guide from the menu.","System tray — show, hide or close Sam. You can reopen this guide from the menu.","Значок в системном трее — показать, скрыть или закрыть Сэма. Это руководство можно открыть повторно из меню."
+Virtual RAM and training do not use large amounts of real resources. Real resource use is optional and disabled by default; it requires your permission each session. Stop or close the lab to end GPU training. Real RAM and GPU training cannot run together.,Virtual RAM and training do not use large amounts of real resources. Real resource use is optional and disabled by default; it requires your permission each session. Stop or close the lab to end GPU training. Real RAM and GPU training cannot run together.,"Виртуальная ОЗУ и обучение не выделяют игровые объёмы реальных ресурсов. Реальное потребление по умолчанию выключено и требует разрешения на каждый сеанс. Чтобы завершить обучение на GPU, остановите его или закройте лабораторию. Реальная ОЗУ и обучение на GPU не работают одновременно."
+Let's go!,Let's go!,Поехали!
+Close guide,Close guide,Закрыть руководство
+Learning history,Learning history,Динамика обучения
+First model • training data • epoch order,First model • training data • epoch order,Первая модель • обучающие данные • по эпохам
+Real training data will appear here.,Real training data will appear here.,Здесь появятся данные реального обучения.
+Real RAM released,Real RAM released,Память освобождена
+AGI research,AGI research,Исследование AGI
+AGI milestone: %d%%,AGI milestone: %d%%,Прогресс AGI: %d%%
+Previous progress could not be read. The original will be preserved.,Previous progress could not be read. The original will be preserved.,Не удалось прочитать сохранение. Исходный файл будет сохранён отдельно.
+Progress recovered from the previous backup.,Progress recovered from the previous backup.,Прогресс восстановлен из резервной копии.
+Important event notifications,Important event notifications,Уведомления о важных событиях
+RAM session,RAM session,Сеанс реальной ОЗУ

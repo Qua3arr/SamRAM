@@ -4,6 +4,8 @@ signal progress_replaced
 
 # Lifetime counters, plus purely virtual gameplay progress.
 const SAVE_PATH: String = "user://progress.cfg"
+const BACKUP_PATH: String = "user://progress.backup.cfg"
+const BACKUP_TEMP: String = "user://progress.backup.tmp"
 const TEMP_PATH: String = "user://progress.tmp"
 const SAVE_INTERVAL: float = 15.0
 const DEFAULTS: Dictionary = {
@@ -45,6 +47,8 @@ var last_save_error: Error = OK
 var load_warning: String = ""
 var _last_tick_ms: int = 0
 var _save_elapsed: float = 0.0
+var _preserve_unreadable: bool = false
+var _damaged_primary_archived: bool = false
 
 
 func _ready() -> void:
@@ -67,11 +71,18 @@ func load_progress() -> void:
 	achievement_notifications = true
 	var cfg := ConfigFile.new()
 	var error: Error = cfg.load(SAVE_PATH)
-	if error != OK:
-		if error != ERR_FILE_NOT_FOUND:
-			load_warning = "Previous progress could not be read."
-			push_warning("[Statistics] Cannot load progress: " + str(error))
-		return
+	if error != OK or not cfg.has_section("Progress"):
+		if FileAccess.file_exists(SAVE_PATH):
+			_preserve_unreadable = true
+			load_warning = "Previous progress could not be read. The original will be preserved."
+			_preserve_damaged_progress()
+		elif not FileAccess.file_exists(BACKUP_PATH):
+			return
+		cfg = ConfigFile.new()
+		if cfg.load(BACKUP_PATH) != OK or not cfg.has_section("Progress"):
+			return
+		load_warning = "Progress recovered from the previous backup."
+		# Keep the known-good backup until a new valid primary is written.
 	for key in DEFAULTS:
 		var value: Variant = cfg.get_value("Progress", key, DEFAULTS[key])
 		if typeof(DEFAULTS[key]) == TYPE_INT and typeof(value) == TYPE_INT:
@@ -118,6 +129,36 @@ func load_progress() -> void:
 	values["real_peak_mb"] = clampi(int(values["real_peak_mb"]), 0, 9000000000000)
 
 
+func _preserve_damaged_progress() -> bool:
+	if not _preserve_unreadable:
+		return true
+	var path: String = "user://progress.damaged.%d.%d.cfg" % [int(Time.get_unix_time_from_system()), Time.get_ticks_msec()]
+	var error: Error = DirAccess.copy_absolute(ProjectSettings.globalize_path(SAVE_PATH), ProjectSettings.globalize_path(path))
+	if error != OK:
+		last_save_error = error
+		return false
+	_preserve_unreadable = false
+	_damaged_primary_archived = true
+	return true
+
+
+func _backup_primary() -> Error:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return OK
+	var check := ConfigFile.new()
+	if check.load(SAVE_PATH) != OK or not check.has_section("Progress"):
+		# Never replace a good backup with a broken primary.
+		if not _damaged_primary_archived:
+			_preserve_unreadable = true
+			if not _preserve_damaged_progress():
+				return last_save_error
+		return OK
+	var error: Error = DirAccess.copy_absolute(ProjectSettings.globalize_path(SAVE_PATH), ProjectSettings.globalize_path(BACKUP_TEMP))
+	if error == OK:
+		error = DirAccess.rename_absolute(BACKUP_TEMP, BACKUP_PATH)
+	return error
+
+
 func progress_snapshot() -> Dictionary:
 	_update_runtime()
 	return {"values": values.duplicate(true), "servers": server_records.duplicate(true), "unlocks": achievement_unlocks.duplicate(true)}
@@ -134,6 +175,8 @@ func save_progress() -> Error:
 
 
 func _write_progress(data: Dictionary, servers: Array[Dictionary], unlocks: Dictionary) -> Error:
+	if not _preserve_damaged_progress():
+		return last_save_error
 	var cfg := ConfigFile.new()
 	cfg.set_value("Meta", "version", 3)
 	cfg.set_value("Infrastructure", "servers", servers)
@@ -147,8 +190,12 @@ func _write_progress(data: Dictionary, servers: Array[Dictionary], unlocks: Dict
 	# or alter runtime state if writing the replacement failed.
 	var error: Error = cfg.save(TEMP_PATH)
 	if error == OK:
+		error = _backup_primary()
+	if error == OK:
 		error = DirAccess.rename_absolute(TEMP_PATH, SAVE_PATH)
 	last_save_error = error
+	if error == OK:
+		_damaged_primary_archived = false
 	if error != OK:
 		push_warning("[Statistics] Cannot save progress: " + str(error))
 	return error

@@ -32,6 +32,8 @@ const DEFAULTS = {
 	"real_ram_step_mb": 32,
 	"real_ram_timeout_seconds": 300,
 	"training_intensity": 50,
+	"welcome_seen": false,
+	"event_notifications": true,
 	"real_gpu_training_mode": 0,
 	"desktop_notes_enabled": false,
 	"desktop_notes_open": false,
@@ -66,7 +68,7 @@ func load_settings() -> void:
 	settings_changed.emit()
 
 
-func save_settings(new_values: Dictionary) -> Error:
+func save_settings(new_values: Dictionary, notify: bool = true) -> Error:
 	if not SystemManager.instance_allowed:
 		return ERR_BUSY
 	var updated = values.duplicate()
@@ -82,19 +84,31 @@ func save_settings(new_values: Dictionary) -> Error:
 	for key in updated:
 		config.set_value("Settings", key, updated[key])
 
-	var error = config.save(SAVE_PATH)
+	var error: Error = config.save("user://settings.tmp")
+	if error == OK:
+		error = DirAccess.rename_absolute("user://settings.tmp", SAVE_PATH)
 
 	if error != OK:
 		return error
 
 	values = updated
-	LocaleManager.set_language(str(values["language"]))
-	settings_changed.emit()
+	if notify:
+		LocaleManager.set_language(str(values["language"]))
+		settings_changed.emit()
 
 	return OK
 
 
 func validate_settings(data: Dictionary) -> void:
+	for key in DEFAULTS:
+		var value: Variant = data.get(key, DEFAULTS[key])
+		var expected: int = typeof(DEFAULTS[key])
+		if expected == TYPE_INT or expected == TYPE_FLOAT:
+			if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)):
+				data[key] = DEFAULTS[key]
+		elif typeof(value) != expected:
+			data[key] = DEFAULTS[key]
+	data["welcome_seen"] = bool(data.get("welcome_seen", false))
 	data["language"] = "ru" if str(data["language"]) == "ru" else "en"
 	data["activity_mode"] = clampi(int(data["activity_mode"]), 0, 4)
 	data["multi_monitor"] = bool(data["multi_monitor"])

@@ -44,7 +44,7 @@ position = Vector2(128, 128)
 
 [node name="ContextMenu" type="PopupMenu" parent="." unique_id=713595438]
 force_native = true
-item_count = 19
+item_count = 20
 item_0/text = "SamRAM"
 item_0/id = 100
 item_0/separator = true
@@ -99,9 +99,12 @@ item_16/disabled = true
 item_17/text = "About"
 item_17/id = 12
 item_17/icon = ExtResource("ui_info")
-item_18/text = "Close SamRAM"
-item_18/id = 8
-item_18/icon = ExtResource("ui_exit")
+item_18/text = "Quick guide"
+item_18/id = 14
+item_18/icon = ExtResource("ui_info")
+item_19/text = "Close SamRAM"
+item_19/id = 8
+item_19/icon = ExtResource("ui_exit")
 script = ExtResource("3_rpaqd")
 theme = ExtResource("ui_theme")
 prefer_native_menu = false

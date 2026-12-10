@@ -255,6 +255,13 @@ layout_mode = 2
 button_pressed = true
 text = "Enable random events"
 
+[node name="EventNotificationsCheck" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+button_pressed = true
+text = "Important event notifications"
+
 [node name="SpeedRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/General/ScrollPadding/Content" unique_id=968790833]
 layout_mode = 2
 
